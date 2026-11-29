@@ -1,0 +1,9 @@
+Tiempos medios por angulo y posicion final; calculados a partir de las 18 mediciones originales.
+angulo_grados  error_angulo_grados  xf_cm  error_xf_cm  tiempo_medio_s
+1 0.5 90 0.1 3.185
+2 0.5 90 0.1 2.450
+3 0.5 90 0.1 1.855
+4 0.5 90 0.1 1.495
+5 0.5 70 0.1 1.125
+5 0.5 90 0.1 1.358
+10 0.5 90 0.1 0.850

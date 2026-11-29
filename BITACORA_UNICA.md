@@ -1,13 +1,14 @@
 # Bitácora única — Experimento de inducción en plano inclinado
 
-**Creación:** 1 de noviembre de 2026. **Última actualización:** 4 de noviembre de 2026.  
+**Creación:** 1 de noviembre de 2026. **Última actualización:** 29 de noviembre de 2026.  
 **Documento de trabajo:** desde esta fecha concentra las decisiones, el modelo, la instrumentación, los resultados y los pendientes. Se actualizará conforme avance el experimento.
 
 ## 1. Procedencia y forma de actualizar
 
 Esta es la **única bitácora activa** del proyecto. Reúne las bitácoras del
 osciloscopio (28-10) y la simulación web (01-11), la consulta sobre la bobina de
-galletera (01-11) y los avances y aclaraciones del 03-11.
+galletera (01-11) y los avances y aclaraciones del 03-11. El historial incluye también el
+análisis y la preparación del informe ampliado del 29-11.
 
 Los tres registros anteriores se conservan íntegros en un solo
 [respaldo histórico ZIP](documentos/archivo/antecedentes_2026-11-03.zip).
@@ -30,14 +31,41 @@ Al actualizar:
 
 El experimento estudia la relación entre inclinación del riel, velocidad del carrito, variación de flujo y señal inducida en una captadora móvil:
 
-\[
+$$
 \theta\longrightarrow a\longrightarrow v\longrightarrow
 \frac{d\Phi_B}{dt}\longrightarrow\mathcal E\longrightarrow V,\ I.
-\]
+$$
 
 El marco teórico original planteaba estudiar corriente inducida. La propuesta de `main.pdf`, leída el 03-11, toma como observable el máximo absoluto del voltaje respecto de la línea base: **U_pk = max |V(t) − V₀|**. Se propone compararlo con √sen θ y, si se mide la rapidez por vídeo, también con v. **El osciloscopio mide voltaje entre sus terminales**: para informar corriente se debe especificar la resistencia o el método de conversión. Falta concretar el circuito real y confirmar el protocolo de medición.
 
 El 04-11 el usuario informó que, en el último laboratorio, el voltaje era demasiado pequeño para distinguirlo claramente del ruido y las interferencias. No se aportaron trazas, amplitudes, duración del pulso ni ajustes confirmados del osciloscopio. Los resultados del simulador son predicciones. Las verificaciones de software del 03-11 se detallan en el historial; no equivalen a una validación experimental.
+
+### Estado del informe y análisis al 29-11-2026
+
+El informe de presentación es [main_ampliado.tex](main_ampliado.tex), creado
+como copia de `main.tex`; **el original se conservó intacto**. El PDF vigente
+está en [entregables/main_ampliado.pdf](entregables/main_ampliado.pdf) y tiene
+**tres páginas**. Esta sesión procesó datos existentes y corrigió la documentación;
+no se realizaron nuevas mediciones en el laboratorio.
+
+La serie experimental ya disponible utiliza el **RIGOL DHO804**, registros
+CH1 y `MATH1V`, y dos pasadas por ángulo entre 5° y 15°. A petición del usuario
+se unificó la comparación: se toman los valores absolutos de ambos extremos
+y se promedian cuatro magnitudes por ángulo, dos lóbulos de cada pasada:
+
+$$
+M_i=\frac14\sum_{j=1}^{2}\left(|V_{+,ij}|+|V_{-,ij}|\right).
+$$
+
+Los once promedios y los 44 extremos individuales aparecen en los gráficos.
+**Tomar valores absolutos no demuestra igualdad exacta de los lóbulos**;
+los datos conservan sus diferencias. La predicción física usa el mismo
+criterio: promedio de las magnitudes de sus dos extremos.
+
+Los antecedentes de señal débil, Hameg y filtro pendiente de ensayo corresponden
+a la preparación de octubre y principios de noviembre. El estado actual del
+informe incorpora los registros experimentales, el RC externo y el análisis
+que se detallan a continuación y en la entrada del 29-11 del historial.
 
 ## 3. Montaje y geometría de referencia
 
@@ -48,15 +76,35 @@ El 04-11 el usuario informó que, en el último laboratorio, el voltaje era dema
 | Captadora del modelo web | Circular, con vueltas coincidentes y sin núcleo; vertical en el plano longitudinal del riel, con normal transversal. Valores iniciales: unas 50 vueltas y radio medio de 4 cm, según el usuario. Orientación real en el carrito pendiente de confirmar. |
 | Trayectoria del modelo | Centrada en el plano medio entre las bobinas. Pendiente de contrastar con el montaje. |
 | Giro del riel | Se supone un pivote en el centro de las bobinas. Pendiente de confirmar. |
-| Recorrido simulado | Riel de 1,50 m; centro de bobinas en \(s=0,75\ \mathrm m\). No equivale a una medida nueva del aparato. |
+| Recorrido simulado | Riel de 1,50 m; centro de bobinas en $s=0,75\ \mathrm m$. No equivale a una medida nueva del aparato. |
 
-En esta geometría la captadora gira dentro del plano medio y su normal conserva la dirección transversal. **No corresponde añadir el factor \(\cos\theta\) del modelo anterior con campo vertical y espira paralela al riel.** Si la captadora real está acostada o el cruce no está centrado, debe revisarse el flujo.
+En esta geometría la captadora gira dentro del plano medio y su normal conserva la dirección transversal. **No corresponde añadir el factor $\cos\theta$ del modelo anterior con campo vertical y espira paralela al riel.** Si la captadora real está acostada o el cruce no está centrado, debe revisarse el flujo.
 
 El programa anterior, [simulacion_induccion.py](simulacion_induccion.py), se conserva como referencia de otra geometría, con campo uniforme de bordes definidos. La versión web se basa en el modelo lateral de [Simulación 2](Simulacion%202/simulacion_induccion_helmholtz.py), documentado en [SIMULACION_HELMHOLTZ.md](Simulacion%202/SIMULACION_HELMHOLTZ.md).
 
+### Parámetros del montaje usados en el informe ampliado
+
+| Parámetro | Valor y condición |
+| --- | --- |
+| Captadora | Aproximadamente **90 vueltas**, radio **4 cm**; corrección del usuario respecto de las 50 vueltas provisionales. |
+| Bobinas grandes | Aproximadamente **125 vueltas por bobina**, radio **20 cm** y separación **20 cm**; valores aproximados aportados por el usuario. |
+| Resistencia de cada bobina grande | Aproximadamente **1 Ω**; no confundir con la resistencia propia de la captadora. |
+| Conexión | Dos ramas en paralelo con terminales de referencia invertidos en una bobina; la suma de campos depende también del sentido de bobinado y de la orientación. |
+| Corriente | **3,42 A interpretados como total de la fuente**; con resistencias iguales se estiman **1,71 A por bobina**. Sigue siendo necesario verificar el punto de lectura de la corriente. |
+| Campo experimental estimado | Aproximadamente **1 mT**, intervalo consignado **1,00–1,05 mT**. El usuario corrigió su recuerdo de 1,2 mT: ese valor fue retirado del informe y de la comparación vigente. |
+| Campo central de Helmholtz | **0,961 mT**, predicción con 125 vueltas, 20 cm y 1,71 A por bobina. |
+| Distancia desde liberación hasta el centro | **0,60 m** en el informe; no usar los 0,75 m del ejemplo del simulador web. |
+| Filtro externo | **R = 1 kΩ**, **C = 1 µF**, salida sobre el capacitor; **τ = 1 ms**, **fc ≈ 159 Hz**. |
+| Instrumento de los registros | RIGOL DHO804; se analiza `MATH1V`, traza de filtrado digital de CH1. El informe documenta un ajuste de corte de **5 kHz**. |
+
+El simulador web conserva sus valores iniciales históricos de 50 vueltas y
+radio de 4 cm: **no fue actualizado en esta sesión**. Los parámetros anteriores
+se aplican al análisis ampliado, no automáticamente a la web. La resistencia
+propia de la captadora y la caracterización de las incertidumbres siguen pendientes.
+
 ### Captadora provisional y preparación
 
-- Datos aportados por el usuario: aproximadamente **50 vueltas**, **radio de 4 cm**
+- Datos provisionales aportados el 03-11 (antecedente histórico): aproximadamente **50 vueltas**, **radio de 4 cm**
   (diámetro de 8 cm) y continuidad del alambre confirmada por él. No se informó
   el método de comprobación ni una resistencia medida.
 - [Fotografía de la captadora](figuras/captadora%20provisional.jpeg): bobinado
@@ -78,85 +126,146 @@ El programa anterior, [simulacion_induccion.py](simulacion_induccion.py), se con
 
 ### 4.1. Movimiento del carrito
 
-Con eje \(s\) paralelo al riel, sentido positivo hacia abajo y sin pérdidas:
+Con eje $s$ paralelo al riel, sentido positivo hacia abajo y sin pérdidas:
 
-\[
+$$
 ma=mg\sin\theta,\qquad a=g\sin\theta,
-\]
-\[
+$$
+$$
 s(t)=s_0+v_0t+\tfrac12at^2,\qquad v(t)=v_0+at.
-\]
+$$
 
-La masa se cancela en esta aproximación. Para una distancia fija \(L\) desde la liberación hasta una posición de referencia:
+La masa se cancela en esta aproximación. Para una distancia fija $L$ desde la liberación hasta una posición de referencia:
 
-\[
+$$
 v_f=\sqrt{v_0^2+2gL\sin\theta}.
-\]
+$$
 
-Si parte del reposo, \(v_f=\sqrt{2gL\sin\theta}\). Aquí \(L\) es la distancia hasta esa posición, no necesariamente toda la longitud del riel. La web usa \(g=9,81\ \mathrm{m/s^2}\), \(s_0=0\) y \(v_0=0\).
+Si parte del reposo, $v_f=\sqrt{2gL\sin\theta}$. Aquí $L$ es la distancia hasta esa posición, no necesariamente toda la longitud del riel. La web usa $g=9,81\ \mathrm{m/s^2}$, $s_0=0$ y $v_0=0$.
 
-Si hay una fuerza resistiva \(F_r\), el balance pasa a \(ma=mg\sin\theta-F_r\). Rozamiento, rodadura, inercia de las ruedas y fuerzas de los cables pueden modificar la velocidad real.
+Si hay una fuerza resistiva $F_r$, el balance pasa a $ma=mg\sin\theta-F_r$. Rozamiento, rodadura, inercia de las ruedas y fuerzas de los cables pueden modificar la velocidad real.
 
 ### 4.2. Campo, flujo y fem
 
 El flujo por una vuelta de la captadora es
 
-\[
+$$
 \Phi_B(s)=\iint_{S(s)}\vec B\cdot d\vec S.
-\]
+$$
 
-Para campo uniforme y superficie plana se reduce a \(BA\cos\alpha\), donde \(\alpha\) es el ángulo entre campo y normal, que no debe confundirse automáticamente con la inclinación \(\theta\) del riel.
+Para campo uniforme y superficie plana se reduce a $BA\cos\alpha$, donde $\alpha$ es el ángulo entre campo y normal, que no debe confundirse automáticamente con la inclinación $\theta$ del riel.
 
-Un campo aproximadamente uniforme en la zona central no implica flujo constante durante toda la pasada: la captadora atraviesa regiones con distinto campo. La web integra Biot–Savart para los dos anillos y normaliza el resultado al campo central \(B_0\) ingresado. **No calcula automáticamente \(B_0\) a partir de corriente y vueltas de las bobinas grandes.** Desde el 03-11, el flujo por vuelta se integra sobre el disco circular con 24 nodos radiales de Gauss y 96 posiciones angulares. Se supone que todas las vueltas tienen el mismo radio y orientación, despreciando el espesor del bobinado.
+Un campo aproximadamente uniforme en la zona central no implica flujo constante durante toda la pasada: la captadora atraviesa regiones con distinto campo. La web integra Biot–Savart para los dos anillos y normaliza el resultado al campo central $B_0$ ingresado. **No calcula automáticamente $B_0$ a partir de corriente y vueltas de las bobinas grandes.** Desde el 03-11, el flujo por vuelta se integra sobre el disco circular con 24 nodos radiales de Gauss y 96 posiciones angulares. Se supone que todas las vueltas tienen el mismo radio y orientación, despreciando el espesor del bobinado.
 
-Para \(N\) vueltas con el mismo flujo enlazado, Faraday–Lenz da
+Para $N$ vueltas con el mismo flujo enlazado, Faraday–Lenz da
 
-\[
+$$
 \mathcal E=-N\frac{d\Phi_B}{dt}
 =-N\frac{d\Phi_B}{ds}v(t).
-\]
+$$
 
-El signo representa la oposición al cambio de flujo. El número \(N\) del simulador corresponde a la captadora móvil, no a las bobinas grandes.
+El signo representa la oposición al cambio de flujo. El número $N$ del simulador corresponde a la captadora móvil, no a las bobinas grandes.
 
 ### 4.3. Circuito y magnitud medida
 
 El modelo representa la captadora como una fuente de fem en serie con su resistencia propia:
 
-\[
+$$
 R_{\mathrm{ef}}=R_{\mathrm{carga}}\parallel R_{\mathrm{entrada}},
 \qquad i=\frac{\mathcal E}{R_{\mathrm{propia}}+R_{\mathrm{ef}}},
 \qquad V=iR_{\mathrm{ef}}.
-\]
+$$
 
 - **R propia:** resistencia del alambre de la captadora y sus conexiones.
 - **R carga:** resistencia externa entre sus terminales.
 - **R entrada:** resistencia presentada por el instrumento y la sonda.
 
-En conexión directa, sin carga externa, se debe usar \(R_{\mathrm{ef}}=R_{\mathrm{entrada}}\). Con entrada mucho mayor que la resistencia propia, el voltaje terminal se aproxima a la fem. Si se usa una resistencia externa conocida, la corriente por ella es \(V/R_{\mathrm{carga}}\); la corriente total de la captadora incluye además la rama del instrumento.
+En conexión directa, sin carga externa, se debe usar $R_{\mathrm{ef}}=R_{\mathrm{entrada}}$. Con entrada mucho mayor que la resistencia propia, el voltaje terminal se aproxima a la fem. Si se usa una resistencia externa conocida, la corriente por ella es $V/R_{\mathrm{carga}}$; la corriente total de la captadora incluye además la rama del instrumento.
 
 La web todavía exige R carga positiva: **falta una opción explícita sin resistencia externa**. Introducir 1 MΩ como carga para representar solamente el osciloscopio duplica esa rama: junto al 1 MΩ ya incluido produce 0,5 MΩ efectivos.
 
 ### 4.4. Dependencia con velocidad e inclinación
 
-Para el mismo perfil espacial de flujo, la fem en cada posición es proporcional a la velocidad. Con trayectoria, geometría y resistencias constantes, el modelo ideal desde reposo predice una amplitud proporcional a \(\sqrt{\sin\theta}\). El marco original lo expresa como \(I_{\max}\propto\sqrt{\sin\theta}\); una señal bipolar exige precisar qué pico o amplitud se compara. La predicción también puede contrastarse con voltaje si el circuito permanece fijo.
+Para el mismo perfil espacial de flujo, la fem en cada posición es proporcional a la velocidad. Con trayectoria, geometría y resistencias constantes, el modelo ideal desde reposo predice una amplitud proporcional a $\sqrt{\sin\theta}$. El marco original lo expresa como $I_{\max}\propto\sqrt{\sin\theta}$; una señal bipolar exige precisar qué pico o amplitud se compara. La predicción también puede contrastarse con voltaje si el circuito permanece fijo.
 
 Mayor velocidad produce pulsos más altos y breves. Si se multiplica uniformemente la velocidad por dos en un tramo, la fem ideal duplica su altura y reduce su duración a la mitad. Para extremos de flujo fijados:
 
-\[
+$$
 \int_{t_1}^{t_2}\mathcal E\,dt=-N(\Phi_2-\Phi_1).
-\]
+$$
 
 Las áreas con signo se compensan al volver al mismo flujo. Esta igualdad corresponde a la fem; el voltaje medido depende del circuito.
 
-La espira genera fem mientras cambia el flujo; no tiene una capacidad de almacenamiento de voltaje. Puede almacenar energía magnética \(U=\tfrac12 L_{\mathrm{ind}}i^2\) si circula corriente. La autoinducción no está incluida en el modelo actual, que tampoco impone un máximo intrínseco de voltaje. El montaje real tiene límites de aislamiento, calentamiento y respuesta eléctrica.
+La espira genera fem mientras cambia el flujo; no tiene una capacidad de almacenamiento de voltaje. Puede almacenar energía magnética $U=\tfrac12 L_{\mathrm{ind}}i^2$ si circula corriente. La autoinducción no está incluida en el modelo actual, que tampoco impone un máximo intrínseco de voltaje. El montaje real tiene límites de aislamiento, calentamiento y respuesta eléctrica.
 
 ### 4.5. Variables y límites
 
-La variable independiente es \(\theta\). Los observables posibles son \(V(t;\theta)\), amplitud pico, pico a pico, duración del pulso o corriente inferida mediante un circuito especificado.
+La variable independiente es $\theta$. Los observables posibles son $V(t;\theta)$, amplitud pico, pico a pico, duración del pulso o corriente inferida mediante un circuito especificado.
 
 Mantener controlados: distancia de liberación, masa y configuración del carrito, condición inicial, posición de las bobinas, trayectoria, orientación y dimensiones de la captadora, vueltas, resistencias, excitación de las bobinas y configuración del osciloscopio.
 
 La simulación omite rozamiento, inercia de ruedas, fuerzas de cables, frenado magnético, autoinducción, capacitancia y ruido. Para comparación cuantitativa hacen falta geometría real, campo caracterizado, velocidad e incertidumbres de las mediciones. La cuadratura fija puede requerir refinamiento en geometrías extremas: las verificaciones cubren los casos probados, no todas las combinaciones permitidas.
+
+### 4.6. Comparación física y de ajustes del informe ampliado
+
+El campo central se calcula con
+
+$$
+B_{0,H}=\left(\frac45\right)^{3/2}\frac{\mu_0N_HI_H}{R_H},
+$$
+
+con $N_H$ vueltas **por bobina**: la contribución de ambas ya está incluida.
+La fuente verificada es el [manual IE4 de la Universidad de Basilea](https://ap.physik.unibas.ch/PDF/Manuals/English/IE4en.pdf),
+apéndice A.1, pp. 7–8 impresas (páginas 8–9 del PDF). La extensión del campo
+al recorrido transversal se deduce de Biot–Savart y se integra sobre la
+captadora circular; no se sustituye el avance del carro en la fórmula axial.
+La fem se calcula con $\mathcal E=-N(d\Phi_B/ds)v$ y se aplica un RC ideal.
+
+La variante con pérdidas usa
+
+$$
+\frac{dv}{dt}=g(\sin\theta-\mu_{\mathrm{ef}}\cos\theta)-\gamma v,
+\qquad \gamma=b/m.
+$$
+
+Se consultaron, sin modificarlos, el informe y los datos de
+`../../lab 2/`, correspondientes al mismo carrito y riel. El análisis conserva
+una copia de los siete tiempos medios en
+[analisis/datos_lab2_tiempos.txt](analisis/datos_lab2_tiempos.txt).
+[modelo_mecanico.py](analisis/modelo_mecanico.py) ajusta los tiempos con
+$g=9,81\ \mathrm{m/s^2}$, escala temporal 0,30 s y angular 0,5°; las dos
+distancias a 5° comparten un ángulo auxiliar. No se usan los voltajes de
+inducción para estimar las pérdidas.
+
+La variante conjunta da aproximadamente $\mu_{\mathrm{ef}}=0,00120$ y
+$\gamma=0,295\ \mathrm{s^{-1}}$, con errores formales grandes (0,0238 y
+1,06 s⁻¹). No identifica con precisión ambos mecanismos ni atribuye el término
+viscoso exclusivamente al aire. Se supone que las pérdidas por unidad de masa
+se transfieren al carrito equipado; de 10° a 15° se extrapola el rango del
+laboratorio 2. El desarrollo se conserva en el análisis y la guía, pero
+**se retiró del informe la sección de calibración con el laboratorio 2**, por
+petición del usuario.
+
+El gráfico físico final muestra solo **sin rozamiento** y **con rozamiento**;
+esta última etiqueta incluye el término efectivo y el viscoso. Se retiraron
+la tercera variante intermedia y la banda de campo para simplificar la figura.
+La comparación vigente de las magnitudes medias da RMSE **0,753 mV sin
+rozamiento** y **0,405 mV con pérdidas**, una reducción aproximada del 46 %.
+Son discrepancias del modelo, no una medición independiente de fricción o aire.
+
+Los tres ajustes empíricos usan los mismos once promedios, con igual peso:
+
+| Modelo | RMSE (mV) | MAE (mV) | Residuo absoluto máximo (mV) | RMSE de validación (mV) |
+| --- | ---: | ---: | ---: | ---: |
+| $A\sqrt{\sin\theta}$ | 0,250 | 0,233 | 0,388 | 0,275 |
+| $A\sqrt{\sin\theta}+b$ | 0,173 | 0,142 | 0,321 | 0,208 |
+| $m\theta+c$ | 0,172 | 0,152 | 0,290 | 0,212 |
+
+La validación excluye un ángulo completo cada vez. El gráfico muestra
+**residuos absolutos** $|M_i-f(\theta_i)|$, con **puntos sin líneas**:
+círculos, cuadrados y triángulos, siguiendo la preferencia visual del usuario
+por el gráfico de `main.tex`. No interpretar la similitud de los ajustes
+empíricos como identificación de una ley física nueva.
 
 ## 5. Simulador web
 
@@ -240,15 +349,17 @@ El **modelo circular del 03-11** pasó seis casos con una referencia independien
 
 ## 8. Pendientes de trabajo
 
-- [ ] Confirmar orientación real de la captadora circular, radio medio y vueltas con mayor precisión, centro de cruce y pivote del riel.
-- [ ] Concretar el circuito y protocolo para medir U_pk, según main.pdf; la estimación de campo magnético sigue siendo una posible ampliación.
-- [ ] Añadir al simulador conexión directa sin resistencia externa.
-- [ ] Reemplazar parámetros de ejemplo por los del aparato: B₀, dimensiones y separación de bobinas, vueltas, área y R propia de la captadora, carga y sonda.
-- [ ] Medir ruido y línea base; registrar una pasada y ajustar escalas y disparo.
-- [ ] Probar un filtro RC pasabajos, registrar R y C, y comprobar que no distorsione el voltaje pico, especialmente a la mayor inclinación.
-- [ ] Registrar repeticiones por ángulo con condiciones de liberación constantes e incertidumbres.
-- [ ] Comparar señal real con predicción y revisar pérdidas mecánicas o respuesta eléctrica si hace falta.
-- [ ] Si se retoma la alternativa de la galletera, caracterizar su bobina fija (no confundir con el rotor o inducido). Actualmente se trabaja con la captadora circular provisional; no se ha adoptado la alternativa de motor.
+- [x] Incorporar en el informe ampliado la fórmula central de Helmholtz y su referencia.
+- [x] Añadir los diagramas de bobinas en paralelo y del RC con salida sobre el capacitor.
+- [x] Comparar picos y residuos absolutos y las predicciones con/sin pérdidas.
+- [x] Preparar el informe de presentación en tres páginas y la guía de justificación aparte.
+- [ ] Confirmar vueltas, dimensiones, centro de cruce y orientación del montaje con mayor precisión.
+- [ ] Verificar que 3,42 A corresponde al total de la fuente y confirmar las corrientes por rama.
+- [ ] Cuantificar incertidumbres de campo, ángulo y voltaje; completar los campos de portada del informe.
+- [ ] Medir la rapidez del carrito equipado de forma independiente y verificar el centrado para cada ángulo.
+- [ ] Caracterizar resistencia propia e inductancia de la captadora, ruido y efecto del RC sobre las amplitudes. El RC está documentado, pero no hay aquí una comparación controlada con/sin filtro que cuantifique su mejora.
+- [ ] Si se retoma la web, actualizar explícitamente sus parámetros y añadir conexión directa sin resistencia externa; no confundir sus ejemplos con el montaje del informe.
+- [ ] La alternativa de bobina de galletera sigue sin adoptarse; caracterizarla solo si se retoma.
 
 ## 9. Registro de próximas mediciones
 
@@ -445,3 +556,78 @@ El usuario dio por terminada la sesión por hoy. Las lecturas quedan recomendada
 sin confirmación de haberlas realizado. Al retomar, siguen pendientes la
 caracterización de señal y ruido y el ensayo del filtro descrito arriba; no se
 registraron nuevas mediciones ni pruebas del montaje.
+
+
+### 29-11-2026 — Informe ampliado, predicciones y preparación de presentación
+
+Se revisaron la bitácora única, los dos README, el LEEME del análisis y las
+dos bitácoras históricas incluidas en el ZIP de antecedentes. Se creó
+`main_ampliado.tex` como copia de `main.tex` para trabajar sin modificar el
+original. También se revisaron los archivos del laboratorio 2 para el modelo
+mecánico del mismo carrito, sin editarlos.
+
+**Correcciones de parámetros y decisiones:**
+
+- Captadora: de la estimación provisional de 50 vueltas a aproximadamente
+  **90 vueltas**, con radio 4 cm.
+- Bobinas grandes: se exploraron primero 250 vueltas y 3,42 A por bobina;
+  esas hipótesis fueron reemplazadas por aproximadamente **125 vueltas por
+  bobina** y **1,71 A por rama**, suponiendo 3,42 A totales en paralelo.
+- Campo experimental: el recuerdo de **1,2 mT fue corregido por el usuario**;
+  se conserva aproximadamente **1 mT**, con el intervalo 1,00–1,05 mT.
+- El esquema eléctrico muestra terminales de referencia invertidos en una
+  bobina: positivo de fuente a $+_1$ y $-_2$, negativo a $-_1$ y $+_2$.
+  Esto sigue siendo paralelo; los signos de terminal no son el potencial
+  impuesto por la fuente. La orientación y el bobinado determinan la suma de campos.
+- Se unificaron los picos en magnitudes medias absolutas y se sustituyeron
+  los residuos unidos por líneas por valores absolutos representados solo
+  como puntos. Los resultados finales figuran en la sección 4.6.
+
+**Decisiones editoriales para la presentación:**
+
+- Mantener solo la expresión final del campo central de Helmholtz y una
+  explicación breve del modelo mecánico. Las derivaciones extensas quedan aparte.
+- Retirar la sección de calibración con laboratorio 2 y su gráfica del informe;
+  conservar únicamente la comparación de predicciones con y sin rozamiento.
+- Quitar referencias conversacionales a versiones anteriores o a un «informe
+  original», y abreviar lo que ya se observa en los gráficos.
+- Suprimir la tabla de picos redundante; mantener los gráficos, los diagramas,
+  la tabla de errores y las referencias.
+- Corregir saltos forzados, columnas y ubicación de figuras. Se pasó de siete
+  páginas con espacios vacíos a **tres páginas**, sin reducir el tamaño del texto.
+
+**Archivos para retomar:**
+
+- [Informe editable](main_ampliado.tex) y [PDF de presentación](entregables/main_ampliado.pdf).
+- [Guía de justificación editable](justificacion_formulas.tex) y
+  [PDF de la guía](justificacion_formulas.pdf): fuerzas, movimiento con pérdidas,
+  reparto de corrientes, derivación de Helmholtz y del campo transversal,
+  flujo/Faraday, RC y métricas de ajuste. Su contenido detallado es apoyo de
+  estudio y no forma parte del informe de presentación.
+- [Análisis ampliado](analisis/analisis_ampliado.py),
+  [modelo mecánico](analisis/modelo_mecanico.py),
+  [instrucciones](analisis/LEEME.txt) y
+  [parámetros mecánicos](analisis/calibracion_mecanica.json).
+- [Picos absolutos promediados](analisis/picos_absolutos_promedios.txt),
+  [errores de ajustes](analisis/comparacion_ajustes.csv),
+  [errores de predicciones](analisis/comparacion_predicciones_mecanicas.csv)
+  y [predicción de Helmholtz](analisis/prediccion_helmholtz.csv).
+- [Gráfico comparativo](figuras/ajustes_ampliados.pdf) y
+  [residuos absolutos](figuras/residuos_ampliados.pdf).
+  `figuras/calibracion_mecanica.pdf` queda como apoyo del análisis y no se
+  incluye en el informe.
+
+**Verificación:** se contrastaron la solución mecánica analítica y sus tiempos
+de llegada con integración numérica de la ecuación diferencial. El campo
+transversal mediante integrales elípticas coincidió con Biot–Savart integrado
+directamente en tres posiciones. Refinar la cuadratura y las mallas espacial y
+temporal cambió los picos menos del 0,002 % en los casos comprobados. Se
+compilaron el informe y la guía y se inspeccionaron las figuras; la versión
+final del informe tiene tres páginas, sin referencias indefinidas ni
+advertencias de contenido que exceda los márgenes en la compilación revisada.
+Estas comprobaciones verifican el cálculo y la edición, no sustituyen una
+validación experimental de pérdidas o de parámetros del aparato.
+
+Además, se adaptaron los delimitadores matemáticos de los Markdown del proyecto
+a `$...$` y `$$...$$` para Obsidian, preservando los bloques de código: cuatro
+de los seis archivos revisados requirieron cambios.

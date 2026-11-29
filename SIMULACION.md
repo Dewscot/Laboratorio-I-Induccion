@@ -27,13 +27,13 @@ Fuente: [marco teorico julio.pdf](<documentos/borradores/marco teorico julio.pdf
 
 Se calcula:
 
-\[
+$$
 a=g\sin\theta,\quad s(t)=\tfrac12at^2,\quad v(t)=at,
-\]
-\[
+$$
+$$
 \Phi_B(s)=B_0 h\,\ell_{\mathrm{dentro}}(s)\cos\beta,
 \qquad \mathcal E=-N_e\frac{d\Phi_B}{ds}v.
-\]
+$$
 
 Aquí h es el **ancho transversal** de la espira y ℓ_dentro es la longitud de su solapamiento con la región de campo. Se incluye la entrada, la salida y la posible cancelación si ambos lados de la espira se encuentran en campo uniforme. Al entrar aparece un pulso; al salir, otro de signo contrario. La orientación elegida de la normal fija el signo; invertir los cables lo invierte.
 
@@ -72,9 +72,9 @@ Los pulsos duran unos **70 ms** y **57 ms**; la rapidez al centro es **1,60 m/s*
 
 Si falta B, el campo central ideal puede estimarse con la ecuación 6 de Julio:
 
-\[
+$$
 B_0=\left(\frac45\right)^{3/2}\frac{\mu_0N_H I_H}{R_H}.
-\]
+$$
 
 N_H son las vueltas **por bobina de Helmholtz**, distintas de las vueltas N_e de la espira móvil. Por ejemplo, N_H = 200, R_H = 0,15 m e I_H = 1 A darían aproximadamente 1,20 mT. También son valores ilustrativos. Esta fórmula no determina la longitud efectiva de campo ni su perfil fuera del centro.
 
@@ -92,11 +92,11 @@ N_H son las vueltas **por bobina de Helmholtz**, distintas de las vueltas N_e de
 
 La corriente y el voltaje medido son distintos de la fem:
 
-\[
+$$
 R_{\rm ef}=R_L\parallel R_{\rm entrada},\qquad
 i=\frac{\mathcal E}{r_e+R_{\rm ef}},\qquad
 V_R=\mathcal E\frac{R_{\rm ef}}{r_e+R_{\rm ef}}.
-\]
+$$
 
 Para medir voltaje interesa una carga efectiva grande frente a la resistencia propia; para aumentar corriente, una resistencia total menor. Aumentar la resistencia del alambre no ayuda a inducir más fem.
 

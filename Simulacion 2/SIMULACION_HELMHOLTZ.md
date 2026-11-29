@@ -40,19 +40,19 @@ Si en la realidad el riel gira alrededor de un extremo, y no alrededor del centr
 
 El carrito parte desde el reposo y se mueve con
 
-\[
+$$
 a=g\sin\theta, \qquad s(t)=\tfrac12 at^2,\qquad v(t)=at.
-\]
+$$
 
 Para el campo se calcula numéricamente la **componente transversal** de `B` en el plano medio de dos anillos coaxiales de radio `R` separados una distancia `D`, con corrientes iguales y del mismo sentido. Se integra la ley de Biot–Savart a lo largo de los anillos, normalizando el resultado para que en el centro sea el `B0` introducido por el usuario.
 
 Luego se integra el campo **sobre el área de la espira rectangular**, y se obtiene la fem y el voltaje de carga:
 
-\[
+$$
 \Phi_B(s)=\iint_{S(s)}\vec B\cdot d\vec S,\qquad
 \mathcal E(t)=-N_e\frac{d\Phi_B}{ds}v(t),\qquad
 V_R\simeq\frac{R_{\mathrm{ef}}}{r_e+R_{\mathrm{ef}}}\mathcal E.
-\]
+$$
 
 La resistencia efectiva `R_ef` incluye la carga en paralelo con la impedancia de entrada idealizada del osciloscopio.
 
@@ -79,9 +79,9 @@ En el modelo, el pico principal antes del centro y el posterior tienen signos op
 
 Si se conserva toda la geometría al inclinar el riel, el modelo predice aproximadamente
 
-\[
+$$
 U_{\rm pk}\propto\sqrt{\sin\theta}.
-\]
+$$
 
 **Importante:** este resultado requiere que la trayectoria y la orientación de la espira sean equivalentes para todos los ángulos. Si cambia el centro de cruce o la posición vertical respecto de las bobinas, esta relación puede dejar de cumplirse.
 

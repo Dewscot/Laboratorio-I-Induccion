@@ -1,0 +1,400 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,geometry,booktabs,siunitx,hyperref}
+\geometry{margin=2.3cm}
+\sisetup{output-decimal-marker={,}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5em}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\title{Justificación de las fórmulas del experimento de inducción}
+\author{Guía de estudio del carrito sobre el plano inclinado}
+\date{}
+\begin{document}
+\maketitle
+La cadena del modelo es: fuerzas sobre el carro, posición y rapidez, flujo
+magnético, fuerza electromotriz y voltaje después del filtro. Esta guía
+explica las expresiones del informe y las empleadas en los cálculos. Los
+nombres de las fórmulas se usan como referencia porque su numeración puede
+cambiar al editar el informe.
+
+\section{Rapidez ideal en el plano inclinado}
+Elegimos $s$ positivo hacia abajo del riel. La componente del peso en esa
+dirección es $mg\sin\theta$. La normal equilibra la componente perpendicular,
+$N_\perp=mg\cos\theta$, si no hay otras fuerzas normales apreciables.
+Sin resistencia, la segunda ley de Newton da
+\[
+ ma=mg\sin\theta\quad\Longrightarrow\quad a=g\sin\theta.
+\]
+Para un carrito liberado desde el reposo y con aceleración constante,
+$s=at^2/2$ y $v=at$. Eliminando $t$ resulta $v^2=2as$ y, por tanto,
+\[
+ \boxed{v(s,\theta)=\sqrt{2gs\sin\theta}}.
+\]
+$s$ es la distancia desde la liberación, no una coordenada arbitraria sobre
+la regla. Para llegar al centro se usa $s=d=0{,}60$ m. Con $g=9{,}81$ m/s$^2$,
+la rapidez ideal es 1,013 m/s a 5 grados y 1,746 m/s a 15 grados.
+Con pérdidas o impulso inicial esta expresión ya no describe exactamente
+la rapidez real. Si $v_0\ne0$ y la aceleración es constante,
+$v^2=v_0^2+2as$.
+
+\section{Qué significa la sección 2.2 del informe}
+La ecuación es una suma de fuerzas a lo largo del riel:
+\[
+ \boxed{m\frac{dv}{dt}=mg\sin\theta-\mu_{\rm ef}mg\cos\theta-bv}.
+\]
+El lado izquierdo es masa por aceleración. A la derecha, $mg\sin\theta$
+impulsa al carro hacia abajo; los signos negativos indican fuerzas que
+se oponen al descenso.
+
+\subsection{Rozamiento efectivo}
+Se propone una resistencia $F_r=\mu_{\rm ef}N_\perp$, por lo que
+$F_r=\mu_{\rm ef}mg\cos\theta$. Este término es una parametrización
+aproximada de pérdidas de ruedas, ejes y contacto con el riel. Un carrito
+rueda: $\mu_{\rm ef}$ no es automáticamente un coeficiente de fricción
+cinética por deslizamiento. Tampoco se deduce que toda diferencia entre
+datos y movimiento ideal sea fricción: pueden intervenir error angular,
+cronometraje, inercia de las ruedas e impulso de liberación.
+
+\subsection{Término viscoso}
+Se adopta $F_v=bv$ para representar una resistencia que aumenta con la
+rapidez. $b$ tiene unidades kg/s y es no negativo. Es un modelo efectivo,
+no una ley aerodinámica comprobada para este carro. El arrastre puede tener
+otras dependencias, incluido $v^2$; su forma depende del régimen del flujo
+y de la geometría \cite{drag}. No se ha caracterizado ese régimen aquí.
+Por eso no identificamos $b$ exclusivamente con resistencia del aire.
+
+Al dividir por la masa aparecen las combinaciones que realmente se estiman:
+\[
+ \frac{dv}{dt}=a_0-\gamma v,\qquad
+ a_0=g(\sin\theta-\mu_{\rm ef}\cos\theta),\qquad \gamma=\frac bm.
+\]
+$\gamma$ se expresa en s$^{-1}$. Sin conocer la masa total equipada no
+podemos convertir $\gamma$ en $b$, ni calcular una fuerza viscosa en newtons.
+La expresión se aplica durante el descenso, para $v\geq0$; no describe la
+fricción estática ni el inicio del movimiento si $a_0\leq0$.
+
+\subsection{Solución utilizada para calcular las curvas}
+Multiplicamos $dv/dt+\gamma v=a_0$ por el factor integrante $e^{\gamma t}$:
+\[
+ \frac{d}{dt}(ve^{\gamma t})=a_0e^{\gamma t}.
+\]
+Integramos desde la liberación, con $v(0)=0$:
+\[
+ v(t)=\frac{a_0}{\gamma}(1-e^{-\gamma t}).
+\]
+Una segunda integración con $s(0)=0$ da
+\[
+ s(t)=\frac{a_0}{\gamma}\left[t-\frac{1-e^{-\gamma t}}{\gamma}\right].
+\]
+La verificación consiste en derivar $s$ para obtener $v$, y derivar $v$
+para comprobar $\dot v=a_0-\gamma v$. Expandiendo
+$e^{-\gamma t}=1-\gamma t+(\gamma t)^2/2-\cdots$, se recuperan
+$v=a_0t$ y $s=a_0t^2/2$ cuando $\gamma\to0$.
+No se necesita una fórmula explícita $t(s)$: para cada distancia se resuelve
+numéricamente $s(t)=d$ y se evalúa la rapidez en ese instante.
+
+\subsection{De dónde salen los parámetros de resistencia}
+Los siete tiempos medios del laboratorio 2 corresponden a recorridos de
+0,495 y 0,695 m, medidos desde $x_0=20{,}5$ cm. Se emplea
+$d=x_f-x_0$. En el caso ideal, $a=2d/t^2$ se deduce de $d=at^2/2$;
+con resistencia viscosa se ajustan directamente los tiempos, porque la
+aceleración deja de ser constante.
+
+La función que minimiza el programa es
+\[
+ Q=\sum_{i=1}^{7}\left(\frac{t_{\rm mod}(d_i,\vartheta_{j(i)};\mu,\gamma)-\bar t_i}
+ {0{,}30\,\mathrm{s}}\right)^2
+ +\sum_{j=1}^{6}\left(\frac{\vartheta_j-\theta_j}{0{,}5^\circ}\right)^2.
+\]
+Las $\vartheta_j$ son ángulos auxiliares estimados alrededor de las lecturas;
+los dos recorridos a 5 grados comparten la misma $\vartheta_j$.
+Las denominaciones 0,30 s y 0,5 grados son escalas de error adoptadas en el
+laboratorio 2. Se fija $g=9{,}81$ m/s$^2$, con $\mu,\gamma\geq0$.
+La incertidumbre de distancia y los sesgos compartidos de cronometraje y
+cero angular se omiten en este ajuste.
+
+El modelo con solo rozamiento da $\mu\simeq0{,}00736$.
+El modelo conjunto da $\mu\simeq0{,}00120$ y $\gamma\simeq0{,}295$ s$^{-1}$.
+La diferencia entre ambos $\mu$ es esperable: al incorporar otra fuerza,
+las pérdidas se reparten entre parámetros. Sus errores formales son grandes,
+especialmente en el modelo conjunto: no hay una determinación precisa y
+separada de cada mecanismo. Usar estos valores en inducción supone que las
+pérdidas por unidad de masa se conservan al añadir captadora y cables.
+
+\section{Corrientes en las dos bobinas en paralelo}
+Ambas ramas están sometidas al mismo voltaje de la fuente. En régimen
+continuo estacionario, la ley de Ohm y la conservación de corriente dan
+\[
+ I_1=\frac{U}{R_1},\qquad I_2=\frac{U}{R_2},\qquad I_T=I_1+I_2.
+\]
+Eliminando $U$:
+\[
+ I_1=I_T\frac{R_2}{R_1+R_2},\qquad
+ I_2=I_T\frac{R_1}{R_1+R_2}.
+\]
+Con $R_1\simeq R_2\simeq1$ ohm, cada corriente es aproximadamente
+$I_T/2$. Si $I_T=3{,}42$ A, resulta $I_H\simeq1{,}71$ A por bobina.
+En el encendido, la inductancia puede afectar los transitorios; el cálculo
+usa corrientes ya estabilizadas. Los signos de referencia de los terminales
+no determinan solos el campo: también importan el bobinado y la orientación.
+
+\section{Campo de una bobina circular y del par de Helmholtz}
+\subsection{Fuente de la fórmula}
+La referencia del campo central es el manual del Departamento de Física de
+la Universidad de Basilea, \emph{IE4: Specific Charge of the Electron},
+febrero de 2021, apéndice A.1, pp. 7--8 impresas, páginas 8--9 del PDF
+\cite{basilea}. Allí se obtiene el campo de un par separado un radio a
+partir de Biot--Savart. La expresión axial de una espira circular también
+se desarrolla en OpenStax, sección 12.4 \cite{espira}.
+Los parámetros de nuestro aparato no se toman del aparato de ese manual.
+
+\subsection{Campo axial de una bobina}
+La ley de Biot--Savart es
+\[
+ d\vec B=\frac{\mu_0I}{4\pi}
+ \frac{d\vec\ell\times(\vec r-\vec r\,')}{|\vec r-\vec r\,'|^3}.
+\]
+Para una espira de radio $R_H$, en un punto a distancia axial $z$, las
+componentes perpendiculares se cancelan por simetría. La componente axial
+integrada usa $\int d\ell=2\pi R_H$. Multiplicando por $N_H$ vueltas:
+\[
+ B_{\rm una}(z)=\frac{\mu_0N_H I_H R_H^2}{2(R_H^2+z^2)^{3/2}}.
+\]
+Para centros en $z=\pm h/2$, se suman las dos contribuciones desplazadas:
+\[
+ B_z(z)=\frac{\mu_0N_HI_HR_H^2}{2}
+ \left[\frac{1}{(R_H^2+(z-h/2)^2)^{3/2}}
+ +\frac{1}{(R_H^2+(z+h/2)^2)^{3/2}}\right].
+\]
+La suma corresponde a campos en el mismo sentido. Esta expresión supone
+vueltas circulares coincidentes, corrientes iguales y ausencia de núcleo.
+
+\subsection{Campo central de Helmholtz}
+En $z=0$, los dos términos son iguales. Si además $h=R_H$,
+\[
+ B_0=\frac{\mu_0N_HI_HR_H^2}{(R_H^2+R_H^2/4)^{3/2}}
+ =\boxed{\left(\frac45\right)^{3/2}\frac{\mu_0N_HI_H}{R_H}}.
+\]
+$N_H$ es el número de vueltas \textbf{de cada bobina}; la suma de ambas
+ya está incluida. No hay que multiplicar otra vez por dos.
+Con $N_H=125$, $I_H=1{,}71$ A, $R_H=0{,}20$ m y
+$\mu_0\simeq4\pi\times10^{-7}$ T m/A, resulta $B_0\simeq0{,}961$ mT.
+El intervalo experimental 1,00--1,05 mT está próximo, con diferencias
+relativas $(B_{\rm exp}-B_0)/B_{\rm exp}$ de aproximadamente 4--8\,\%.
+Invertir la fórmula da $I_H=B_0R_H/[\mu_0N_H(4/5)^{3/2}]$:
+para 1 mT se requieren aproximadamente 1,78 A por bobina.
+
+\subsection{Por qué se calcula también el campo transversal}
+El carrito cruza el plano medio entre las bobinas: no avanza a lo largo
+de su eje común. No es correcto sustituir la distancia recorrida por la
+coordenada $z$ en la expresión axial. Para derivar la expresión transversal,
+parametrizamos una espira con
+\[
+ \vec r\,'=(R_H\cos\varphi,R_H\sin\varphi,h/2),\quad
+ \vec r=(\rho,0,0),\quad
+ d\vec\ell=(-R_H\sin\varphi,R_H\cos\varphi,0)d\varphi.
+\]
+La componente $z$ del producto cruz es
+$(R_H^2-R_H\rho\cos\varphi)d\varphi$. La distancia al cuadrado es
+$D=R_H^2+\rho^2+(h/2)^2-2R_H\rho\cos\varphi$.
+Las contribuciones axiales de las dos bobinas se suman; por eso
+\[
+ B_z(\rho,0)=\frac{\mu_0N_HI_H}{2\pi}
+ \int_0^{2\pi}\frac{R_H^2-R_H\rho\cos\varphi}{D^{3/2}}\,d\varphi.
+\]
+Esta extensión se ha deducido aquí de Biot--Savart para nuestra geometría;
+no se presenta como una fórmula copiada del manual de Basilea.
+En $\rho=0$ reproduce el campo central. El programa evalúa una expresión
+equivalente mediante integrales elípticas y se contrastó con la integral
+angular directa. Para una trayectoria centrada, el centro de la captadora
+está a distancia radial $\rho=|s-d|$ del eje, con $d=0{,}60$ m.
+
+\section{Flujo, ley de Faraday y predicción del voltaje}
+El flujo por vuelta se define como
+\[
+ \Phi_B(s)=\int_{S(s)}\vec B\cdot d\vec S.
+\]
+Si el campo fuera uniforme sobre una espira plana se reduciría a
+$BA\cos\alpha$, con $\alpha$ entre el campo y la normal. La inclinación
+$\theta$ del riel no debe confundirse con ese ángulo. En el modelo lateral
+la normal permanece transversal: no se introduce un factor adicional
+$\cos\theta$.
+
+Para la captadora circular de radio $r$, $A=\pi r^2$; con $r=0{,}04$ m,
+$A\simeq0{,}00503$ m$^2$. Para integrar el campo no uniforme sobre el disco,
+\[
+ \Phi_B(s)=\int_0^r\!\int_0^{2\pi}
+ B_z\!\left(\sqrt{(s-d+u\cos\psi)^2+(u\sin\psi)^2},0\right)
+ u\,d\psi\,du.
+\]
+El factor $u$ es el jacobiano de las coordenadas polares. Las aproximadamente
+90 vueltas captadoras se modelan con el mismo flujo por vuelta.
+
+Faraday--Lenz y la regla de la cadena dan \cite{serway}
+\[
+ \boxed{\mathcal E=-N\frac{d\Phi_B}{dt}
+ =-N\frac{d\Phi_B}{ds}\frac{ds}{dt}
+ =-N\frac{d\Phi_B}{ds}v(t)}.
+\]
+El signo depende del sentido elegido para la normal y los terminales, y
+expresa oposición al cambio de flujo. La entrada y la salida producen
+lóbulos opuestos. Un campo estacionario no implica flujo constante para
+una espira que atraviesa regiones con distinto campo.
+
+Si se usa la rapidez ideal se obtiene
+$\mathcal E_H(s,\theta)=-N\Phi'_H(s)\sqrt{2gs\sin\theta}$.
+Si se incluyen pérdidas se conserva Faraday y se sustituyen las funciones
+$s(t)$ y $v(t)$ por las soluciones mecánicas correspondientes. La fórmula
+con raíz no se aplica sin cambios al caso viscoso.
+
+\section{Por qué se ajusta una raíz de seno}
+Si el perfil $\Phi_B(s)$ se conserva al variar la inclinación, el modelo
+ideal tiene $v(s,\theta)=\sqrt{2gs}\sqrt{\sin\theta}$. Por tanto,
+$\mathcal E(s,\theta)=F(s)\sqrt{\sin\theta}$. Al tomar los extremos de
+cada lóbulo, el factor angular sale de la maximización:
+\[
+ |V_\pm(\theta)|\simeq A_\pm\sqrt{\sin\theta}.
+\]
+El paso de fem a voltaje requiere que el circuito afecte de forma comparable
+las pasadas. Un filtro con distorsión dependiente de la duración rompe esa
+proporcionalidad exacta. También puede cambiar el perfil si se descentra
+el cruce. Las dos amplitudes pueden diferir porque el carro acelera durante
+el recorrido y los extremos aparecen en posiciones distintas.
+
+Como $v_c=\sqrt{2gd}\sqrt{\sin\theta}$, escribir $|V_\pm|=K_\pm v_c$
+con $K_\pm$ ajustado equivale a $A_\pm=K_\pm\sqrt{2gd}$: es el mismo
+ajuste, no otra predicción independiente.
+Los modelos $A\sqrt{\sin\theta}+b$ y $m_\theta\theta+c$ son comparaciones
+empíricas. El segundo puede aproximar una función suave en un intervalo
+corto, pero no sustituye una ley física general. En este ajuste el ángulo
+se expresa en grados. El símbolo $b$ del intercepto no es el coeficiente
+viscoso; $m_\theta$ no es la masa del carrito.
+
+\section{Filtro RC pasabajos}
+La salida se mide sobre el capacitor, conectado entre la salida y el retorno.
+Con entrada del instrumento de impedancia alta, la corriente del resistor
+es aproximadamente la del capacitor:
+\[
+ \frac{V_{\rm ent}-V_{\rm sal}}{R}=C\frac{dV_{\rm sal}}{dt},\qquad
+ RC\frac{dV_{\rm sal}}{dt}+V_{\rm sal}=V_{\rm ent}.
+\]
+Para una excitación sinusoidal se sustituye $d/dt$ por $\mathrm i\omega$:
+\[
+ H(f)=\frac{V_{\rm sal}}{V_{\rm ent}}=\frac{1}{1+\mathrm i2\pi fRC},\qquad
+ |H|=\frac{1}{\sqrt{1+(2\pi fRC)^2}}.
+\]
+La constante de tiempo es $\tau=RC$; el corte se define por
+$|H(f_c)|=1/\sqrt2$, de donde $f_c=1/(2\pi RC)$.
+Con 1 k$\Omega$ y 1 $\mu$F, $\tau=1$ ms y $f_c\simeq159$ Hz.
+El capacitor atenúa las componentes rápidas; no amplifica la señal.
+Se desprecia aquí la resistencia propia y la inductancia de la captadora.
+El filtro digital de 5 kHz del osciloscopio es otro procesamiento y su
+respuesta exacta no se incluye en esta predicción.
+
+Para el cálculo temporal, una entrada constante en cada paso $\Delta t$
+produce la actualización exacta del RC para ese escalón:
+\[
+ V_k=e^{-\Delta t/\tau}V_{k-1}+
+ (1-e^{-\Delta t/\tau})V_{{\rm ent},k}.
+\]
+Se obtiene resolviendo la ecuación diferencial con entrada constante en el
+intervalo; el pequeño paso temporal aproxima la señal continua.
+
+\section{Promedios, ajustes y comparación de errores}
+Para cada pasada se resta la línea base $V_0$ antes de comparar los
+picos. Se utilizan las magnitudes de ambos extremos, sin suponer que los
+valores experimentales sean exactamente simétricos. Para cada ángulo se
+promedian los cuatro valores absolutos de las dos pasadas:
+\[
+ M_i=\frac14\sum_{j=1}^2\left(|V_{+,ij}|+|V_{-,ij}|\right).
+\]
+La predicción física se reduce de la misma manera:
+$M_{\rm mod}=(|V_{\rm mod,+}|+|V_{\rm mod,-}|)/2$.
+Así se compara una sola serie de once promedios; no se elimina un lóbulo ni
+se afirma que cambiar su signo elimine la diferencia entre sus amplitudes.
+
+Un ajuste ordinario minimiza $S=\sum_i[y_i-f(\theta_i)]^2$.
+Para $f=Ax$, derivar $S$ respecto de $A$ e igualar a cero da
+$A=\sum_i x_i y_i/\sum_i x_i^2$, con $x_i=\sqrt{\sin\theta_i}$.
+En el cálculo se usa \texttt{curve\_fit}, una implementación de mínimos
+cuadrados \cite{scipy}. Las tres curvas emplean los mismos once promedios.
+
+Definiendo $r_i=y_i-f(\theta_i)$, el gráfico muestra $|r_i|$, con puntos sin unir y un símbolo distinto por modelo. Las medidas numéricas son:
+\[
+ \mathrm{RMSE}=\sqrt{\frac1n\sum_i r_i^2},\qquad
+ \mathrm{MAE}=\frac1n\sum_i|r_i|,\qquad
+ E_{\max}=\max_i|r_i|.
+\]
+Son definiciones de medidas de discrepancia: el RMSE penaliza más los
+residuos grandes, el MAE resume magnitudes absolutas y $E_{\max}$ registra
+el peor caso. Tienen las mismas unidades del voltaje, aquí mV. El RMSE no
+es por sí solo la incertidumbre instrumental ni un error estándar de ajuste.
+
+La validación deja fuera un ángulo y ajusta con los diez restantes:
+\[
+ \mathrm{RMSE}_{\rm CV}=\sqrt{\frac1n\sum_i
+ [y_i-f_{(-i)}(\theta_i)]^2}.
+\]
+$f_{(-i)}$ indica que el punto $i$ no se usó para estimar los parámetros.
+Las repeticiones de un ángulo permanecen agrupadas. Este procedimiento
+comprueba predicción dentro del conjunto; no garantiza extrapolación.
+
+El CSV también contiene $R^2=1-S/S_T$, con $S_T=\sum_i(y_i-\bar y)^2$.
+Se usa la convención centrada incluso en el modelo sin intercepto.
+La columna ajustada se calcula como
+$1-[S/(n-k)]/[S_T/(n-1)]$, con $k$ parámetros estimados. En un modelo
+sin intercepto su interpretación requiere cautela; la comparación del
+informe se apoya principalmente en RMSE, MAE y validación.
+
+Los errores formales de los parámetros son
+$\sigma_{p_j}=\sqrt{C_{jj}}$. En el ajuste ordinario de voltajes,
+$C\simeq[S/(n-k)](J^TJ)^{-1}$, por linealización local y bajo errores
+independientes de igual varianza. El ajuste mecánico ya usa residuos
+normalizados por las escalas asignadas y aproxima
+$C\simeq(J_r^TJ_r)^{+}$, sin reescalar por los residuos; el superíndice
+$+$ denota pseudoinversa. Cerca de las cotas de parámetros y con mala
+identificación, esas matrices no proporcionan intervalos simétricos fiables.
+
+Las mejoras porcentuales del RMSE se calculan con
+\[
+ 100\frac{\mathrm{RMSE}_{\rm base}-\mathrm{RMSE}_{\rm nuevo}}
+ {\mathrm{RMSE}_{\rm base}}.
+\]
+Por ejemplo, pasar de 0,753 a 0,405 mV en la magnitud media absoluta
+representa aproximadamente un 46\,\% de reducción. La mejora de los residuos no prueba por sí sola que
+el mecanismo físico propuesto sea único o esté identificado con precisión.
+
+\section{Cómo se conectan las fórmulas en el programa}
+\begin{enumerate}
+\item Se calibran $\mu_{\rm ef}$ y $\gamma$ con los tiempos del laboratorio 2.
+\item Se calcula el campo del par y su flujo a través de la captadora circular.
+\item Para cada inclinación se obtiene $s(t)$ y $v(t)$, con o sin resistencias.
+\item Se evalúa $-N\Phi'(s)v$ y se pasa esa señal por el RC.
+\item Se extraen ambas amplitudes, se promedian sus valores absolutos y se comparan con los once promedios experimentales.
+\end{enumerate}
+El modelo mecánico está en \texttt{analisis/modelo\_mecanico.py}; el campo,
+el circuito y los gráficos están en \texttt{analisis/analisis\_ampliado.py}.
+No se ajustan los parámetros mecánicos a las amplitudes de inducción.
+Se supone la transferencia entre montajes del mismo carrito y se extrapola
+la calibración por encima de 10 grados; ambas condiciones limitan la comparación.
+
+\begin{thebibliography}{9}
+\bibitem{basilea} Departamento de Física, Universidad de Basilea.
+\emph{IE4: Specific Charge of the Electron}, febrero de 2021.
+Apéndice A.1, pp. 7--8 impresas (páginas 8--9 del PDF).
+\url{https://ap.physik.unibas.ch/PDF/Manuals/English/IE4en.pdf}.
+\bibitem{espira} OpenStax. \emph{University Physics}, vol. 2,
+sección 12.4, Magnetic Field of a Current Loop.
+\url{https://openstax.org/books/university-physics-volume-2/pages/12-4-magnetic-field-of-a-current-loop}.
+\bibitem{drag} OpenStax. \emph{University Physics}, vol. 1,
+sección 6.4, Drag Force and Terminal Speed.
+\url{https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed}.
+\bibitem{serway} R. A. Serway y J. W. Jewett, Jr.
+\emph{Física para ciencias e ingeniería con física moderna}, vol. 2,
+7.\textsuperscript{a} ed., Cengage Learning, 2009. Ley de Faraday--Lenz.
+\bibitem{scipy} SciPy. Documentación de \texttt{scipy.optimize.curve\_fit}.
+\url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.curve_fit.html}.
+\end{thebibliography}
+\end{document}

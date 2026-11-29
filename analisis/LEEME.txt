@@ -38,3 +38,47 @@ el resumen y los valores mencionados en la discusión antes de recompilar.
 Para el informe abre main.tex. En el repositorio, la receta LaTeX Workshop
 ya configurada compila ese archivo al guardar. También puedes ejecutar
 latexmk -pdf main.tex desde la raíz.
+
+Informe ampliado
+
+Ejecutar python analisis/analisis_ampliado.py para reproducir los gráficos
+ajustes_ampliados.pdf, residuos_ampliados.pdf y calibracion_mecanica.pdf,
+los CSV comparacion_ajustes.csv, prediccion_helmholtz.csv y
+comparacion_predicciones_mecanicas.csv y las tablas LaTeX del informe.
+Después compilar main_ampliado.tex. No cambia el informe main.tex ni sus figuras.
+
+Se comparan los picos absolutos en una sola serie. Por ángulo se promedian
+las cuatro magnitudes: los dos extremos de las dos pasadas. Los 44 picos
+individuales quedan visibles en el gráfico; no se impone igualdad exacta entre
+lóbulos. picos_absolutos_promedios.txt conserva los once promedios utilizados.
+La predicción también promedia las magnitudes de ambos extremos. El gráfico
+de residuos usa valores absolutos, puntos sin unir y marcadores o, s y ^.
+Las métricas y la validación se calculan sobre los once promedios agrupados.
+
+Campo: 125 vueltas por bobina, radio y separación de 20 cm. Corriente total
+3,42 A, estimando 1,71 A por rama en paralelo con resistencias de 1 ohm.
+Campo teórico 0,961 mT; campo experimental aproximado 1 mT, intervalo
+consignado 1,00–1,05 mT. El gráfico compara únicamente las variantes sin y con rozamiento.
+Captadora: aproximadamente 90 vueltas y radio 4 cm. Distancia al centro: 0,60 m.
+El cálculo integra el campo sobre la captadora, aplica Faraday y un RC ideal
+de 1 ms. No incluye inductancia ni la respuesta exacta del filtro digital.
+
+modelo_mecanico.py calibra las resistencias con datos_lab2_tiempos.txt,
+copia de los siete tiempos medios del mismo carrito del laboratorio 2.
+Usa x0=20,5 cm, escala temporal 0,30 s y angular 0,5 grados; ajusta tiempos
+con ángulos auxiliares, compartidos para ambas distancias a 5 grados.
+Fija g=9,81 y restringe las resistencias a valores no negativos.
+La ecuación es dv/dt=g(sen(theta)-mu*cos(theta))-gamma*v, con gamma=b/m.
+No se calibra con los voltajes. Parámetros conjuntos: mu~0,00120 y
+gamma~0,295 1/s, con errores formales grandes; no identifican aire por separado.
+Se supone la transferencia al carro equipado; 10–15 grados extrapola lab. 2.
+Los resultados quedan en calibracion_mecanica.json. En la comparación de
+magnitudes medias absolutas, el RMSE baja de 0,753 mV en el ideal a
+0,661 mV con rozamiento y 0,405 mV con ambos términos.
+
+justificacion_formulas.tex y justificacion_formulas.pdf, en la raíz,
+explican las expresiones y sus fuentes, incluida la deducción de Helmholtz.
+
+El informe presenta solo la comparación gráfica sin/con rozamiento;
+el desarrollo de calibración se conserva en la guía de justificación y
+en el código de análisis, y no se incluye como sección del informe.

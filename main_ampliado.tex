@@ -1,0 +1,289 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,geometry,amsmath,graphicx,xcolor,microtype,multicol}
+\usepackage{caption,fancyhdr,booktabs,siunitx,titlesec,hyperref}
+\usepackage[europeanresistors]{circuitikz}
+\geometry{top=1.70cm,bottom=1.65cm,left=1.75cm,right=1.75cm,headheight=14pt}
+\setlength{\columnsep}{0.65cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.38em}
+\titlespacing*{\section}{0pt}{1.45ex}{0.58ex}
+\titlespacing*{\subsection}{0pt}{1.15ex}{0.45ex}
+\sisetup{output-decimal-marker={,},per-mode=symbol,uncertainty-mode=separate}
+\captionsetup{font=small,labelfont=bf,skip=5pt,hypcap=false}
+\definecolor{udecazul}{HTML}{003A70}
+\definecolor{udecoro}{HTML}{C79A2B}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\hypersetup{colorlinks=true,linkcolor=udecazul,citecolor=udecazul,urlcolor=udecazul,
+ pdftitle={Inducción electromagnética de una espira móvil sobre un plano inclinado}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Inducción electromagnética}
+\rhead{\small Laboratorio I}
+\cfoot{\small\thepage}
+
+% Completar los datos del grupo. Las tablas se editan en este archivo.
+\newcommand{\autores}{Julio Bastías, \textit{[integrantes del grupo]}}
+\newcommand{\docente}{\textit{[docente]}}
+\newcommand{\seccion}{\textit{[sección]}}
+\newcommand{\fechaentrega}{\textit{[fecha de entrega]}}
+
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setlength{\dbltextfloatsep}{8pt}
+\begin{document}
+\twocolumn[{
+\begin{minipage}{\textwidth}
+\begin{center}
+  \begin{minipage}{0.46\textwidth}
+    \raggedright\includegraphics[width=0.63\linewidth]{figuras/logo_udec.png}
+  \end{minipage}
+  \begin{minipage}{0.46\textwidth}
+    \raggedleft\includegraphics[width=0.63\linewidth]{figuras/logo_fcfm.png}
+  \end{minipage}
+
+  {\color{udecoro}\rule{0.91\textwidth}{1.0pt}\par}
+  \vspace{0.13cm}
+  {\large\bfseries Laboratorio I\par}
+  \vspace{0.09cm}
+  {\LARGE\bfseries\color{udecazul} Inducción electromagnética de una espira móvil sobre un plano inclinado\par}
+  \vspace{0.10cm}
+  {\normalsize \autores\par}
+  {\small\itshape Departamento de Física, Universidad de Concepción, Chile\par}
+  {\small Docente \docente\quad $\vert$\quad Sección \seccion\quad $\vert$\quad \fechaentrega\par}
+\end{center}
+
+\begin{abstract}
+Se registró la tensión de una captadora montada en un carrito al pasar
+entre dos bobinas de Helmholtz. Se varió la inclinación entre \ang{5} y
+\ang{15}, con dos pasadas por ángulo. Se compararon los valores absolutos
+de ambos lóbulos mediante una sola magnitud media por ángulo, que pasó de
+\qty{3.59}{\milli\volt} a \qty{5.31}{\milli\volt} entre esos extremos.
+Se contrastaron tres ajustes empíricos y predicciones con distintas pérdidas
+mecánicas. La comparación entre movimiento sin rozamiento y con pérdidas
+reduce el RMSE de la predicción de 0,753 a \qty{0.405}{\milli\volt}.
+
+\textbf{Palabras clave}\enspace ley de Faraday--Lenz, bobinas de Helmholtz, plano inclinado, residuos.
+\end{abstract}
+\end{minipage}
+\vspace{0.3cm}
+}]
+\thispagestyle{empty}
+
+
+\section{Introducción}
+Se estudió cómo cambia la tensión inducida en la espira móvil al variar el ángulo $\theta$ del riel. Se extrajeron los extremos $V_+$ y $V_-$ respecto de la línea base y se compararon sus magnitudes en una única serie de picos absolutos.
+
+\section{Marco teórico}
+\subsection{Movimiento del carrito}
+Para un carrito que parte del reposo, despreciando el rozamiento y el efecto de los cables, la aceleración a lo largo del riel es $g\sin\theta$. Luego de recorrer una distancia $s$, la rapidez ideal es
+\begin{equation}
+  v(s,\theta)=\sqrt{2gs\sin\theta}.
+  \label{eq:velocidad}
+\end{equation}
+Se utiliza $g=\qty{9.81}{\metre\per\second\squared}$ y una distancia al centro de $d=\qty{0.60}{\metre}$.
+
+
+\subsection{Rozamiento y resistencia proporcional a la velocidad}
+Para el mismo carrito sobre el riel, se amplía la ecuación de movimiento a
+\begin{equation}
+ m\dot v=mg\sin\theta-\mu_{\rm ef}mg\cos\theta-bv.
+ \label{eq:mecanica_resistiva}
+\end{equation}
+Aquí $\mu_{\rm ef}$ representa el rozamiento efectivo y $\gamma=b/m$
+la resistencia viscosa por unidad de masa. Se comparan dos curvas:
+sin rozamiento ($\mu_{\rm ef}=\gamma=0$) y con rozamiento efectivo y
+resistencia viscosa ($\mu_{\rm ef}\simeq0{,}00120$ y
+$\gamma\simeq\qty{0.295}{\per\second}$). El término viscoso representa
+pérdidas dependientes de la rapidez, sin atribuirlas exclusivamente al aire.
+
+\begin{minipage}{\linewidth}
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{circuitikz}[american inductors]
+ \draw (0,0) -- (0,1.45);
+ \draw (0,2.35) -- (0,3.8);
+ \draw (0,1.9) circle (.45);
+ \node at (0,2.08) {$+$};
+ \node at (0,1.72) {$-$};
+ \node[left] at (-.55,1.9) {Fuente};
+ \draw[red!75!black] (0,3.8)
+   to[short,i^={$I_{\rm total}=3{,}42\,\mathrm A$}] (3,3.8)
+   to[short,*-] (6.4,3.8);
+ \draw[brown!80!black] (0,0) -- (3,0) to[short,*-] (6.4,0);
+ \draw (3,3.8) to[short,i^={$I_1$}] (3,2.9)
+   to[L,l_={Bobina 1}] (3,.9) -- (3,0);
+ \draw (6.4,3.8) to[short,i^={$I_2$}] (6.4,2.9)
+   to[L,l_={Bobina 2}] (6.4,.9) -- (6.4,0);
+ \node[left,text=red!75!black] at (0,3.4) {$+$};
+ \node[left,text=brown!80!black] at (0,.4) {$-$};
+ \node[right] at (3.12,2.9) {$+_1$};
+ \node[right] at (3.12,.9) {$-_1$};
+ \node[right] at (6.52,2.9) {$-_2$};
+ \node[right] at (6.52,.9) {$+_2$};
+ \node[above] at (3,4.1) {Desde el positivo de la fuente};
+ \node[below] at (3,-.2) {Retorno al negativo de la fuente};
+ \node[below,align=center] at (3,-.85)
+ {$R_1\simeq1\,\Omega$\\$N_1\simeq125$};
+ \node[below,align=center] at (6.4,-.85)
+ {$R_2\simeq1\,\Omega$\\$N_2\simeq125$};
+\end{circuitikz}}
+\captionof{figure}{Bobinas en paralelo con terminales de referencia invertidos:
+fuente positiva a $+_1$ y $-_2$, negativa a $-_1$ y $+_2$.
+Con resistencias iguales, $I_1\simeq I_2\simeq\qty{1.71}{\ampere}$.
+La orientación física permite que los campos se sumen.}
+\label{fig:bobinas_paralelo}
+\end{minipage}
+
+\subsection{Campo de las bobinas de Helmholtz}
+Para dos bobinas iguales, de radio $R_H$, separadas una distancia $R_H$,
+con $N_H$ vueltas cada una y corriente $I_H$ por bobina, el campo en el
+centro es \cite{basilea}
+\begin{equation}
+ B_{0,H}=\left(\frac45\right)^{3/2}\frac{\mu_0N_H I_H}{R_H}.
+ \label{eq:helmholtz}
+\end{equation}
+Con $N_H\simeq125$, $R_H\simeq\qty{0.20}{\metre}$ e
+$I_H\simeq\qty{1.71}{\ampere}$, se obtiene
+$B_{0,H}\simeq\qty{0.961}{\milli\tesla}$, próximo al campo experimental
+estimado de 1,00--1,05 mT. La corriente por bobina se estima a partir de
+\qty{3.42}{\ampere} totales repartidos entre dos ramas en paralelo de
+aproximadamente \qty{1}{\ohm} cada una. La condición de polaridad y orientación
+es que los campos se sumen entre las bobinas.
+
+El campo a lo largo del recorrido se calcula con Biot--Savart y se integra
+sobre el disco de la captadora, de aproximadamente 90 vueltas y radio
+\qty{4}{\centi\metre}. La trayectoria se supone centrada en el plano medio.
+
+\subsection{Ley de Faraday--Lenz}
+Para $N$ vueltas con flujo por vuelta $\Phi_B(s)=\int_S\vec B\cdot d\vec S$,
+la ley de Faraday--Lenz da \cite{serway2009}
+\begin{equation}
+ \mathcal E=-N\frac{d\Phi_B}{dt}=-N\frac{d\Phi_B}{ds}v(t).
+ \label{eq:faraday}
+\end{equation}
+La predicción numérica integra el campo sobre la captadora y utiliza la
+rapidez local, con y sin pérdidas. El voltaje se calcula aplicando un RC
+ideal de \qty{1}{\milli\second}; se omiten la inductancia, la resistencia
+propia y la respuesta exacta del filtro digital.
+
+\subsection{Predicción para los picos}
+Si la trayectoria y el perfil de flujo se conservan, el movimiento ideal
+predice una magnitud media de picos
+\begin{equation}
+ M(\theta)=A\sqrt{\sin\theta}.
+ \label{eq:modelo}
+\end{equation}
+La predicción física promedia las magnitudes de ambos extremos, con el mismo
+criterio aplicado a las mediciones.
+
+\section{Montaje experimental}
+Las bobinas de Helmholtz se colocaron a los lados del riel. La espira iba vertical sobre el carrito, con su normal aproximadamente en la dirección del campo. La fuente indicaba una corriente total de \qty{3.42}{\ampere}. La conexión es en paralelo, con aproximadamente \qty{1}{\ohm} por bobina; se estiman \qty{1.71}{\ampere} en cada rama. El campo experimental estimado es aproximadamente \qty{1}{\milli\tesla}, con valores consignados de \qtyrange[range-phrase={ a },range-units=single]{1000}{1050}{\micro\tesla}.
+
+Se utilizó un filtro RC pasabajos con salida sobre el capacitor, representado en la Figura~\ref{fig:filtro_rc}. Se usaron $R=\qty{1}{\kilo\ohm}$ y $C=\qty{1}{\micro\farad}$. Para ese RC ideal, $RC=\qty{1}{\milli\second}$ y $f_c\approx\qty{159}{\hertz}$.
+
+\begin{minipage}{\linewidth}
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{circuitikz}
+ \draw (0,0) to[sV,l_={$\mathcal E(t)$}] (0,2.7)
+       to[R,l={$R_{\mathrm{propia}}$}] (2.2,2.7)
+       to[R,l={$R=1\,\mathrm{k\Omega}$}] (5,2.7)
+       -- (7.2,2.7);
+ \draw (5,2.7) to[C,l_={$C=1\,\mathrm{\mu F}$},*-*] (5,0);
+ \draw (0,0) -- (7.2,0);
+ \draw (7.2,2.7) node[ocirc]{} node[right]{CH1: punta};
+ \draw (7.2,0) node[ocirc]{} node[right]{CH1: masa};
+ \draw (5,0) node[ground]{};
+ \draw (6.4,2.1) to[open,v^={$V_{\mathrm{sal}}$}] (6.4,.4);
+ \node[align=center] at (1.1,-.65) {Captadora equivalente};
+\end{circuitikz}}
+\captionof{figure}{Filtro RC pasabajos empleado: resistencia en serie y
+capacitor entre la salida y el retorno de la captadora. CH1 mide en paralelo
+con el capacitor. $R_{\mathrm{propia}}$ representa el alambre y las conexiones,
+no la resistencia de las bobinas grandes.}
+\label{fig:filtro_rc}
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+  \centering
+  \includegraphics[width=0.80\linewidth]{figuras/montaje_real.jpg}
+  \captionof{figure}{Carrito con espira, bobinas de Helmholtz, circuito RC y osciloscopio. Fotografía del grupo.}
+  \label{fig:montaje}
+\end{minipage}
+
+
+\section{Procedimiento y análisis}
+Se ajustó la inclinación elevando un extremo del riel. En cada pasada se soltó el carrito desde el reposo a \qty{60}{\centi\metre} del centro, medidos sobre el riel. El RIGOL DHO804 registró la señal en CH1. La columna \texttt{MATH1V} contiene la traza del filtro digital pasa-bajos de CH1. Una fotografía del menú muestra un corte de \qty{5}{\kilo\hertz} para ese filtro.
+
+De los 32 registros se seleccionaron dos pasadas por ángulo (22 en total). Entre \ang{5} y \ang{9} se usaron \texttt{Rep1.1} y \texttt{Rep2.1}, tomadas después de recentrar el riel para acercar la trayectoria al centro de las bobinas. Para los demás ángulos se usaron \texttt{Rep1} y \texttt{Rep2}.
+
+\subsection{Extracción de los picos}
+Se convirtió \texttt{MATH1V} a milivoltios y se aplicó una mediana móvil de 21 muestras para reducir picos aislados. Se ubicó el máximo de la traza suavizada y se buscó el mínimo en una ventana anterior. Se tomó como línea base la mediana de la señal en los tramos alejados de los pulsos y se restó de ambos extremos. Los detalles de las ventanas se registraron en \texttt{analisis/LEEME.txt}.
+
+\begin{minipage}{\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figuras/traza_10_grados.pdf}
+  \captionof{figure}{Primera pasada a \ang{10}. Los puntos indican los extremos usados. La escala vertical se acota para mostrar los pulsos.}
+  \label{fig:traza}
+\end{minipage}
+
+
+\begin{figure*}[t]
+\centering
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=.94\linewidth]{figuras/ajustes_ampliados.pdf}
+    \caption{Picos absolutos: ajustes a los promedios (izquierda) y predicción física con y sin rozamiento (derecha). Círculos grises: picos individuales; negros: promedios.}
+    \label{fig:ajustes}
+  \end{minipage}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.68\linewidth]{figuras/residuos_ampliados.pdf}
+\caption{Residuos absolutos y errores de los ajustes, en mV. CV: validación dejando fuera un ángulo cada vez.}
+\label{fig:residuos}
+\par\medskip
+\input{analisis/tabla_errores_ampliados.tex}
+\end{figure*}
+
+\section{Resultados}
+Se analizaron 44 picos absolutos, cuatro por ángulo. La magnitud comparada es
+\[
+ M_i=\frac14\sum_{j=1}^{2}(|V_{+,ij}|+|V_{-,ij}|).
+\]
+Los once promedios se ajustaron con igual peso a
+$A\sqrt{\sin\theta}$, $A\sqrt{\sin\theta}+b$ y $m\theta+c$.
+La Figura~\ref{fig:ajustes} reúne los ajustes y la predicción física.
+
+\section{Comparación de residuos}
+Se comparan los residuos absolutos $|M_i-f(\theta_i)|$ de los once
+promedios. La tabla reúne RMSE, MAE, desviación máxima y validación por ángulo
+(CV), con igual peso para cada promedio.
+
+La comparación numérica se resume en la tabla de la
+Figura~\ref{fig:residuos}. Los dos modelos con término constante tienen
+rendimientos próximos; su mejora no basta para identificar una ley física
+distinta. Las incertidumbres instrumentales de tensión y los cambios de
+centrado no se incorporaron al ajuste. Además, el cambio de serie entre
+9 y 10 grados impide separar completamente los efectos de inclinación y
+trayectoria. Los parámetros de la variante con pérdidas son aproximados;
+no identifican por separado el arrastre del aire.
+
+\section{Conclusiones}
+La dependencia $\sqrt{\sin\theta}$ describe la tendencia general, pero
+el contraste cuantitativo está limitado por el centrado y las incertidumbres
+del montaje. Incluir pérdidas reduce el RMSE de la predicción física de
+0,753 a \qty{0.405}{\milli\volt}. Para verificar el modelo se requiere
+medir independientemente la rapidez y mantener la trayectoria entre ángulos.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{serway2009} R. A. Serway y J. W. Jewett, Jr., \emph{Física para ciencias e ingeniería con física moderna}, vol.~2, 7.\textsuperscript{a} ed., Cengage Learning, 2009.
+\bibitem{basilea} Universidad de Basilea, \emph{IE4: Specific Charge of the Electron}, 2021, apéndice A.1, pp.~7--8 (8--9 del PDF). \href{https://ap.physik.unibas.ch/PDF/Manuals/English/IE4en.pdf}{Manual y deducción del campo de Helmholtz}.
+\end{thebibliography}
+
+\end{document}
