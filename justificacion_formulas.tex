@@ -303,13 +303,17 @@ Se obtiene resolviendo la ecuación diferencial con entrada constante en el
 intervalo; el pequeño paso temporal aproxima la señal continua.
 
 \section{Promedios, ajustes y comparación de errores}
-Para cada pasada se resta la línea base $V_0$ antes de comparar los
-picos. Se utilizan las magnitudes de ambos extremos, sin suponer que los
+La comparación vigente lee directamente los extremos en mV de
+\texttt{picos\_positivos\_directos.txt} y
+\texttt{picos\_negativos\_directos.txt}, sin aplicar una nueva corrección
+de línea base ni mediana móvil. Se utilizan las magnitudes de ambos extremos, sin suponer que los
 valores experimentales sean exactamente simétricos. Para cada ángulo se
-promedian los cuatro valores absolutos de las dos pasadas:
+promedian las repeticiones válidas por lóbulo y se da el mismo peso a ambos:
 \[
- M_i=\frac14\sum_{j=1}^2\left(|V_{+,ij}|+|V_{-,ij}|\right).
+ M_i=\frac12\left(\overline{|V_{+,i}|}+\overline{|V_{-,i}|}\right).
 \]
+Se incluyen los 44 extremos, con dos repeticiones de cada lóbulo por ángulo.
+El pico positivo de 12,942190 mV a 10 grados se conserva en el análisis.
 La predicción física se reduce de la misma manera:
 $M_{\rm mod}=(|V_{\rm mod,+}|+|V_{\rm mod,-}|)/2$.
 Así se compara una sola serie de once promedios; no se elimina un lóbulo ni
@@ -362,8 +366,9 @@ Las mejoras porcentuales del RMSE se calculan con
  100\frac{\mathrm{RMSE}_{\rm base}-\mathrm{RMSE}_{\rm nuevo}}
  {\mathrm{RMSE}_{\rm base}}.
 \]
-Por ejemplo, pasar de 0,753 a 0,405 mV en la magnitud media absoluta
-representa aproximadamente un 46\,\% de reducción. La mejora de los residuos no prueba por sí sola que
+Con los archivos de picos directos, el RMSE físico es 0,697 mV sin
+rozamiento y 1,018 mV con pérdidas; el segundo es mayor, por lo que no
+hay una mejora para este conjunto de datos. La mejora de los residuos no prueba por sí sola que
 el mecanismo físico propuesto sea único o esté identificado con precisión.
 
 \section{Cómo se conectan las fórmulas en el programa}

@@ -61,10 +61,10 @@ Se registró la tensión de una captadora montada en un carrito al pasar
 entre dos bobinas de Helmholtz. Se varió la inclinación entre \ang{5} y
 \ang{15}, con dos pasadas por ángulo. Se compararon los valores absolutos
 de ambos lóbulos mediante una sola magnitud media por ángulo, que pasó de
-\qty{3.59}{\milli\volt} a \qty{5.31}{\milli\volt} entre esos extremos.
+\qty{4.55}{\milli\volt} a \qty{6.21}{\milli\volt} entre esos extremos.
 Se contrastaron tres ajustes empíricos y predicciones con distintas pérdidas
-mecánicas. La comparación entre movimiento sin rozamiento y con pérdidas
-reduce el RMSE de la predicción de 0,753 a \qty{0.405}{\milli\volt}.
+mecánicas. El modelo sin rozamiento presenta menor RMSE que la variante con pérdidas
+(0,697 frente a \qty{1.018}{\milli\volt}).
 
 \textbf{Palabras clave}\enspace ley de Faraday--Lenz, bobinas de Helmholtz, plano inclinado, residuos.
 \end{abstract}
@@ -222,12 +222,16 @@ Se ajustó la inclinación elevando un extremo del riel. En cada pasada se solt�
 De los 32 registros se seleccionaron dos pasadas por ángulo (22 en total). Entre \ang{5} y \ang{9} se usaron \texttt{Rep1.1} y \texttt{Rep2.1}, tomadas después de recentrar el riel para acercar la trayectoria al centro de las bobinas. Para los demás ángulos se usaron \texttt{Rep1} y \texttt{Rep2}.
 
 \subsection{Extracción de los picos}
-Se convirtió \texttt{MATH1V} a milivoltios y se aplicó una mediana móvil de 21 muestras para reducir picos aislados. Se ubicó el máximo de la traza suavizada y se buscó el mínimo en una ventana anterior. Se tomó como línea base la mediana de la señal en los tramos alejados de los pulsos y se restó de ambos extremos. Los detalles de las ventanas se registraron en \texttt{analisis/LEEME.txt}.
+Se utilizaron los archivos \nolinkurl{picos_positivos_directos.txt} y
+\nolinkurl{picos_negativos_directos.txt}: cada fila contiene el ángulo y
+los dos extremos medidos, en mV, de las dos pasadas. Se conservaron todos los
+valores y los ángulos consignados, incluido \ang{12}. No se aplicó suavizado
+ni corrección adicional de línea base a estos extremos.
 
 \begin{minipage}{\linewidth}
   \centering
-  \includegraphics[width=\linewidth]{figuras/traza_10_grados.pdf}
-  \captionof{figure}{Primera pasada a \ang{10}. Los puntos indican los extremos usados. La escala vertical se acota para mostrar los pulsos.}
+  \includegraphics[width=\linewidth]{datos/Rep1 10 grados0.png}
+  \captionof{figure}{Primera pasada a \ang{10}: captura del RIGOL DHO804. Izquierda: CH1; derecha: señal con filtro digital pasabajos.}
   \label{fig:traza}
 \end{minipage}
 
@@ -251,10 +255,14 @@ Se convirtió \texttt{MATH1V} a milivoltios y se aplicó una mediana móvil de 2
 \end{figure*}
 
 \section{Resultados}
-Se analizaron 44 picos absolutos, cuatro por ángulo. La magnitud comparada es
+Se analizaron 44 picos absolutos. Para cada ángulo se promedian las
+repeticiones válidas de cada lóbulo y se asigna igual peso a ambos:
 \[
- M_i=\frac14\sum_{j=1}^{2}(|V_{+,ij}|+|V_{-,ij}|).
+ M_i=\frac12\left(\overline{|V_{+,i}|}+\overline{|V_{-,i}|}\right).
 \]
+Se conservan todos los datos, incluido el pico positivo de
+\qty{12.94}{\milli\volt} a \ang{10}.
+
 Los once promedios se ajustaron con igual peso a
 $A\sqrt{\sin\theta}$, $A\sqrt{\sin\theta}+b$ y $m\theta+c$.
 La Figura~\ref{fig:ajustes} reúne los ajustes y la predicción física.
@@ -264,20 +272,16 @@ Se comparan los residuos absolutos $|M_i-f(\theta_i)|$ de los once
 promedios. La tabla reúne RMSE, MAE, desviación máxima y validación por ángulo
 (CV), con igual peso para cada promedio.
 
-La comparación numérica se resume en la tabla de la
-Figura~\ref{fig:residuos}. Los dos modelos con término constante tienen
-rendimientos próximos; su mejora no basta para identificar una ley física
-distinta. Las incertidumbres instrumentales de tensión y los cambios de
-centrado no se incorporaron al ajuste. Además, el cambio de serie entre
-9 y 10 grados impide separar completamente los efectos de inclinación y
-trayectoria. Los parámetros de la variante con pérdidas son aproximados;
-no identifican por separado el arrastre del aire.
+El modelo con constante obtiene el menor RMSE y error de validación.
+La incertidumbre instrumental
+de tensión y los cambios de centrado no se incorporaron al ajuste.
 
 \section{Conclusiones}
 La dependencia $\sqrt{\sin\theta}$ describe la tendencia general, pero
 el contraste cuantitativo está limitado por el centrado y las incertidumbres
-del montaje. Incluir pérdidas reduce el RMSE de la predicción física de
-0,753 a \qty{0.405}{\milli\volt}. Para verificar el modelo se requiere
+del montaje. Con los picos directos, el RMSE es \qty{0.697}{\milli\volt} sin rozamiento
+y \qty{1.018}{\milli\volt} con pérdidas: incorporarlas no mejora la
+concordancia para este conjunto de datos. Para verificar el modelo se requiere
 medir independientemente la rapidez y mantener la trayectoria entre ángulos.
 
 \begin{thebibliography}{9}

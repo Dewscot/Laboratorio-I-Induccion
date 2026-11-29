@@ -1,7 +1,33 @@
 # Bitácora única — Experimento de inducción en plano inclinado
 
-**Creación:** 1 de noviembre de 2026. **Última actualización:** 29 de noviembre de 2026.  
+**Creación:** 1 de noviembre de 2026. **Última actualización:** 29 de noviembre de 2026.
+
 **Documento de trabajo:** desde esta fecha concentra las decisiones, el modelo, la instrumentación, los resultados y los pendientes. Se actualizará conforme avance el experimento.
+
+## Índice y documentos de consulta
+
+Todos los Markdown del proyecto se guardan en esta carpeta. Los comandos y
+las rutas escritas como código se ejecutan desde la raíz del proyecto; los
+enlaces clicables ya están adaptados a esta ubicación.
+
+- [Estado actual y objetivo](#2-estado-actual-y-objetivo).
+- [Montaje y parámetros](#3-montaje-y-geometría-de-referencia).
+- [Modelo físico y análisis](#4-marco-teórico-integrado).
+- [Pendientes](#8-pendientes-de-trabajo).
+- [Historial de avances y decisiones](#10-historial-de-avances-y-decisiones): las entradas finales sustituyen las decisiones anteriores cuando hay correcciones.
+- [Instrucciones del análisis](#instrucciones-del-análisis).
+- [Guía del proyecto y compilación](README_PROYECTO.md).
+- [Simulador web: uso y supuestos](README_SIMULACION_WEB.md).
+- [Simulador anterior: instrucciones y geometría](SIMULACION.md).
+- [Marco teórico inicial](marco_teorico_experimento_plano_inclinado_faraday.md).
+
+**Criterio vigente:** los archivos de picos directos se usan completos, incluido
+el positivo de **12,942190 mV a 10°**. Son 44 extremos y once promedios de
+magnitudes absolutas. Los residuos se muestran como puntos sin unir. El
+informe ampliado tiene tres páginas y compara curvas con/sin rozamiento;
+la calibración del laboratorio 2 queda fuera del informe. Los documentos
+iniciales se conservan como antecedentes: sus parámetros o hipótesis pueden
+haber sido reemplazados por las últimas entradas de esta bitácora.
 
 ## 1. Procedencia y forma de actualizar
 
@@ -11,13 +37,13 @@ galletera (01-11) y los avances y aclaraciones del 03-11. El historial incluye t
 análisis y la preparación del informe ampliado del 29-11.
 
 Los tres registros anteriores se conservan íntegros en un solo
-[respaldo histórico ZIP](documentos/archivo/antecedentes_2026-11-03.zip).
+[respaldo histórico ZIP](../archivo/antecedentes_2026-11-03.zip).
 Se retiraron sus copias sueltas de la raíz para evitar duplicación. El respaldo
 conserva su redacción original y puede describir modelos ya reemplazados.
 
 También se consultaron el [marco teórico](marco_teorico_experimento_plano_inclinado_faraday.md),
-[main.pdf](main.pdf), el [README del proyecto](README.md) y las
-[instrucciones del simulador](simulacion_web/README.md). Estos documentos cumplen
+[main.pdf](../../main.pdf), el [README del proyecto](README_PROYECTO.md) y las
+[instrucciones del simulador](README_SIMULACION_WEB.md). Estos documentos cumplen
 funciones distintas de la bitácora; las nuevas decisiones y avances se registran aquí.
 
 Al actualizar:
@@ -42,9 +68,9 @@ El 04-11 el usuario informó que, en el último laboratorio, el voltaje era dema
 
 ### Estado del informe y análisis al 29-11-2026
 
-El informe de presentación es [main_ampliado.tex](main_ampliado.tex), creado
+El informe de presentación es [main_ampliado.tex](../../main_ampliado.tex), creado
 como copia de `main.tex`; **el original se conservó intacto**. El PDF vigente
-está en [entregables/main_ampliado.pdf](entregables/main_ampliado.pdf) y tiene
+está en [entregables/main_ampliado.pdf](../../entregables/main_ampliado.pdf) y tiene
 **tres páginas**. Esta sesión procesó datos existentes y corrigió la documentación;
 no se realizaron nuevas mediciones en el laboratorio.
 
@@ -80,7 +106,7 @@ que se detallan a continuación y en la entrada del 29-11 del historial.
 
 En esta geometría la captadora gira dentro del plano medio y su normal conserva la dirección transversal. **No corresponde añadir el factor $\cos\theta$ del modelo anterior con campo vertical y espira paralela al riel.** Si la captadora real está acostada o el cruce no está centrado, debe revisarse el flujo.
 
-El programa anterior, [simulacion_induccion.py](simulacion_induccion.py), se conserva como referencia de otra geometría, con campo uniforme de bordes definidos. La versión web se basa en el modelo lateral de [Simulación 2](Simulacion%202/simulacion_induccion_helmholtz.py), documentado en [SIMULACION_HELMHOLTZ.md](Simulacion%202/SIMULACION_HELMHOLTZ.md).
+El programa anterior, [simulacion_induccion.py](../../simulacion_induccion.py), se conserva como referencia de otra geometría, con campo uniforme de bordes definidos. La versión web se basa en el modelo lateral de [Simulación 2](../../Simulacion%202/simulacion_induccion_helmholtz.py), documentado en [SIMULACION_HELMHOLTZ.md](../../Simulacion%202/SIMULACION_HELMHOLTZ.md).
 
 ### Parámetros del montaje usados en el informe ampliado
 
@@ -107,7 +133,7 @@ propia de la captadora y la caracterización de las incertidumbres siguen pendie
 - Datos provisionales aportados el 03-11 (antecedente histórico): aproximadamente **50 vueltas**, **radio de 4 cm**
   (diámetro de 8 cm) y continuidad del alambre confirmada por él. No se informó
   el método de comprobación ni una resistencia medida.
-- [Fotografía de la captadora](figuras/captadora%20provisional.jpeg): bobinado
+- [Fotografía de la captadora](../../figuras/captadora%20provisional.jpeg): bobinado
   aproximadamente circular, deformable, sin núcleo visible. La foto no permite
   contar vueltas ni verificar dimensiones o aislamiento.
 - Área aproximada por vuelta: **A = πr² ≈ 0,00503 m² = 50,3 cm²**.
@@ -231,8 +257,8 @@ $$
 Se consultaron, sin modificarlos, el informe y los datos de
 `../../lab 2/`, correspondientes al mismo carrito y riel. El análisis conserva
 una copia de los siete tiempos medios en
-[analisis/datos_lab2_tiempos.txt](analisis/datos_lab2_tiempos.txt).
-[modelo_mecanico.py](analisis/modelo_mecanico.py) ajusta los tiempos con
+[analisis/datos_lab2_tiempos.txt](../../analisis/datos_lab2_tiempos.txt).
+[modelo_mecanico.py](../../analisis/modelo_mecanico.py) ajusta los tiempos con
 $g=9,81\ \mathrm{m/s^2}$, escala temporal 0,30 s y angular 0,5°; las dos
 distancias a 5° comparten un ángulo auxiliar. No se usan los voltajes de
 inducción para estimar las pérdidas.
@@ -270,7 +296,7 @@ empíricos como identificación de una ley física nueva.
 ## 5. Simulador web
 
 - [Versión publicada](https://induccion-espira-laboratorio.candycurl2.chatgpt.site): acceso privado según el registro del 01-11-2026; conserva la versión anterior. La adaptación circular del 03-11 está en los archivos locales y no se ha publicado. Disponibilidad del enlace no comprobada en esta sesión.
-- [Abrir localmente](simulacion_web/dist/index.html): funciona sin instalación ni conexión. Alternativamente, desde `simulacion_web/`, ejecutar `python3 -m http.server 8000 --directory dist` y abrir `http://localhost:8000`.
+- [Abrir localmente](../../simulacion_web/dist/index.html): funciona sin instalación ni conexión. Alternativamente, desde `simulacion_web/`, ejecutar `python3 -m http.server 8000 --directory dist` y abrir `http://localhost:8000`.
 
 Funciones documentadas:
 
@@ -329,8 +355,8 @@ de detección: hay que medir el ruido y observar una pasada real.
 
 El HM 203-7 es analógico y no guarda trazas. Se propuso grabar la pantalla en vídeo y repetir las pasadas. Primero registrar línea base y ruido con el mismo cableado y escalas.
 
-- [Imagen del panel](panel_osciloscopio_HM203-7.png): esquema de ubicación extraído de la página 23 del manual; no representa los ajustes ya colocados ni contiene anotaciones añadidas.
-- Manual local: [Hameg — HM203-7, Manual Esp.pdf](documentos/referencias/Hameg%20-%20HM203-7,%20Manual%20Esp.pdf).
+- [Imagen del panel](../../panel_osciloscopio_HM203-7.png): esquema de ubicación extraído de la página 23 del manual; no representa los ajustes ya colocados ni contiene anotaciones añadidas.
+- Manual local: [Hameg — HM203-7, Manual Esp.pdf](../referencias/Hameg%20-%20HM203-7%2C%20Manual%20Esp.pdf).
 - Referencia externa consignada el 28-10: [instrucciones reproducidas en ManualsLib](https://www.manualslib.com/manual/3288230/Hameg-Hm-203-7.html?page=21). No se volvió a consultar durante esta consolidación.
 
 ## 7. Verificaciones del software
@@ -404,7 +430,7 @@ El usuario confirmó que dispone de la bobina fija de una galletera y desconoce 
 
 El usuario consiguió una captadora de aproximadamente 50 vueltas y 4 cm de
 radio, y confirmó continuidad del alambre. La fotografía está en
-[figuras/captadora provisional.jpeg](figuras/captadora%20provisional.jpeg).
+[figuras/captadora provisional.jpeg](../../figuras/captadora%20provisional.jpeg).
 Se observa un bobinado aproximadamente circular, algo deformado y sin núcleo
 visible; la fotografía no verifica vueltas, dimensiones ni aislamiento entre
 vueltas. No se ha informado un valor de resistencia propia ni una señal medida.
@@ -598,22 +624,22 @@ mecánico del mismo carrito, sin editarlos.
 
 **Archivos para retomar:**
 
-- [Informe editable](main_ampliado.tex) y [PDF de presentación](entregables/main_ampliado.pdf).
-- [Guía de justificación editable](justificacion_formulas.tex) y
-  [PDF de la guía](justificacion_formulas.pdf): fuerzas, movimiento con pérdidas,
+- [Informe editable](../../main_ampliado.tex) y [PDF de presentación](../../entregables/main_ampliado.pdf).
+- [Guía de justificación editable](../../justificacion_formulas.tex) y
+  [PDF de la guía](../../justificacion_formulas.pdf): fuerzas, movimiento con pérdidas,
   reparto de corrientes, derivación de Helmholtz y del campo transversal,
   flujo/Faraday, RC y métricas de ajuste. Su contenido detallado es apoyo de
   estudio y no forma parte del informe de presentación.
-- [Análisis ampliado](analisis/analisis_ampliado.py),
-  [modelo mecánico](analisis/modelo_mecanico.py),
-  [instrucciones](analisis/LEEME.txt) y
-  [parámetros mecánicos](analisis/calibracion_mecanica.json).
-- [Picos absolutos promediados](analisis/picos_absolutos_promedios.txt),
-  [errores de ajustes](analisis/comparacion_ajustes.csv),
-  [errores de predicciones](analisis/comparacion_predicciones_mecanicas.csv)
-  y [predicción de Helmholtz](analisis/prediccion_helmholtz.csv).
-- [Gráfico comparativo](figuras/ajustes_ampliados.pdf) y
-  [residuos absolutos](figuras/residuos_ampliados.pdf).
+- [Análisis ampliado](../../analisis/analisis_ampliado.py),
+  [modelo mecánico](../../analisis/modelo_mecanico.py),
+  [instrucciones](#instrucciones-del-análisis) y
+  [parámetros mecánicos](../../analisis/calibracion_mecanica.json).
+- [Picos absolutos promediados](../../analisis/picos_absolutos_promedios.txt),
+  [errores de ajustes](../../analisis/comparacion_ajustes.csv),
+  [errores de predicciones](../../analisis/comparacion_predicciones_mecanicas.csv)
+  y [predicción de Helmholtz](../../analisis/prediccion_helmholtz.csv).
+- [Gráfico comparativo](../../figuras/ajustes_ampliados.pdf) y
+  [residuos absolutos](../../figuras/residuos_ampliados.pdf).
   `figuras/calibracion_mecanica.pdf` queda como apoyo del análisis y no se
   incluye en el informe.
 
@@ -631,3 +657,233 @@ validación experimental de pérdidas o de parámetros del aparato.
 Además, se adaptaron los delimitadores matemáticos de los Markdown del proyecto
 a `$...$` y `$$...$$` para Obsidian, preservando los bloques de código: cuatro
 de los seis archivos revisados requirieron cambios.
+
+
+### 29-11-2026 — Sustitución por archivos de picos directos
+
+Por instrucción del usuario, el análisis ampliado pasa a usar
+[positivos directos](../../analisis/picos_positivos_directos.txt) y
+[negativos directos](../../analisis/picos_negativos_directos.txt), con tres columnas
+(ángulo y dos repeticiones). Se mantienen los 44 valores y se promedian las
+cuatro magnitudes por ángulo, sin mediana móvil ni nueva corrección de base.
+Se usa 12° como figura en los TXT, sin sustituirlo por 12,5°. Se conserva el
+pico positivo de 12,942190 mV a 10° (otra repetición: 6,468364 mV).
+
+Esta entrada sustituye las métricas de inducción anteriores: RMSE
+proporcional **0,622 mV**, con constante **0,474 mV**, recta **0,487 mV**.
+La predicción sin rozamiento da **0,697 mV** y con pérdidas **1,018 mV**:
+con esta entrada, añadir las pérdidas no mejora la concordancia. Los
+parámetros del montaje y del modelo mecánico no se reajustan a los voltajes.
+Se regeneran los gráficos, las tablas, los promedios y los documentos;
+main.tex y los archivos de entrada permanecen intactos.
+
+
+### 29-11-2026 — Exclusión del pico inconsistente y consolidación de instrucciones
+
+Por indicación del usuario se excluye exclusivamente el pico positivo de
+**12,942190 mV a 10°, repetición 2**, por inconsistencia entre repeticiones.
+El dato permanece en el TXT de entrada; la exclusión está explícita en
+`analisis_ampliado.py`. No se elimina la pasada ni su pico negativo.
+
+Quedan **43 extremos**. El promedio por ángulo da igual peso a ambos lóbulos:
+primero se promedian las repeticiones válidas de cada signo y después ambas
+magnitudes medias. Así, a 10° se usa un positivo y dos negativos; no se cambia
+el peso relativo de los lóbulos por la exclusión.
+
+Métricas vigentes, que sustituyen a las de las entradas anteriores:
+
+| Ajuste | RMSE (mV) | MAE (mV) | Máximo absoluto (mV) | CV (mV) |
+| --- | ---: | ---: | ---: | ---: |
+| Proporcional | 0,435 | 0,386 | 0,728 | 0,473 |
+| Con constante | 0,189 | 0,153 | 0,339 | 0,224 |
+| Recta | 0,189 | 0,163 | 0,321 | 0,228 |
+
+La predicción física da RMSE **0,466 mV sin rozamiento** y **0,796 mV con
+pérdidas**. No se recalibran las pérdidas para forzar la concordancia.
+
+Se integró el contenido de `analisis/LEEME.txt` aquí y se retiró ese archivo
+para reducir documentos duplicados. Se corrigieron sus enlaces. En `main.tex`
+solo se actualizó la referencia a las instrucciones; su análisis se conserva.
+
+### Instrucciones del análisis
+
+Para reproducir el informe ampliado, desde la raíz del proyecto:
+
+```bash
+python3 analisis/analisis_ampliado.py
+latexmk -pdf -outdir=.latex-build/main_ampliado main_ampliado.tex
+latexmk -pdf -outdir=.latex-build/justificacion_formulas justificacion_formulas.tex
+```
+
+El script lee los dos archivos `picos_*_directos.txt` de tres columnas, conserva
+los 44 extremos y regenera gráficos, promedios, errores y tablas LaTeX.
+Los ángulos se usan tal como figuran en esos archivos, incluido 12°. El código
+requiere NumPy, SciPy y Matplotlib. La guía explica las hipótesis del cálculo.
+El PDF de presentación se conserva en `entregables/main_ampliado.pdf`;
+la guía se conserva en `justificacion_formulas.pdf`. Al cambiar entradas,
+revisar también los números y conclusiones escritos en los documentos.
+
+<details>
+<summary>Contenido íntegro del antiguo LEEME.txt como antecedente histórico</summary>
+
+Las métricas y decisiones siguientes corresponden a etapas anteriores. La
+entrada precedente contiene el criterio vigente y sustituye las indicaciones
+de conservar el pico inconsistente.
+
+```text
+Análisis de inducción
+
+Los archivos picos_positivos.txt y picos_negativos.txt tienen dos columnas:
+ángulo en grados y pico de voltaje en milivoltios. Hay una fila por pasada.
+Para 5° a 9° se usaron Rep1.1 y Rep2.1, tomadas después de recentrar el riel.
+De 10° a 15° se usaron Rep1 y Rep2. Los picos negativos conservan su signo.
+
+Extracción de los picos
+
+Si necesitas regenerar los dos TXT a partir de los CSV del osciloscopio,
+ejecuta este comando desde la raíz con NumPy y SciPy instalados.
+
+    python analisis/extraer_picos.py
+
+El script busca las pasadas dentro de datos/ y sus subcarpetas. Usa el ángulo
+del nombre del CSV. Por ejemplo, grado 12 contiene las pasadas de 12,5°.
+Si solo tienes datos.zip, extráelo en la raíz para recuperar la carpeta datos/.
+
+Se convirtió la traza MATH1V a mV y se aplicó una mediana móvil de 21 muestras
+(aproximadamente 21 ms). Una vez localizado el máximo, se buscó el mínimo entre
+0,52 s y 0,15 s antes de ese máximo. La línea base fue la mediana de MATH1V
+antes del mínimo menos 0,14 s y después del máximo más 0,14 s, combinando las
+muestras de ambos tramos. Se restó esa línea base a los dos picos suavizados.
+
+Ajuste de los picos
+
+Para actualizar los gráficos, ejecuta este comando desde la raíz con NumPy,
+SciPy y Matplotlib instalados.
+
+    python analisis/analisis_induccion.py
+
+El script lee los TXT con np.genfromtxt, promedia las pasadas por ángulo y
+calcula tres ajustes con curve_fit. Muestra los parámetros y el RMSE en la
+consola y actualiza figuras/ajustes.pdf y figuras/residuos.pdf. Las dos tablas
+están escritas en main.tex. Si cambias los datos, revisa también las tablas,
+el resumen y los valores mencionados en la discusión antes de recompilar.
+
+Para el informe abre main.tex. En el repositorio, la receta LaTeX Workshop
+ya configurada compila ese archivo al guardar. También puedes ejecutar
+latexmk -pdf main.tex desde la raíz.
+
+Informe ampliado
+
+Ejecutar python analisis/analisis_ampliado.py para reproducir los gráficos
+ajustes_ampliados.pdf, residuos_ampliados.pdf y calibracion_mecanica.pdf,
+los CSV comparacion_ajustes.csv, prediccion_helmholtz.csv y
+comparacion_predicciones_mecanicas.csv y las tablas LaTeX del informe.
+Después compilar main_ampliado.tex. No cambia el informe main.tex ni sus figuras.
+
+Se comparan los picos absolutos en una sola serie. Por ángulo se promedian
+las cuatro magnitudes: los dos extremos de las dos pasadas. Los 44 picos
+individuales quedan visibles en el gráfico; no se impone igualdad exacta entre
+lóbulos. picos_absolutos_promedios.txt conserva los once promedios utilizados.
+La predicción también promedia las magnitudes de ambos extremos. El gráfico
+de residuos usa valores absolutos, puntos sin unir y marcadores o, s y ^.
+Las métricas y la validación se calculan sobre los once promedios agrupados.
+
+Campo: 125 vueltas por bobina, radio y separación de 20 cm. Corriente total
+3,42 A, estimando 1,71 A por rama en paralelo con resistencias de 1 ohm.
+Campo teórico 0,961 mT; campo experimental aproximado 1 mT, intervalo
+consignado 1,00–1,05 mT. El gráfico compara únicamente las variantes sin y con rozamiento.
+Captadora: aproximadamente 90 vueltas y radio 4 cm. Distancia al centro: 0,60 m.
+El cálculo integra el campo sobre la captadora, aplica Faraday y un RC ideal
+de 1 ms. No incluye inductancia ni la respuesta exacta del filtro digital.
+
+modelo_mecanico.py calibra las resistencias con datos_lab2_tiempos.txt,
+copia de los siete tiempos medios del mismo carrito del laboratorio 2.
+Usa x0=20,5 cm, escala temporal 0,30 s y angular 0,5 grados; ajusta tiempos
+con ángulos auxiliares, compartidos para ambas distancias a 5 grados.
+Fija g=9,81 y restringe las resistencias a valores no negativos.
+La ecuación es dv/dt=g(sen(theta)-mu*cos(theta))-gamma*v, con gamma=b/m.
+No se calibra con los voltajes. Parámetros conjuntos: mu~0,00120 y
+gamma~0,295 1/s, con errores formales grandes; no identifican aire por separado.
+Se supone la transferencia al carro equipado; 10–15 grados extrapola lab. 2.
+Los resultados quedan en calibracion_mecanica.json. En la comparación de
+magnitudes medias absolutas, el RMSE baja de 0,753 mV en el ideal a
+0,661 mV con rozamiento y 0,405 mV con ambos términos.
+
+justificacion_formulas.tex y justificacion_formulas.pdf, en la raíz,
+explican las expresiones y sus fuentes, incluida la deducción de Helmholtz.
+
+El informe presenta solo la comparación gráfica sin/con rozamiento;
+el desarrollo de calibración se conserva en la guía de justificación y
+en el código de análisis, y no se incluye como sección del informe.
+
+Actualización de entrada: picos directos
+
+El análisis ampliado usa exclusivamente picos_positivos_directos.txt y
+picos_negativos_directos.txt (tres columnas: ángulo, repetición 1 y 2).
+Conserva el ángulo 12 tal como figura y el pico positivo de 12,942190 mV
+a 10 grados. No remapea ángulos ni aplica suavizado o nueva línea base.
+Estos resultados sustituyen las métricas anteriores del informe ampliado:
+RMSE empíricos 0,622 / 0,474 / 0,487 mV (proporcional, constante, recta).
+RMSE físicos: sin rozamiento 0,697 mV, con pérdidas 1,018 mV.
+La curva con pérdidas deja de mejorar la concordancia con esta entrada.
+```
+
+</details>
+
+
+### 29-11-2026 — Reincorporación del pico de 12,942190 mV
+
+El usuario revocó la exclusión: **se incluye nuevamente el pico positivo de
+12,942190 mV a 10°, repetición 2**. La entrada previa de exclusión queda
+como antecedente reemplazado. El análisis vigente usa los **44 extremos**,
+cuatro por ángulo, sin descartar observaciones; se mantienen los once
+promedios de magnitudes absolutas con igual peso de ambos lóbulos.
+
+Se elimina la exclusión del código y se regeneran figuras, promedios, tablas,
+informe y guía. RMSE vigentes: proporcional **0,622 mV**, con constante
+**0,474 mV**, recta **0,487 mV**. Predicción física: **0,697 mV sin
+rozamiento** y **1,018 mV con pérdidas**. Las instrucciones vigentes deben
+leerse con esta corrección: no se aplica ninguna exclusión de picos.
+`LEEME.txt` sigue integrado en esta bitácora y no se recrea.
+
+
+### 29-11-2026 — Organización de los documentos Markdown
+
+Se eligió mantener los temas en archivos separados dentro de
+`documentos/markdown/`, en lugar de fusionar todos sus textos en un archivo
+muy extenso. Esta bitácora funciona como índice y registro de decisiones;
+las instrucciones de proyecto, simulación web, simulación anterior y marco
+teórico inicial se conservan como documentos de consulta. Los dos README
+se renombraron para distinguirlos. Se adaptaron los enlaces relativos y las
+referencias desde LaTeX. El contenido del antiguo LEEME sigue integrado aquí.
+
+Al revisar enlaces se verificaron 39 destinos locales existentes. Estas
+referencias apuntan a archivos ausentes en el proyecto al organizarlo; se
+conservan como antecedentes y no se han recreado:
+
+- `../../Simulacion 2/SIMULACION_HELMHOLTZ.md`
+- `../../Simulacion 2/simulacion_induccion_helmholtz.py`
+- `../../analisis/picos_negativos.txt`
+- `../../analisis/picos_positivos.txt`
+- `../../panel_osciloscopio_HM203-7.png`
+- `../../simulacion_induccion.py`
+- `../archivo/antecedentes_2026-11-03.zip`
+- `../borradores/marco teorico julio.pdf`
+- `../referencias/Hameg - HM203-7, Manual Esp.pdf`
+
+
+### 29-11-2026 — Enumeración de fotografías
+
+Se renombraron las 43 fotografías de `Fotos/` con nombres consecutivos
+`foto_001.jpeg`, `foto_002.jpeg`, etc., ordenadas por la fecha y hora de sus
+nombres originales. La correspondencia y las huellas SHA-256 se conservan en
+[nombres originales](../../Fotos/nombres_originales.csv). Se comprobó que
+el contenido de cada imagen permanece idéntico tras el cambio de nombre.
+
+
+### 29-11-2026 — Captura experimental en la figura 4
+
+Se reemplazó la traza reconstruida de la figura 4 del informe ampliado por
+[Rep1 10 grados0.png](../../datos/Rep1%2010%20grados0.png), captura del
+RIGOL DHO804 con CH1 a la izquierda y el filtrado digital a la derecha.
+Se actualizó la leyenda sin modificar los datos del análisis.

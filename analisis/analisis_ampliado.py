@@ -54,12 +54,20 @@ variants={name:np.array([picos_fisicos(t,mu=params['mu'],gamma=params['gamma'])
 np.savetxt(ROOT/'prediccion_helmholtz.csv',np.column_stack([physical_angles,physical]),delimiter=',',header='angulo_grados,pico_positivo_mV,magnitud_negativa_mV',comments='')
 
 # Ambos lóbulos se comparan por sus magnitudes, con el mismo peso.
-angles_p,volts_p=np.loadtxt(ROOT/'picos_positivos.txt',unpack=True)
-angles_n,volts_n=np.loadtxt(ROOT/'picos_negativos.txt',unpack=True)
-angles=np.r_[angles_p,angles_n]
-values=np.abs(np.r_[volts_p,volts_n])
+positive=np.loadtxt(ROOT/'picos_positivos_directos.txt')
+negative=np.loadtxt(ROOT/'picos_negativos_directos.txt')
+if positive.shape != negative.shape or positive.shape[1] != 3:
+    raise ValueError('Los archivos directos deben contener ángulo y dos repeticiones.')
+if not np.array_equal(positive[:,0],negative[:,0]) or not np.isfinite(np.r_[positive,negative]).all():
+    raise ValueError('Los ángulos deben coincidir y los datos deben ser finitos.')
+angles=np.r_[np.repeat(positive[:,0],2),np.repeat(negative[:,0],2)]
+values=np.abs(np.r_[positive[:,1:].ravel(),negative[:,1:].ravel()])
+valid=np.isfinite(values)
+angles,values=angles[valid],values[valid]
 theta=np.unique(angles)
-y=np.array([values[angles==t].mean() for t in theta])
+# Igual peso para ambos lóbulos y sus dos repeticiones.
+y=np.array([.5*(np.mean(np.abs(positive[positive[:,0]==t,1:]))+
+                   np.mean(np.abs(negative[negative[:,0]==t,1:]))) for t in theta])
 x=np.sqrt(np.sin(np.deg2rad(theta)))
 grid=np.linspace(theta.min(),theta.max(),300)
 xg=np.sqrt(np.sin(np.deg2rad(grid)))
@@ -117,7 +125,7 @@ fig.savefig(OUT/'ajustes_ampliados.pdf',bbox_inches='tight')
 fr.savefig(OUT/'residuos_ampliados.pdf',bbox_inches='tight')
 for filename,results in [('comparacion_ajustes.csv',rows),('comparacion_predicciones_mecanicas.csv',physical_errors)]:
     with (ROOT/filename).open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=results[0].keys());writer.writeheader();writer.writerows(results)
+        writer=csv.DictWriter(f,fieldnames=results[0].keys(),lineterminator="\n");writer.writeheader();writer.writerows(results)
 np.savetxt(ROOT/'picos_absolutos_promedios.txt',np.c_[theta,y],
            header='angulo_grados promedio_magnitudes_mV',fmt='%.8f')
 with (ROOT/'tabla_errores_ampliados.tex').open('w') as f:

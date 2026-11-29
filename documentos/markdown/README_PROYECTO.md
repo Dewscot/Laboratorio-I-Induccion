@@ -4,14 +4,14 @@ Experimento de inducción electromagnética mediante una espira móvil y bobinas
 [Bitácora única de trabajo](BITACORA_UNICA.md): modelo, simulador web,
 osciloscopio, decisiones, mediciones y pendientes. Actualizar este documento
 conforme avance el experimento. Es la única bitácora activa; los registros anteriores
-se conservan en [un respaldo histórico ZIP](documentos/archivo/antecedentes_2026-11-03.zip).
+se conservan en [un respaldo histórico ZIP](../archivo/antecedentes_2026-11-03.zip).
 
 Versión web con animación en Canvas, bobinas **a los costados del riel**, campo
 suave de Biot–Savart, captadora circular de radio y vueltas ajustables
 (inicialmente 4 cm y 50 vueltas) y vista de escalas del Hameg: abrir
-[simulacion_web/dist/index.html](simulacion_web/dist/index.html) en el navegador.
+[simulacion_web/dist/index.html](../../simulacion_web/dist/index.html) en el navegador.
 Funciona sin instalación ni conexión a internet. Véanse
-[las instrucciones y supuestos](simulacion_web/README.md).
+[las instrucciones y supuestos](README_SIMULACION_WEB.md).
 
 [Versión web publicada (acceso privado)](https://induccion-espira-laboratorio.candycurl2.chatgpt.site):
 versión anterior; la adaptación circular del 03-11 está disponible localmente.
@@ -31,21 +31,21 @@ Instrucciones, aproximaciones y ejemplos en [SIMULACION.md](SIMULACION.md).
 
 - El informe incorpora el montaje, el procedimiento, las tablas de resultados y
   la discusión de los residuos. Las tablas se editan en el mismo archivo.
-  [Informe en LaTeX](main.tex).
+  [Informe en LaTeX](../../main.tex).
 - Los dos TXT guardan el ángulo en grados y el voltaje en mV, con una fila por
   pasada. Para 5° a 9° se usaron `Rep1.1` y `Rep2.1`, tomadas después de
   recentrar el riel. De 10° a 15° se usaron `Rep1` y `Rep2`.
-  [Picos positivos](analisis/picos_positivos.txt) · [Picos negativos](analisis/picos_negativos.txt).
+  [Picos positivos](../../analisis/picos_positivos.txt) · [Picos negativos](../../analisis/picos_negativos.txt).
 - El script lee los TXT con `np.genfromtxt`, promedia las pasadas por ángulo y
   compara tres modelos con `curve_fit`.
-  [Script](analisis/analisis_induccion.py) · [Ajustes](figuras/ajustes.pdf) · [Residuos](figuras/residuos.pdf).
+  [Script](../../analisis/analisis_induccion.py) · [Ajustes](../../figuras/ajustes.pdf) · [Residuos](../../figuras/residuos.pdf).
 
 Para regenerar los gráficos, ejecuten este comando desde la raíz del repositorio.
 
     python analisis/analisis_induccion.py
 
 Si cambian los TXT, revisen también las tablas y los valores comentados en
-`main.tex`. [Instrucciones del análisis](analisis/LEEME.txt).
+`main.tex`. [Instrucciones del análisis](BITACORA_UNICA.md#instrucciones-del-análisis).
 Queda por completar la portada y cuantificar la incertidumbre instrumental del
 osciloscopio.
 
