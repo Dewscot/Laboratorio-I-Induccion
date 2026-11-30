@@ -1,6 +1,6 @@
 # Bitácora única — Experimento de inducción en plano inclinado
 
-**Creación:** 1 de noviembre de 2026. **Última actualización:** 29 de noviembre de 2026.
+**Creación:** 1 de noviembre de 2026. **Última actualización:** 30 de noviembre de 2026.
 
 **Documento de trabajo:** desde esta fecha concentra las decisiones, el modelo, la instrumentación, los resultados y los pendientes. Se actualizará conforme avance el experimento.
 
@@ -21,14 +21,24 @@ enlaces clicables ya están adaptados a esta ubicación.
 - [Simulador anterior: instrucciones y geometría](SIMULACION.md).
 - [Marco teórico inicial](marco_teorico_experimento_plano_inclinado_faraday.md).
 
-**Criterio vigente:** los archivos de picos directos se usan completos, incluido
-el positivo de **12,942190 mV a 10°**. Son 44 extremos y once promedios de
-magnitudes absolutas. Los residuos se muestran como puntos sin unir. El
-informe ampliado tiene tres páginas de contenido y dos de apéndice de código,
-y compara curvas con/sin rozamiento;
-la calibración del laboratorio 2 queda fuera del informe. Los documentos
-iniciales se conservan como antecedentes: sus parámetros o hipótesis pueden
-haber sido reemplazados por las últimas entradas de esta bitácora.
+**Criterio vigente (30-11-2026; tiene prioridad sobre las entradas del 29-11):**
+el informe definitivo se desarrollará sobre `main.tex`, incorporando mejoras de
+`main_ampliado.tex`. Se conservan las 22 pasadas y se analizan **por separado**
+los máximos y mínimos de los pulsos principales de inducción (44 extremos,
+11 promedios por serie). El máximo global de 12,942190 mV de 10°, repetición 2,
+se conserva en el CSV original, pero se sustituye en el TXT de análisis por
+**6,465995 mV**, máximo del monte principal. Los ajustes serán por mínimos
+cuadrados ordinarios, con incertidumbres experimentales representadas en las
+gráficas, residuos con signo y RMSE. Se retiran del informe principal los
+modelos cuantitativos de pérdidas mecánicas. El notebook será la fuente del
+nuevo análisis y el script compacto reproducirá sus resultados.
+
+**Para retomar el trabajo (incluido Codex):** leer primero el estado actual
+de la sección 2, la metodología de la sección 4.7, los pendientes de la
+sección 8 y la última entrada del historial. Los programas y PDF del 29-11
+son antecedentes, no resultados definitivos; no regenerarlos como si fueran
+el nuevo análisis. No sobrescribir el trabajo de otro integrante sin revisar
+los cambios recientes en Git.
 
 ## 1. Procedencia y forma de actualizar
 
@@ -67,7 +77,40 @@ El marco teórico original planteaba estudiar corriente inducida. La propuesta d
 
 El 04-11 el usuario informó que, en el último laboratorio, el voltaje era demasiado pequeño para distinguirlo claramente del ruido y las interferencias. No se aportaron trazas, amplitudes, duración del pulso ni ajustes confirmados del osciloscopio. Los resultados del simulador son predicciones. Las verificaciones de software del 03-11 se detallan en el historial; no equivalen a una validación experimental.
 
-### Estado del informe y análisis al 29-11-2026
+### Estado vigente al 30-11-2026
+
+El trabajo experimental está realizado; la prioridad es terminar un informe
+sencillo y defendible para la presentación del miércoles 2 de diciembre.
+El documento principal será [main.tex](../../main.tex). Se aprovecharán los
+diagramas, las aclaraciones del montaje y la estructura del apéndice de
+[main_ampliado.tex](../../main_ampliado.tex), sin adoptar su análisis conjunto
+de magnitudes ni sus predicciones mecánicas complejas.
+
+- Se utilizaron el RIGOL DHO804 y la señal `MATH1V` (filtrado digital de CH1).
+  El grupo confirma que detuvo la adquisición con STOP y exportó mediante
+  la opción **Screen**, no Memory. El CSV de 10°, repetición 2, tiene 999
+  muestras válidas de MATH1V, con paso temporal de 1 ms; la ventana exportada
+  es de aproximadamente 1 s. No hay evidencia de adquisición posterior a STOP.
+- Dos repeticiones por ángulo nominal entero de 5° a 15°. Para 5°–9°,
+  `Rep1.1` y `Rep2.1` (tras recentrar el riel); para 10°–15°, `Rep1` y `Rep2`.
+  El ángulo nominal de 12° se realizó a 12,5° por limitaciones del montaje;
+  se conserva 12° en el análisis principal y se declara esa desviación conocida.
+- Los archivos de entrada del análisis son
+  [positivos directos](../../analisis/picos_positivos_directos.txt) y
+  [negativos directos](../../analisis/picos_negativos_directos.txt), con 11
+  filas y tres columnas: ángulo (grados), repetición 1 (mV), repetición 2 (mV).
+  Se conservan los signos en los datos originales y en las tablas.
+- El observable es el máximo del **monte** y el mínimo del **valle** de
+  inducción, no necesariamente el máximo o mínimo global de todo el registro.
+  En el informe se empleará «voltaje máximo» y «voltaje mínimo».
+- No se aplicará suavizado adicional ni corrección de línea base a los valores
+  utilizados. Se ajustarán por separado $\overline V_{\max}$ y
+  $|\overline V_{\min}|$; no se promediarán los cuatro extremos juntos.
+- Los resultados nuevos (parámetros, incertidumbres, residuos, tablas y figuras)
+  todavía no se han generado. No reutilizar las cifras de los informes previos
+  como resultados definitivos.
+
+### Antecedente: estado del informe y análisis al 29-11-2026
 
 El informe de presentación es [main_ampliado.tex](../../main_ampliado.tex), creado
 como copia de `main.tex`; **el original se conservó intacto**. El PDF vigente
@@ -235,6 +278,10 @@ La simulación omite rozamiento, inercia de ruedas, fuerzas de cables, frenado m
 
 ### 4.6. Comparación física y de ajustes del informe ampliado
 
+**Antecedente histórico (29-11):** esta sección conserva cálculos de versiones
+anteriores. Sus métricas y modelos no son el criterio vigente del informe final.
+Consultar la sección 4.7 antes de realizar nuevos análisis.
+
 El campo central se calcula con
 
 $$
@@ -293,6 +340,145 @@ La validación excluye un ángulo completo cada vez. El gráfico muestra
 círculos, cuadrados y triángulos, siguiendo la preferencia visual del usuario
 por el gráfico de `main.tex`. No interpretar la similitud de los ajustes
 empíricos como identificación de una ley física nueva.
+
+### 4.7. Metodología vigente del análisis (30-11-2026)
+
+#### Extracción y control de calidad
+
+El programa `analisis/extraccion.py` lee los CSV con `np.genfromtxt`,
+`delimiter=","`, `skip_header=1`, `skip_footer=1`, toma la columna 2
+(`MATH1V`) y convierte V a mV multiplicando por 1000. La última fila
+exportada carece de MATH1V. El programa original calcula extremos globales;
+por tanto, **no usarlo para sobrescribir automáticamente los TXT corregidos**.
+
+Se revisaron las 22 pasadas mediante una mediana móvil de 21 muestras para
+localizar los centros de los pulsos y ventanas diagnósticas de ±75 ms.
+Se compararon los extremos originales de cada ventana con los globales:
+43 de 44 coinciden. Esta comprobación no utiliza voltajes suavizados como
+resultados ni establece una nueva corrección de línea base.
+
+En [10°, repetición 2](../../datos/grado%2010/Rep2%2010%20grados0.csv),
+el máximo global de 12,942190 mV ocurre en −0,849 s, antes del valle
+(−4,410859 mV a −0,638 s). También hay perturbaciones breves en −0,868,
+−0,848 y −0,529 s. El monte principal alcanza 6,465995 mV en −0,339 s.
+La primera repetición alcanza 6,468364 mV. El criterio de sustitución es
+la asociación temporal con el pulso estudiado, no la concordancia con el ajuste.
+No se elimina ninguna pasada ni se modifica el CSV.
+
+Filas correctas (punto decimal y signo ASCII):
+
+```text
+# picos_positivos_directos.txt
+6        6.060906     5.839622
+10       6.468364     6.465995
+# picos_negativos_directos.txt
+6       -3.525977    -3.572403
+10      -4.397851    -4.410859
+```
+
+Explicar esta corrección metodológica en el informe, preferentemente en
+extracción de datos, con una figura breve de MATH1V a 10° (repetición 2)
+que marque el máximo global y el máximo del monte. El origen de las
+perturbaciones no se ha determinado; no atribuirlas a cables, imanes, filtros
+o al instrumento sin evidencia. Mantener también la captura original de la
+primera repetición de 10° como ejemplo del filtrado CH1/MATH1V.
+
+#### Estadística e incertidumbres
+
+Referencia: clase 3, Medidas estadísticas y su error, material del profesor.
+Aplicar las fórmulas a los máximos y mínimos por separado, con $N=2$
+repeticiones por ángulo. En esta sección $N$ es el número de repeticiones.
+
+| Magnitud | Expresión | Implementación |
+| --- | --- | --- |
+| Promedio | $\overline V=\frac1N\sum_j V_j$ | `np.mean(V, axis=1)` |
+| Varianza | $\sigma_V^2=\frac1N\sum_j(V_j-\overline V)^2$ | `np.var(V, axis=1)` |
+| Desviación estándar | $\sigma_V=\sqrt{\sigma_V^2}$ | `np.std(V, axis=1)` |
+| Error estándar del promedio | $\delta V_{\rm est}=\sigma_V/\sqrt N$ | `sigma / np.sqrt(2)` |
+| Resolución nominal adoptada provisionalmente | $\delta V_{\rm res}=0,01\ \mathrm{mV}$ | `0.01` |
+| Incertidumbre de voltaje adoptada | $\delta V=\max(\delta V_{\rm est},\delta V_{\rm res})$ | `np.maximum(dV_est, 0.01)` |
+| Incertidumbre angular adoptada | $\delta\theta=0,5^\circ$ | `xerr=0.5` |
+| Error estándar de los parámetros | $\delta a_j=\sqrt{C_{jj}}$ | `np.sqrt(np.diag(covarianza))` |
+
+Seguir la convención de clase con denominador N (`ddof=0`), no cambiarla
+silenciosamente a N−1. Con dos repeticiones la estimación estadística es limitada.
+El valor de 0,01 mV es una contribución nominal de resolución propuesta por
+el grupo tras una consulta previa; no equivale a la exactitud total del
+RIGOL DHO804. No afirmar que se verificó esa especificación para MATH1V.
+Consultar los manuales locales de `Manual del osciloscopio/` y las condiciones
+de adquisición si se requiere justificarla mejor. Tomar el máximo de ambas
+contribuciones es un criterio práctico provisional, no una propagación
+completa ni una cota garantizada de incertidumbre total.
+
+Usar `plt.errorbar(theta, V_prom, xerr=0.5, yerr=dV, fmt="o")` para
+representar las incertidumbres. En las gráficas de magnitudes de los mínimos,
+usar `np.abs(Vmin_prom)` con incertidumbres positivas, sin mezclar series.
+Las barras no ponderan el ajuste.
+
+#### Modelos y ajustes
+
+Partiendo del reposo y despreciando pérdidas,
+$v(s,\theta)=\sqrt{2gs\sin\theta}$. Por Faraday–Lenz,
+$\mathcal E=-N_{\rm espira}(d\Phi_B/ds)v$. Si el perfil de flujo y la
+respuesta de medición son comparables entre pasadas, la dependencia ideal
+de las magnitudes de los extremos es proporcional a $\sqrt{\sin\theta}$.
+Los dos extremos pueden tener coeficientes distintos.
+
+| Modelo | Expresión | Interpretación |
+| --- | --- | --- |
+| 1 | $A\sqrt{\sin\theta}$ | Predicción física ideal. |
+| 2 | $A\sqrt{\sin\theta}+b$ | Extensión empírica con intercepto; no identificar b con fricción ni con una causa única. |
+| 3 | $m\theta+c$ | Comparación lineal, motivada como aproximación local de Taylor de primer orden dentro del intervalo medido. |
+
+Usar grados en datos y gráficas, y radianes al evaluar el seno
+(`np.deg2rad(theta)`). Si la recta usa grados, m tiene unidades de mV/grado;
+A, b y c se expresan en mV. No confundir el intercepto b con un coeficiente
+de resistencia mecánica de los análisis históricos.
+
+Se harán seis ajustes: tres para cada serie de once promedios. Utilizar
+mínimos cuadrados ordinarios mediante `curve_fit(modelo, x, y)`, sin
+`sigma` ni pesos manuales. Esto se eligió por simplicidad y por la escasa
+cantidad de repeticiones; no supone que todas las incertidumbres sean iguales.
+La matriz de covarianza C da errores estándar formales de parámetros,
+escalados por la varianza residual bajo los supuestos del ajuste. No
+equivalen a propagar las incertidumbres instrumentales ni la angular.
+
+Residuos con signo: $r_i=y_i-f(\theta_i)$; representarlos como puntos sin unir
+con referencia horizontal en cero. Usar
+$\mathrm{RMSE}=\sqrt{\frac1{11}\sum_i r_i^2}$ en mV como métrica complementaria.
+No añadir MAE, validación cruzada, máximo absoluto u otros indicadores salvo
+acuerdo posterior. Comparar patrones, magnitud de residuos, número de
+parámetros y motivación física; un RMSE menor no demuestra una ley física.
+
+#### Alcance del informe y código
+
+- Mantener `main.tex`; incorporar de `main_ampliado.tex` los diagramas de
+  conexión de bobinas y filtro RC, la aclaración de corriente total y por rama,
+  y la estructura del apéndice. Mantener la foto real del montaje y la captura
+  `datos/Rep1 10 grados0.png`.
+- Conservar la cinemática, Faraday–Lenz, dependencia angular y fórmula central
+  de Helmholtz. Mencionar rozamiento, fuerzas de cables y centrado como
+  limitaciones, sin calibraciones de Lab 2, integrales elípticas ni simulación
+  de viscosidad en el análisis principal.
+- Añadir tablas de valores individuales (máximos y mínimos) y promedios con
+  incertidumbres; actualizar cifras significativas, resumen y conclusiones.
+- Generar tres figuras de análisis (una por modelo), con subgráficos de ajuste
+  y residuos; distinguir máximos y magnitudes de mínimos, y usar escalas
+  comparables. Generar además la figura de la anomalía de 10°.
+- Construir `analisis/analisis_induccion.ipynb` progresivamente, por celdas
+  sencillas. Usar NumPy, Matplotlib y SciPy (`curve_fit`), como en clases.
+  Una vez verificado el código, añadir Markdown explicativo para los tres
+  integrantes. El notebook será el documento de trabajo.
+- Trasladar el código definitivo a `analisis/analisis_induccion.py` para
+  reproducir figuras, tablas y ajustes e incluirlo en el apéndice de LaTeX
+  mediante `\lstinputlisting`. Comentarios breves a modo de títulos, objetivo
+  de una página legible; el detalle pedagógico queda en el notebook.
+  No mantener dos métodos de análisis divergentes.
+- Referencias prioritarias: [Clases/Lab 1](https://github.com/Dewscot/Clases/tree/main/Lab%201),
+  PDF del profesor (clase 3 y mínimos cuadrados), notebooks de clases 12 y 14
+  y `tareas y codigos/` (informes previos). `ajuste_apendice.py` y
+  `analisis_induccion.py` anteriores son referencias de implementación,
+  no se reutilizan sin adaptar datos, incertidumbres y residuos.
 
 ## 5. Simulador web
 
@@ -376,6 +562,53 @@ El **modelo circular del 03-11** pasó seis casos con una referencia independien
 
 ## 8. Pendientes de trabajo
 
+### Plan vigente para la presentación del 02-12-2026
+
+**Etapa 1 — Datos experimentales**
+- [x] Extraer los 44 extremos y conservar ambas repeticiones.
+- [x] Comprobar montes y valles de las 22 pasadas.
+- [x] Definir el criterio de corrección y actualizar el máximo de 10° en el TXT (push verificado).
+- [x] Registrar la corrección y las decisiones en esta bitácora.
+- [ ] Corregir formato decimal y signo de las dos filas de 6°; comprobar lectura finita de ambos TXT.
+
+**Etapa 2 — Notebook: estadística**
+- [ ] Crear `analisis/analisis_induccion.ipynb` e importar NumPy, Matplotlib y SciPy.
+- [ ] Leer ambos TXT con `np.genfromtxt`; comprobar forma (11, 3), ángulos coincidentes, signos y valores finitos.
+- [ ] Separar series y repeticiones; calcular promedios, varianzas, desviaciones estándar y errores estándar.
+- [ ] Aplicar el criterio provisional de resolución y preparar barras de error verticales y horizontales.
+- [ ] Graficar los datos antes de ajustar; comprobar valores y unidades.
+
+**Etapa 3 — Notebook: modelos físicos**
+- [ ] Deducir el modelo ideal y realizar los dos ajustes con `curve_fit`.
+- [ ] Calcular incertidumbres de parámetros y residuos con signo.
+- [ ] Estudiar y ajustar el modelo con constante y el lineal para las dos series.
+- [ ] Comparar los seis ajustes por patrones de residuos, RMSE y significado físico.
+
+**Etapa 4 — Resultados definitivos**
+- [ ] Generar tablas de mediciones, promedios e incertidumbres.
+- [ ] Generar tres figuras de ajustes/residuos y la figura explicativa de 10°.
+- [ ] Añadir Markdown pedagógico al notebook.
+- [ ] Trasladar el análisis verificado al script Python compacto; verificar coincidencia de resultados.
+
+**Etapa 5 — Informe LaTeX**
+- [ ] Simplificar la teoría y conservar los diagramas eléctricos y fotografías acordados.
+- [ ] Actualizar el procedimiento de extracción, incertidumbres, tablas y figuras.
+- [ ] Explicar modelos, parámetros, residuos y limitaciones; actualizar resumen y conclusiones.
+- [ ] Incorporar el apéndice de Python, idealmente de una página, sin sacrificar legibilidad.
+
+**Etapa 6 — Cierre**
+- [ ] Archivar versiones antiguas de análisis, figuras y `main_ampliado.tex`, conservando dependencias y trabajo grupal.
+- [ ] Actualizar README, enlaces y bitácora; revisar el archivo `df` antes de decidir qué hacer con él.
+- [ ] Corregir `.gitignore` para `.latex-build/`; publicar el PDF final en `entregables/` en lugar de registrar archivos auxiliares.
+- [ ] Ejecutar el análisis desde cero, compilar y revisar el PDF definitivo; preparar la exposición.
+- [ ] Registrar el avance de cada sesión y el siguiente paso concreto para el compañero.
+
+Las tareas de nueva instrumentación, simulación web y calibración mecánica
+no bloquean la entrega del miércoles. Quedan como antecedentes o posibles
+mejoras futuras.
+
+### Pendientes históricos de preparación y ampliación
+
 - [x] Incorporar en el informe ampliado la fórmula central de Helmholtz y su referencia.
 - [x] Añadir los diagramas de bobinas en paralelo y del RC con salida sobre el capacitor.
 - [x] Comparar picos y residuos absolutos y las predicciones con/sin pérdidas.
@@ -409,6 +642,10 @@ Copiar esta ficha por sesión; los campos vacíos no representan datos obtenidos
 | Observaciones, comparación y siguiente paso | |
 
 ## 10. Historial de avances y decisiones
+
+**Nota de vigencia:** las entradas fechadas conservan las decisiones de cada
+sesión, incluso cuando emplean la palabra «vigente». En caso de conflicto,
+prevalecen las decisiones del 30-11 de la sección 4.7 y la última entrada.
 
 ### 28-10-2026 — Preparación del osciloscopio
 
@@ -708,7 +945,24 @@ solo se actualizó la referencia a las instrucciones; su análisis se conserva.
 
 ### Instrucciones del análisis
 
-Para reproducir el informe ampliado, desde la raíz del proyecto:
+**Vigentes desde el 30-11:** seguir la sección 4.7 y la planificación de la
+sección 8. En VS Code abrir la raíz del repositorio y usar el entorno Conda
+`general` si dispone de NumPy, SciPy, Matplotlib y Jupyter. Comprobar el
+directorio de trabajo antes de fijar rutas relativas: si el notebook se
+ejecuta desde `analisis/`, los TXT se leen por nombre; desde la raíz,
+`analisis/picos_positivos_directos.txt` y su equivalente negativo.
+
+El notebook nuevo aún no existe en el commit consultado. El script
+`analisis_induccion.py` anterior lee TXT retirados del repositorio y no debe
+ejecutarse sin adaptar. Cuando el nuevo código esté verificado, ejecutar desde
+la raíz `python analisis/analisis_induccion.py` y compilar `main.tex` con
+LaTeX Workshop o `latexmk -pdf main.tex`. Estos son pasos previstos, no una
+confirmación de que los archivos actuales ya reproduzcan el informe nuevo.
+
+#### Instrucciones históricas del informe ampliado (29-11; no vigentes)
+
+Para reproducir el informe ampliado anterior, desde la raíz del proyecto
+(requiere las entradas de esa versión; no sobrescribir las figuras definitivas):
 
 ```bash
 python3 analisis/analisis_ampliado.py
@@ -736,9 +990,8 @@ revisar también los números y conclusiones escritos en los documentos.
 <details>
 <summary>Contenido íntegro del antiguo LEEME.txt como antecedente histórico</summary>
 
-Las métricas y decisiones siguientes corresponden a etapas anteriores. La
-entrada precedente contiene el criterio vigente y sustituye las indicaciones
-de conservar el pico inconsistente.
+Las métricas y decisiones siguientes corresponden a etapas anteriores.
+No usar estas instrucciones para el análisis vigente; consultar la sección 4.7.
 
 ```text
 Análisis de inducción
@@ -978,3 +1231,41 @@ Para continuar, usar estos archivos:
 Se mantienen los 44 extremos y los once promedios. El informe y su tabla
 conservan RMSE, MAE y máximo absoluto; los errores estándar de los parámetros
 se calculan a partir de la covarianza de `curve_fit`. No hubo nuevas mediciones.
+
+### 30-11-2026 — Consolidación del análisis definitivo y traspaso entre integrantes
+
+Se acordó continuar el trabajo con un notebook progresivo y conservar `main.tex`
+como documento principal, aprovechando selectivamente las mejoras del informe
+ampliado. Esta decisión reemplaza la de usar `main_ampliado.tex` como informe
+final. El código del apéndice se derivará del notebook una vez completado;
+se buscará una página con comentarios cortos. Se mantienen ambos diagramas,
+la fotografía del montaje y la captura original de 10°.
+
+Se verificó el máximo anómalo de 10° y se acordó sustituir únicamente el valor
+derivado del TXT por 6,465995 mV (máximo del monte), manteniendo intacto el
+registro original y la medición negativa. Se comprobaron las otras 21 pasadas
+con el diagnóstico descrito en la sección 4.7. El usuario confirmó la
+exportación Screen tras STOP. Se conserva el antecedente de 12,5° reales
+para el ángulo nominal de 12°.
+
+Se consultó el commit [b05aaca](https://github.com/Dewscot/Laboratorio-I-Induccion/commit/b05aaca2fae297b1d3a0acbcc9cbe85aa50f6850).
+El push contiene la corrección de 10°. También se detectó que en la segunda
+repetición de 6° aparecen `5,839622` y `−3,572403` en los TXT; deben escribirse
+`5.839622` y `-3.572403` antes de leer con NumPy. La corrección de ese formato
+queda pendiente y no se ha hecho desde ChatGPT.
+
+Se acordaron dos series separadas, incertidumbres según la clase 3,
+barras de error angulares y de voltaje, tres modelos por serie con mínimos
+cuadrados ordinarios, errores estándar de parámetros y residuos con signo.
+Las predicciones con fricción/viscosidad, el promedio conjunto de magnitudes
+y los resultados anteriores quedan como antecedentes, no como resultados
+del informe definitivo. La sección 4.7 contiene el formulario y las razones
+de estas decisiones; la sección 8 contiene la lista de trabajo vigente.
+
+**Estado para continuar:** extracción científicamente revisada; falta
+normalizar el formato de 6° y comenzar el notebook de estadística. Aún no se
+han ejecutado los nuevos ajustes, generado nuevas figuras, modificado LaTeX
+ni hecho la limpieza del repositorio. No hubo nuevas mediciones de laboratorio.
+Esta actualización modifica solo la bitácora entregada al usuario; no realiza
+commits en GitHub. Al cerrar la próxima sesión, añadir una entrada fechada
+con los archivos efectivamente modificados, pruebas, resultados y pendientes.
