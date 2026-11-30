@@ -1,0 +1,205 @@
+[33mcommit 4086c814bddb4c1f1b171059d25a45106316cba5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Diego Zúñiga <dzunigaalliu@gmail.com>
+Date:   Sun Nov 29 20:52:57 2026 -0300
+
+    Añadidos los archivos de los informes previos de Laboratorio 1, Diego Zúñiga.
+
+[33mcommit ed9c0c5f55328743dbdca7d03ad8d6e4c288c860[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Sun Nov 29 20:41:22 2026 -0300
+
+    limpieza y carpeta para añadir codigos
+
+[33mcommit a7453a5048b0585431b4470692fc2f39c30d3868[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Sun Nov 29 20:36:17 2026 -0300
+
+    limpieza y carpeta para añadir codigos
+
+[33mcommit bb088d814a4177b40f37ab0b685f4bbf39bb9aeb[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Sun Nov 29 19:54:44 2026 -0300
+
+    modificacion de informe principal con nuevos modelo propuestos, ademas de diagramas y otros
+
+[33mcommit 6e7aee4098309ec5a6a5eee040b8c02e72e0040d[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Wed Nov 25 11:02:15 2026 -0300
+
+    Añadi latex build para que quedara visible en el repositorio
+
+[33mcommit 06929d3d241148ea8f8a41e03742b28099d26e2f[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Wed Nov 25 01:12:03 2026 -0300
+
+    ordene los datos que vamos a ocupar con una carpeta para cada uno y su repeticion, consegui el manual del osciloscopio, cree extraccion.py para los datos y sus nuevos .txt para indicar los maximos y minimos
+
+[33mcommit 45ef936b19255826e44e9a3a8529bac0f2dff616[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Nov 24 10:14:07 2026 -0300
+
+    primeras modificaciones
+
+[33mcommit 4b94addb2b04483c0136e59945d625bf00cc7020[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Nov 24 10:03:38 2026 -0300
+
+    Añadi carpetas para organizar mejor los datos
+
+[33mcommit 6566692ca999657a35a36db5a593774fc4f64851[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Mon Nov 23 23:49:40 2026 -0300
+
+    cree carpeta comentarios
+
+[33mcommit a0a41505afc5a4b421bcf4fd554280674e0d23ef[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Mon Nov 23 23:46:53 2026 -0300
+
+    arregle un error que puse en los datos
+
+[33mcommit 548e1e88f3ed11ff3e116ea869ac87ef789625f8[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Mon Nov 23 12:55:41 2026 -0300
+
+    posibles correcioens al main.pdf
+
+[33mcommit 65b73d457fbf5e38f6c65f29ab32a596be76287b[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Sat Nov 21 04:10:14 2026 -0300
+
+    Pedi un primer ejemplo de informe para tener, en readme esta sus principales cambios, con main tex se puede copilar, sino el pdf esta .latex-build/main, el archivo de python estan en analisis, hay que modificar ambos
+
+[33mcommit 8f103b20b1eab5fb64c230f885f236a471ea76bc[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Thu Nov 19 11:05:07 2026 -0300
+
+    se añaden los datos para el informe
+
+[33mcommit 811fd4a21073e01bd91fa876416164962a30c610[m
+Merge: 9b002b2 3ca203d
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Thu Nov 12 11:25:54 2026 -0300
+
+    Merge branch 'main' of github.com:Dewscot/Laboratorio-I-Induccion
+
+[33mcommit 9b002b2e1abe087e7756d2d3df521c1803207eff[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Thu Nov 12 11:25:14 2026 -0300
+
+    añaido de primeros datos experimentales
+
+[33mcommit 3ca203d5b29a8190eb2c0cb2250a039b1535f4c7[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Wed Nov 11 13:28:47 2026 -0300
+
+     agrege mis fotografias
+
+[33mcommit 67e4876c244e983f025253a240c3282609aa3eae[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Sun Nov 8 19:27:36 2026 -0300
+
+    Añadi simulacion iman movil
+
+[33mcommit 5259f3c9c7984d7c46e55f6dbd37d7e03e281890[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Sun Nov 8 16:05:39 2026 -0300
+
+    añadi una carpeta con todas las fotos del experimento para tenerlas en un lugar
+
+[33mcommit e575e6ab79756888e1c0e623b8460507900a0f2c[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Tue Nov 3 18:16:19 2026 -0300
+
+    mejora de la simulacion web y añadido de parametros, organizacion de bitacoras mejorada
+
+[33mcommit 5b300664895e227fc05b6693676909d661a4db6a[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Sun Nov 1 19:08:24 2026 -0300
+
+    añadido de simulacion web y modelo mas fiel, con mas rapametros aceptables
+
+[33mcommit e08289042d713103601a4cce38f97cf18aa4ba39[m
+Merge: 8ae4f26 7c2de9a
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Wed Oct 28 13:20:34 2026 -0300
+
+    Merge branch 'main' of github.com:Dewscot/Laboratorio-I-Induccion
+
+[33mcommit 8ae4f26cdbd55f63eb7e0a15abcbc65bbffeed89[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Wed Oct 28 13:19:42 2026 -0300
+
+    deje la foto de los ajuste que tenemos que hacer adema de una bitacora que quiero usar con codex para que recuerde nuestras conversaciones y que materiale le he estado dando
+
+[33mcommit 7c2de9a3a2e72a1b5f59e2123644b888b3e02d46[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Oct 27 23:51:19 2026 -0300
+
+    añadi montaje al main.txt
+
+[33mcommit 28722f1417312994b6bad15eac9143925dba3209[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Oct 27 23:40:36 2026 -0300
+
+    añadi segunda simulacion, carro trasnverlas a las bobinas, no comprobe sus valores
+
+[33mcommit a440782d7afcf1666fa090a8f71a6f07252cc036[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Oct 27 10:31:49 2026 -0300
+
+    Modificaciond de read.me y el gitignore para que no guarde pdfs que esten en la raiz del repositorio, solo los de documentos y entregables
+
+[33mcommit fb47e70bf5e9862cf05e88e1c8d2f7a4eeb82179[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Oct 27 10:25:40 2026 -0300
+
+    automatizacion con otros editores 1/2
+
+[33mcommit 21d57e1823420ddcaa20b564bc9c01559366767e[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Oct 27 10:20:21 2026 -0300
+
+    organizacion 2, ordenar los documentos y modifique el main.txt para que fuera más simple, deje la version extensa en documentos, borradores
+
+[33mcommit 7c0e43c6f83e5c14230cebc23a667bef39e0c59a[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Oct 27 10:02:04 2026 -0300
+
+    Corregir enlaces a documentos PDF
+
+[33mcommit ab3c3e3243a60bc4f634d7c911f5e8fafb07fbe9[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Tue Oct 27 09:48:34 2026 -0300
+
+    organizacion 1, los .txt al copilarse deberian de aparecer en .latex-build
+
+[33mcommit 49f09abce803e4a5dbda4cdc4c018293d82465b5[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Mon Oct 26 19:01:58 2026 -0300
+
+    añadi la simulacion y ecuaciones para revisar antes del miercoles
+
+[33mcommit d5d0a13a88c3bfe1dbafbf180047bfb06cce94ce[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Sun Oct 25 22:26:57 2026 -0300
+
+    añadi un python para comparar velocidad teorica comparando distancias con angulo fijo y angulo con distancia fija
+
+[33mcommit 909e9760f2afa50fe8a87e074e87ad90465352bf[m
+Author: Nicolas Ruiz <niruiz.fernandez@gmail.com>
+Date:   Sun Oct 25 14:59:07 2026 -0300
+
+    añadi guia de mediciones para poder anotar angulos contra correientes, basado en el marco teorico main.pdf de julio y mi version simplificada del marco teorico llamada marco_teorico_experimento_plano_inclinado_faraday.md
+
+[33mcommit 3e26c837d300fc633046ad3912d2ce4db846b5b9[m
+Author: Julio Bastias <juliomanuelbastias@hotmail.com>
+Date:   Sun Oct 25 13:38:27 2026 -0300
+
+    Añadi lo que habia hecho antes del marco teorico, hay que acortarlo bastante, pero es una plantilla general del informe
+
+[33mcommit e67fc4671e6dd1201e030ff7597578bf244f4144[m
+Author: Dewscot <juliomanuelbastias@gmail.com>
+Date:   Sun Oct 25 13:14:35 2026 -0300
+
+    Initial commit

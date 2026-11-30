@@ -5,6 +5,13 @@
 \usepackage{lmodern,geometry,amsmath,graphicx,xcolor,microtype,multicol}
 \usepackage{caption,fancyhdr,booktabs,siunitx,titlesec,hyperref}
 \usepackage[europeanresistors]{circuitikz}
+\usepackage{listings}
+\lstset{language=Python,basicstyle=\ttfamily\small,
+ keywordstyle=\color{udecazul},commentstyle=\color{black!60},
+ stringstyle=\color{black!80},showstringspaces=false,
+ columns=fullflexible,keepspaces=true,breaklines=true,
+ numbers=left,numberstyle=\tiny\color{black!50},numbersep=10pt,
+ frame=single,rulecolor=\color{black!20},tabsize=4}
 \geometry{top=1.70cm,bottom=1.65cm,left=1.75cm,right=1.75cm,headheight=14pt}
 \setlength{\columnsep}{0.65cm}
 \setlength{\parindent}{0pt}
@@ -248,7 +255,7 @@ ni corrección adicional de línea base a estos extremos.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.68\linewidth]{figuras/residuos_ampliados.pdf}
-\caption{Residuos absolutos y errores de los ajustes, en mV. CV: validación dejando fuera un ángulo cada vez.}
+\caption{Residuos absolutos y errores de los ajustes, en mV.}
 \label{fig:residuos}
 \par\medskip
 \input{analisis/tabla_errores_ampliados.tex}
@@ -265,14 +272,18 @@ Se conservan todos los datos, incluido el pico positivo de
 
 Los once promedios se ajustaron con igual peso a
 $A\sqrt{\sin\theta}$, $A\sqrt{\sin\theta}+b$ y $m\theta+c$.
+Los ajustes se obtuvieron con \texttt{curve\_fit} de SciPy, siguiendo
+los ejemplos de clase, sin ponderación instrumental. En las funciones
+con seno se convierte el ángulo a radianes; en la recta se usan grados.
+El Apéndice~\ref{ap:codigo} presenta una versión paso a paso que reproduce
+los ajustes, los residuos y las métricas de error.
 La Figura~\ref{fig:ajustes} reúne los ajustes y la predicción física.
 
 \section{Comparación de residuos}
 Se comparan los residuos absolutos $|M_i-f(\theta_i)|$ de los once
-promedios. La tabla reúne RMSE, MAE, desviación máxima y validación por ángulo
-(CV), con igual peso para cada promedio.
+promedios. La tabla reúne RMSE, MAE, desviación máxima, con igual peso para cada promedio.
 
-El modelo con constante obtiene el menor RMSE y error de validación.
+El modelo con constante obtiene el menor RMSE.
 La incertidumbre instrumental
 de tensión y los cambios de centrado no se incorporaron al ajuste.
 
@@ -289,5 +300,39 @@ medir independientemente la rapidez y mantener la trayectoria entre ángulos.
 \bibitem{serway2009} R. A. Serway y J. W. Jewett, Jr., \emph{Física para ciencias e ingeniería con física moderna}, vol.~2, 7.\textsuperscript{a} ed., Cengage Learning, 2009.
 \bibitem{basilea} Universidad de Basilea, \emph{IE4: Specific Charge of the Electron}, 2021, apéndice A.1, pp.~7--8 (8--9 del PDF). \href{https://ap.physik.unibas.ch/PDF/Manuals/English/IE4en.pdf}{Manual y deducción del campo de Helmholtz}.
 \end{thebibliography}
+
+\onecolumn
+\appendix
+\section{Código de ajuste, residuos y errores}
+\label{ap:codigo}
+El programa \nolinkurl{analisis/ajuste_apendice.py} utiliza
+\texttt{curve\_fit}, como en los cuadernos de la clase 14, y la definición
+de residuos de la clase 12. Los tres modelos se definen y ajustan por
+separado. Los comentarios explican la lectura de datos, los parámetros,
+los errores y los gráficos. Se conservan los 44 extremos y se promedian
+sus cuatro magnitudes por ángulo. Las funciones con seno reciben ángulos
+en radianes; la recta recibe grados.
+Los residuos con signo son $r_i=Y_i-f_i$, y el gráfico muestra $|r_i|$.
+Las métricas de la tabla se calculan mediante
+\[
+ \mathrm{RMSE}=\sqrt{\frac{\sum_i r_i^2}{N}},\qquad
+ \mathrm{MAE}=\frac{\sum_i|r_i|}{N},\qquad
+ r_{\max}=\max_i|r_i|.
+\]
+Los errores estándar de los parámetros son las raíces cuadradas de la
+diagonal de la matriz de covarianza entregada por \texttt{curve\_fit}.
+Sin \texttt{sigma}, todos los datos tienen igual peso y la covarianza
+se escala con la varianza residual $s^2=\sum_i r_i^2/(N-p)$,
+con $p=1$ o $p=2$ según el modelo. Se suponen errores independientes
+de igual varianza; estas estimaciones no son incertidumbres instrumentales.
+
+Para ejecutarlo desde la raíz del proyecto, con NumPy, SciPy y Matplotlib
+instalados:\\[2pt]
+\texttt{python3 analisis/ajuste\_apendice.py}.
+Imprime parámetros, errores y métricas, y guarda los gráficos en
+\nolinkurl{figuras/ajustes_apendice.pdf} y
+\nolinkurl{figuras/residuos_apendice.pdf}.
+
+\lstinputlisting{analisis/ajuste_apendice.py}
 
 \end{document}

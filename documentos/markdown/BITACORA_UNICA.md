@@ -24,7 +24,8 @@ enlaces clicables ya están adaptados a esta ubicación.
 **Criterio vigente:** los archivos de picos directos se usan completos, incluido
 el positivo de **12,942190 mV a 10°**. Son 44 extremos y once promedios de
 magnitudes absolutas. Los residuos se muestran como puntos sin unir. El
-informe ampliado tiene tres páginas y compara curvas con/sin rozamiento;
+informe ampliado tiene tres páginas de contenido y dos de apéndice de código,
+y compara curvas con/sin rozamiento;
 la calibración del laboratorio 2 queda fuera del informe. Los documentos
 iniciales se conservan como antecedentes: sus parámetros o hipótesis pueden
 haber sido reemplazados por las últimas entradas de esta bitácora.
@@ -71,7 +72,7 @@ El 04-11 el usuario informó que, en el último laboratorio, el voltaje era dema
 El informe de presentación es [main_ampliado.tex](../../main_ampliado.tex), creado
 como copia de `main.tex`; **el original se conservó intacto**. El PDF vigente
 está en [entregables/main_ampliado.pdf](../../entregables/main_ampliado.pdf) y tiene
-**tres páginas**. Esta sesión procesó datos existentes y corrigió la documentación;
+**cinco páginas: tres de informe y dos de apéndice de código**. Esta sesión procesó datos existentes y corrigió la documentación;
 no se realizaron nuevas mediciones en el laboratorio.
 
 La serie experimental ya disponible utiliza el **RIGOL DHO804**, registros
@@ -717,6 +718,15 @@ latexmk -pdf -outdir=.latex-build/justificacion_formulas justificacion_formulas.
 
 El script lee los dos archivos `picos_*_directos.txt` de tres columnas, conserva
 los 44 extremos y regenera gráficos, promedios, errores y tablas LaTeX.
+Los ajustes empíricos usan ahora `curve_fit` de SciPy en
+`analisis/ajuste_curvas.py`, siguiendo los cuadernos de la clase 14 en
+`tareas y codigos/`. Se retiró la validación CV por petición del usuario.
+Para ejecutar solo ese código y generar figuras independientes de ajustes y
+residuos: `python3 analisis/ajuste_curvas.py` (NumPy, SciPy y Matplotlib).
+La versión paso a paso incluida en el apéndice se ejecuta desde la raíz con
+`python3 analisis/ajuste_apendice.py` (NumPy, SciPy y Matplotlib). Imprime parámetros,
+errores estándar, RMSE, MAE y máximo absoluto; guarda
+`figuras/ajustes_apendice.pdf` y `figuras/residuos_apendice.pdf`.
 Los ángulos se usan tal como figuran en esos archivos, incluido 12°. El código
 requiere NumPy, SciPy y Matplotlib. La guía explica las hipótesis del cálculo.
 El PDF de presentación se conserva en `entregables/main_ampliado.pdf`;
@@ -887,3 +897,84 @@ Se reemplazó la traza reconstruida de la figura 4 del informe ampliado por
 [Rep1 10 grados0.png](../../datos/Rep1%2010%20grados0.png), captura del
 RIGOL DHO804 con CH1 a la izquierda y el filtrado digital a la derecha.
 Se actualizó la leyenda sin modificar los datos del análisis.
+
+### 29-11-2026 — Código de ajuste basado en las tareas
+
+Se creó [ajuste_curvas.py](../../analisis/ajuste_curvas.py), con lectura de los
+dos TXT directos, promedio de las cuatro magnitudes por ángulo, conversión
+a radianes y tres ajustes mediante fórmulas explícitas de mínimos cuadrados.
+Se tomaron como referencia los códigos del resorte y del plano inclinado
+en `tareas y codigos/`. El modelo sin constante usa la fórmula de una recta
+forzada al origen. Los errores de parámetros se estiman a partir de los
+residuos; no son incertidumbres instrumentales.
+
+`analisis_ampliado.py` reutiliza la función de ajuste para las figuras, la
+tabla de errores y la validación por ángulo de `main_ampliado.tex`.
+Se comprobaron parámetros, errores formales y los 33 ajustes de validación
+contra `curve_fit`: coinciden numéricamente. Se conservan los 44 extremos y
+los RMSE vigentes de 0,622 / 0,474 / 0,487 mV.
+
+### 29-11-2026 — Apéndice con código paso a paso
+
+Por petición del usuario se añadió al final de `main_ampliado.tex` un apéndice
+con el código completo de [ajuste_apendice.py](../../analisis/ajuste_apendice.py).
+Se basa en las fórmulas explícitas de `Informe_Lab2_Lab_1.py` y
+`Código_para_Informe_Lab_1.py`, y en la definición de residuos de la clase 12,
+todos en `tareas y codigos/`. Los tres ajustes se escriben por separado,
+sin funciones auxiliares, con comentarios y bucles sencillos para métricas
+y validación por ángulo. Incluye errores estándar de parámetros, RMSE, MAE,
+residuo absoluto máximo, CV y gráficos de ajustes y residuos absolutos.
+
+Se ejecutó el programa y se verificó numéricamente la coincidencia de todos
+los parámetros, sus errores y las cuatro métricas con el análisis vigente.
+Se mantienen los 44 extremos, incluido 12,942190 mV a 10°.
+El PDF actualizado en `entregables/main_ampliado.pdf` tiene seis páginas:
+tres de informe y tres de apéndice a una columna. Se compiló sin referencias
+indefinidas ni avisos de contenido fuera de márgenes y se inspeccionaron
+visualmente las páginas del apéndice.
+
+
+### 29-11-2026 — Retirada de CV y ajustes con curve_fit comentados
+
+Por petición del usuario se eliminó la validación CV del código del apéndice,
+del análisis ampliado, del CSV y de la tabla y el texto del informe.
+Permanecen RMSE, MAE y residuo absoluto máximo, junto con los errores estándar
+de los parámetros.
+
+Se cambió el ajuste a `curve_fit` de SciPy en el código compartido y en
+`ajuste_apendice.py`, siguiendo los cuadernos de la clase 14. El apéndice
+presenta las tres funciones y sus ajustes por separado, con comentarios
+sobre lectura, unidades, covarianza, residuos, métricas y gráficos. Los
+modelos con seno reciben radianes y la recta usa grados. Los errores de
+parámetros se obtienen como raíz de la diagonal de la covarianza, sin
+ponderación instrumental. La transformación lineal anterior era válida;
+el cambio se hace para seguir el método solicitado por el usuario.
+
+Se ejecutaron ambos códigos y se contrastaron los parámetros y errores con
+las fórmulas explícitas anteriores: coinciden dentro de la precisión numérica.
+Los tres RMSE redondeados se mantienen en 0,622 / 0,474 / 0,487 mV.
+Se conservaron todos los datos y se regeneraron los resultados del informe.
+Las entradas anteriores sobre CV y fórmulas explícitas son antecedentes
+sustituidos por esta decisión.
+
+El PDF final tiene cinco páginas (tres de informe y dos de apéndice).
+Se recompiló sin referencias indefinidas ni contenido fuera de márgenes,
+se inspeccionaron las dos páginas de código y se actualizó el entregable.
+
+### 29-11-2026 — Cierre y archivos para retomar
+
+A petición del usuario queda guardado el estado final de esta sesión:
+apéndice de código comentado, ajustes con `curve_fit` y validación CV retirada.
+Para continuar, usar estos archivos:
+
+- [Informe editable](../../main_ampliado.tex) y
+  [PDF actualizado de cinco páginas](../../entregables/main_ampliado.pdf).
+- [Código comentado incluido en el apéndice](../../analisis/ajuste_apendice.py):
+  ejecutar desde la raíz `python3 analisis/ajuste_apendice.py`.
+- [Código compartido de ajustes](../../analisis/ajuste_curvas.py) y
+  [generador del análisis ampliado](../../analisis/analisis_ampliado.py),
+  ambos actualizados al criterio vigente.
+
+Se mantienen los 44 extremos y los once promedios. El informe y su tabla
+conservan RMSE, MAE y máximo absoluto; los errores estándar de los parámetros
+se calculan a partir de la covarianza de `curve_fit`. No hubo nuevas mediciones.

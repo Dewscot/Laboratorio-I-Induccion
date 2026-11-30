@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.optimize import curve_fit
+from ajuste_curvas import minimos_cuadrados
 from scipy.special import ellipk, ellipe
 from scipy.signal import lfilter
 from numpy.polynomial.legendre import leggauss
@@ -81,19 +81,15 @@ models=[('Proporcional',x,xg,lambda z,a:a*z,1,'-'),
         ('Con constante',x,xg,lambda z,a,b:a*z+b,2,'--'),
         ('Lineal en ángulo',theta,grid,lambda z,a,b:a*z+b,2,':')]
 for name,predictor,pg,fun,k,ls in models:
-    pars,cov=curve_fit(fun,predictor,y)
+    a1,a0,error_a1,error_a0=minimos_cuadrados(predictor,y,con_constante=(k==2))
+    pars=np.array([a1]) if k==1 else np.array([a1,a0])
+    errors=np.array([error_a1]) if k==1 else np.array([error_a1,error_a0])
     residual=y-fun(predictor,*pars)
     sse=float(residual@residual); n=len(y)
-    cv=[]
-    for i in range(n):
-        keep=np.arange(n)!=i
-        fit,_=curve_fit(fun,predictor[keep],y[keep])
-        cv.append(y[i]-fun(predictor[i],*fit))
     rows.append(dict(modelo=name,parametros=';'.join(map(str,pars)),
-                     errores_parametros=';'.join(map(str,np.sqrt(np.diag(cov)))),
+                     errores_parametros=';'.join(map(str,errors)),
                      RMSE=float(np.sqrt(sse/n)),MAE=float(np.mean(np.abs(residual))),
-                     max_abs=float(np.max(np.abs(residual))),
-                     RMSE_validacion=float(np.sqrt(np.mean(np.square(cv))))))
+                     max_abs=float(np.max(np.abs(residual)))))
     ax.plot(grid,fun(pg,*pars),ls,label=name,lw=1.7)
     marker={'Proporcional':'o','Con constante':'s','Lineal en ángulo':'^'}[name]
     ar.plot(theta,np.abs(residual),linestyle='none',marker=marker,
@@ -129,9 +125,9 @@ for filename,results in [('comparacion_ajustes.csv',rows),('comparacion_predicci
 np.savetxt(ROOT/'picos_absolutos_promedios.txt',np.c_[theta,y],
            header='angulo_grados promedio_magnitudes_mV',fmt='%.8f')
 with (ROOT/'tabla_errores_ampliados.tex').open('w') as f:
-    f.write(r"\begin{tabular}{@{}lrrrr@{}}"+'\n'+r"\toprule Modelo & RMSE & MAE & Máx. & CV \\"+'\n'+r"\midrule"+'\n')
+    f.write(r"\begin{tabular}{@{}lrrr@{}}"+'\n'+r"\toprule Modelo & RMSE & MAE & Máx. \\"+'\n'+r"\midrule"+'\n')
     for row in rows:
-        vals=' & '.join(f"{row[k]:.3f}".replace('.',',') for k in ('RMSE','MAE','max_abs','RMSE_validacion'))
+        vals=' & '.join(f"{row[k]:.3f}".replace('.',',') for k in ('RMSE','MAE','max_abs'))
         f.write(f"{row['modelo']} & {vals} "+r"\\"+'\n')
     f.write(r"\bottomrule\end{tabular}"+'\n')
 with (ROOT/'tabla_predicciones_mecanicas.tex').open('w') as f:
