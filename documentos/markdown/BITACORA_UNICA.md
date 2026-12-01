@@ -36,7 +36,7 @@ la legibilidad, no una extensión fija. Las incertidumbres se presentan con
 una cifra significativa y el valor a la misma posición decimal, sin
 redondear los cálculos. Consultar el [glosario de variables](GLOSARIO_VARIABLES.md).
 
-**Estado de entrega (01-12-2026):** la etapa 5 está preparada y compilada en `main.tex`. Se conservan las cuatro tablas y las cuatro figuras de la etapa 4; el apéndice incluye el script vigente de 70 líneas, distribuido en dos páginas. Completar los datos administrativos y revisar el PDF con el grupo antes de entregar. La etapa 6 (organización, README y revisión final) sigue pendiente. La última entrada del historial documenta esta integración.
+**Estado de entrega (01-12-2026):** etapas 1–5 desarrolladas. El commit `e4c9166` incorpora correctamente los cinco archivos de revisión y el PDF. Se prepara una corrección final de composición, texto y estilo gráfico `bmh`, con notebook y script verificados; el PDF revisado tiene ocho páginas (cinco de informe y tres de apéndice). El script vigente tiene 151 líneas. Las tablas y los resultados numéricos permanecen intactos. README actualizado. Pendiente incorporar este último paquete, completar los datos administrativos, revisión grupal, organización y presentación oral (etapa 6). Consultar la última entrada del historial.
 
 **Para retomar el trabajo (incluido Codex):** leer primero el estado actual
 de la sección 2, la metodología de la sección 4.7, los pendientes de la
@@ -593,26 +593,28 @@ El **modelo circular del 03-11** pasó seis casos con una referencia independien
 - [x] Estudiar y ajustar el modelo con constante y el lineal para las dos series.
 - [x] Comparar los seis ajustes por patrones de residuos, suma cuadrática y significado físico.
 
-**Etapa 4 — Resultados definitivos (archivos iniciales incorporados en a1fde45; revisión final preparada)**
+**Etapa 4 — Resultados definitivos (incorporados y comprobados en e4c9166; estilo bmh preparado)**
 - [x] Generar tablas de mediciones, promedios e incertidumbres.
 - [x] Generar tres figuras de ajustes/residuos y la figura explicativa de 10°.
 - [x] Añadir Markdown pedagógico al notebook.
 - [x] Trasladar el análisis verificado al script Python; verificar coincidencia de resultados.
 - [x] Revisar legibilidad, cifras significativas y glosario de variables.
-- [ ] Incorporar los seis archivos de esta revisión y confirmar el push antes de la etapa 5.
+- [x] Incorporar y confirmar en Git la revisión de código y glosario (e4c9166).
+- [ ] Incorporar el último paquete con estilo bmh y correcciones del informe.
 
 **Etapa 5 — Informe LaTeX**
-- [ ] Simplificar la teoría y conservar los diagramas eléctricos y fotografías acordados.
-- [ ] Actualizar el procedimiento de extracción, incertidumbres, tablas y figuras.
-- [ ] Explicar modelos, parámetros, residuos y limitaciones; actualizar resumen y conclusiones.
-- [ ] Incorporar el apéndice de Python con tamaño de letra legible; admitir más de una página si hace falta.
+- [x] Simplificar la teoría y conservar los diagramas eléctricos y fotografías acordados.
+- [x] Actualizar el procedimiento de extracción, incertidumbres, tablas y figuras.
+- [x] Explicar modelos, parámetros, residuos y limitaciones; actualizar resumen y conclusiones.
+- [x] Incorporar el apéndice de Python con tamaño de letra legible; admitir más de una página si hace falta.
 
 **Etapa 6 — Cierre**
 - [ ] Archivar versiones antiguas de análisis, figuras y `main_ampliado.tex`, conservando dependencias y trabajo grupal.
-- [ ] Actualizar README, enlaces y bitácora; revisar el archivo `df` antes de decidir qué hacer con él.
+- [x] Actualizar README y bitácora para el análisis e informe vigentes.
+- [ ] Revisar enlaces después de organizar los archivos; revisar el archivo `df` antes de decidir qué hacer con él.
 - [ ] Corregir `.gitignore` para `.latex-build/`; publicar el PDF final en `entregables/` en lugar de registrar archivos auxiliares.
 - [ ] Ejecutar el análisis desde cero, compilar y revisar el PDF definitivo; preparar la exposición.
-- [ ] Registrar el avance de cada sesión y el siguiente paso concreto para el compañero.
+- [x] Registrar el avance de esta sesión y el siguiente paso concreto para el compañero.
 
 Las tareas de nueva instrumentación, simulación web y calibración mecánica
 no bloquean la entrega del miércoles. Quedan como antecedentes o posibles
@@ -1400,3 +1402,17 @@ Los CSV y TXT permanecen intactos. La revisión de presentación del informe se 
 Se mantiene `main.tex` como documento principal y `main_ampliado.tex` como referencia histórica. Se eliminan saltos forzados y cortes de columna innecesarios; el montaje y procedimiento fluyen en dos columnas. Se usa composición de ancho completo para las tablas por parejas (1–2 y 3–4) y los modelos, con descripciones breves junto a cada figura y discusión física posterior. No se cambian datos, ajustes ni los diagramas eléctricos. La introducción del apéndice se limita a una frase, sin referencias a archivos auxiliares ni instrucciones internas. El código de 150 líneas se incluye en tres páginas de tamaño legible.
 
 Verificación: `latexmk -pdf` con los archivos revisados y las tablas/figuras reproducidas; nueve páginas (seis de informe y tres de apéndice), sin advertencias finales de referencias ni cajas desbordadas. Revisión visual de la composición: se mantienen algunos espacios al final de páginas para no partir tablas, figuras con su descripción o el apéndice; se evita el gran espacio dentro de las columnas de la versión anterior. Pendientes: completar datos administrativos, revisión por el grupo y organización/README de etapa 6. No se han modificado archivos directamente en GitHub.
+
+
+### 01-12-2026 — Correcciones de cierre de las etapas 4 y 5 y traspaso al grupo
+
+Se verificó el commit [`e4c9166`](https://github.com/Dewscot/Laboratorio-I-Induccion/commit/e4c9166e5385de654df20d4e8b80f646910580ce): las huellas Git de `main.tex`, notebook, script, glosario y bitácora coinciden exactamente con los archivos de la revisión entregada; el commit incluye también el PDF compilado.
+
+- Se aplica `plt.style.use("bmh")` en el notebook y en el script, conforme a la recomendación del profesor transmitida por el grupo. Se regeneran las cuatro figuras; se conservan escalas, series, marcadores y resultados. Se retira el nombre interno MATH1V del título de la figura de 10°.
+- En el informe se acortan pies de tablas 1–4, se amplía la separación horizontal entre las parejas y se añade separación vertical antes de Discusión. Se ajusta la distribución para aprovechar la página de tratamiento de datos. Las referencias y conclusiones quedan en la misma página; el PDF pasa de nueve a ocho páginas, cinco de contenido y tres de apéndice.
+- Se simplifica el procedimiento: se describen las 22 pasadas analizadas sin enumerar los archivos descartados ni sus nombres internos. Se mantiene la información experimental sobre recentrado de 5° a 9°, el ángulo nominal de 12°, el filtrado digital, la extracción de extremos de los pulsos principales y la corrección de 10°. Los detalles informáticos y la trazabilidad permanecen en el notebook y esta bitácora.
+- Se actualiza `README_PROYECTO.md` con rutas vigentes, modelos, procedimiento de ejecución y compilación. No hace falta ejecutar Python si las figuras/tablas correctas ya están guardadas: solo recompilar LaTeX. Para regenerar todos los resultados, ejecutar el notebook desde `analisis/`; el script genera solo las tres figuras de modelos y reproduce los ajustes.
+
+Verificación local: script y notebook ejecutados; las sumas cuadráticas siguen siendo 5,4988/0,5104; 1,2455/0,2209; 1,2086/0,2672 mV². Las cuatro tablas siguen idénticas byte a byte. Compilación de `main.tex` con `latexmk`, sin referencias indefinidas ni cajas desbordadas. Se revisa visualmente la distribución de las páginas, en particular las tablas y discusión. No se modifican CSV, TXT ni criterios matemáticos.
+
+**Siguiente paso para el grupo:** incorporar el paquete de cierre, completar los datos administrativos y recompilar/revisar la versión de entrega. Después, etapa 6: archivar análisis y figuras históricos, revisar el archivo `df`, actualizar enlaces y configuración de `.latex-build/`, conservar el PDF de la guía complementaria y publicar el informe definitivo en `entregables/`. Preparar la presentación oral. No se realizó ningún push desde ChatGPT.

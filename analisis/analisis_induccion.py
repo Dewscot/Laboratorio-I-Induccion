@@ -100,6 +100,7 @@ print("Modelo 3 - Máximos:", param3_max, "+/-", dparam3_max, "S:", S3_max)
 print("Modelo 3 - Mínimos:", param3_min, "+/-", dparam3_min, "S:", S3_min)
 
 # Visualización y exportación
+plt.style.use("bmh")
 figuras = carpeta.parent / "figuras"
 figuras.mkdir(exist_ok=True)
 

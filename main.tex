@@ -179,19 +179,19 @@ Se empleó un filtro RC pasabajos con salida sobre el capacitor, de $R=\qty{1}{\
   \label{fig:montaje}
 \end{minipage}
 \section{Procedimiento experimental}
-Se ajustó la inclinación elevando un extremo del riel. En cada pasada se soltó el carrito desde el reposo a \qty{60}{\centi\metre} del centro, medidos sobre el riel. Se registró la señal en CH1 del RIGOL DHO804 y se utilizó su filtro digital pasabajos (corte configurado en \qty{5}{\kilo\hertz}). Se detuvo la adquisición y se exportaron los datos de pantalla mediante la opción \texttt{Screen}.
+Se ajustó la inclinación elevando un extremo del riel. En cada pasada se soltó el carrito desde el reposo a \qty{60}{\centi\metre} del centro, medidos sobre el riel. Se registró el voltaje con el osciloscopio RIGOL DHO804 y se utilizó su filtro digital pasabajos (corte configurado en \qty{5}{\kilo\hertz}). Tras detener la adquisición se guardaron los registros de la pantalla.
 
-De los 32 registros se seleccionaron dos pasadas por ángulo (22 en total). Entre \ang{5} y \ang{9} se utilizaron \texttt{Rep1.1} y \texttt{Rep2.1}, tomadas después de recentrar el riel. Para los demás ángulos se usaron \texttt{Rep1} y \texttt{Rep2}. Se consideró una incertidumbre angular de \ang{0.5}; la posición nominal de \ang{12} se midió a \ang{12.5} por limitaciones del montaje y se mantuvo el ángulo nominal en el análisis.
+Se analizaron dos pasadas por ángulo, con un total de 22 pasadas. Las mediciones entre \ang{5} y \ang{9} se realizaron después de recentrar el riel. Se consideró una incertidumbre angular de \ang{0.5}; la posición nominal de \ang{12} se midió a \ang{12.5} por limitaciones del montaje y se mantuvo el ángulo nominal en el análisis.
 \subsection{Extracción de los extremos de voltaje}
-Los CSV contienen el tiempo, CH1 y \texttt{MATH1V}, que corresponde a la señal filtrada digitalmente. Se leyó esta última columna con NumPy y se convirtió de voltios a milivoltios. La captura original de la Figura~\ref{fig:traza} muestra cómo el filtrado permite distinguir los pulsos de inducción del ruido de CH1. No se aplicó otro suavizado ni corrección de línea base a los voltajes utilizados.
+Se analizaron los registros de voltaje filtrados digitalmente, exportados por el osciloscopio en formato CSV. La Figura~\ref{fig:traza} muestra cómo el filtrado permite distinguir los pulsos de inducción del ruido. Los voltajes se expresaron en milivoltios, sin aplicar otro suavizado ni corrección de línea base.
 
-Inicialmente se extrajeron los extremos globales con \texttt{np.max} y \texttt{np.min}. Al revisar la segunda pasada de \ang{10}, se observó un máximo global de 12,942190 mV en una perturbación breve, fuera del pulso positivo principal (Figura~\ref{fig:perturbacion}). Se seleccionó el máximo de ese pulso, 6,465995 mV, sin modificar el CSV. El origen de la perturbación no se identificó. Se comprobó la ubicación de los extremos en las otras pasadas; se conservaron las 22 mediciones y se corrigió únicamente ese extremo.
+Inicialmente se buscaron los extremos de cada registro completo. Al revisar la segunda pasada de \ang{10}, se observó un máximo global de 12,942190 mV en una perturbación breve, fuera del pulso positivo principal (Figura~\ref{fig:perturbacion}). Se seleccionó el máximo de ese pulso, 6,465995 mV, sin alterar el registro original. El origen de la perturbación no se identificó. Se comprobó la ubicación de los extremos en las otras pasadas; se conservaron las 22 mediciones y se corrigió únicamente ese extremo.
 \end{multicols}
 
 \noindent\begin{minipage}[t]{0.49\textwidth}
 \vspace{0pt}\centering
 \includegraphics[width=0.83\linewidth]{datos/Rep1 10 grados0.png}
-\captionof{figure}{Primera pasada a \ang{10}. Izquierda: CH1; derecha: señal con filtro digital pasabajos (Math1).}
+\captionof{figure}{Primera pasada a \ang{10}. Izquierda: señal medida; derecha: señal filtrada digitalmente.}
 \label{fig:traza}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
@@ -206,7 +206,7 @@ Inicialmente se extrajeron los extremos globales con \texttt{np.max} y \texttt{n
 \begin{multicols}{2}
 \raggedcolumns
 \subsection{Promedios e incertidumbres}
-Los TXT contienen una fila por ángulo y dos columnas de voltajes, además de la inclinación. Para cada serie se calculó el promedio aritmético de $n=2$ repeticiones y el error estándar del promedio, siguiendo la convención de clase (varianza con denominador $n$):
+Para cada ángulo y cada serie se calculó el promedio aritmético de $n=2$ repeticiones y el error estándar del promedio, siguiendo la convención de clase (varianza con denominador $n$):
 \begin{align}
  \overline V &= \frac{1}{n}\sum_{j=1}^n V_j,\\
  \sigma_V &= \sqrt{\frac{1}{n}\sum_{j=1}^n (V_j-\overline V)^2},\\
@@ -229,20 +229,20 @@ Para el modelo $f$ y el dato $y_i$ se define el residuo con signo y su suma cuad
 Los mínimos cuadrados ordinarios minimizan $S$, expresada en mV$^2$. Las incertidumbres estándar de los parámetros se obtuvieron de la diagonal de la matriz de covarianza $C$ que devuelve el ajuste: $\delta p_j=\sqrt{C_{jj}}$. Las barras de error horizontales y verticales se representan en las figuras, pero no se incorporan como ponderaciones. El código reproducible se incluye en el Apéndice~\ref{ap:codigo}.
 \end{multicols}
 \endgroup
-\Needspace{8.4cm}
+\Needspace{6.6cm}
 \section{Resultados}
-Las Tablas~\ref{tab:mediciones} y \ref{tab:promedios} reúnen las mediciones y sus promedios con incertidumbre.
+Las Tablas~\ref{tab:mediciones} y \ref{tab:promedios} reúnen las mediciones y sus promedios con incertidumbre. Se conservan los decimales registrados en la primera tabla para trazabilidad, no como indicación de exactitud instrumental.
 
 \par\smallskip
-\noindent\begin{minipage}[t]{0.56\textwidth}
+\noindent\begin{minipage}[t]{0.54\textwidth}
 \vspace{0pt}\centering
-\captionof{table}{Extremos de las dos repeticiones (mV). Se conservan los decimales registrados, sin atribuirles exactitud instrumental.}
+\captionof{table}{Extremos registrados en las dos repeticiones (mV).}
 \label{tab:mediciones}
 {\small\setlength{\tabcolsep}{2.8pt}\input{analisis/tabla_mediciones.tex}}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.42\textwidth}
+\begin{minipage}[t]{0.41\textwidth}
 \vspace{0pt}\centering
-\captionof{table}{Voltajes medios e incertidumbres adoptadas. Incertidumbre angular: \ang{0.5}.}
+\captionof{table}{Voltajes medios e incertidumbres (mV).}
 \label{tab:promedios}
 {\small\setlength{\tabcolsep}{3.5pt}\input{analisis/tabla_promedios.tex}}
 \end{minipage}
@@ -286,22 +286,23 @@ La Figura~\ref{fig:modelo3} muestra un ajuste similar al del modelo con constant
 \end{minipage}
 
 \noindent\begin{minipage}{\textwidth}
-Las Tablas~\ref{tab:parametros} y \ref{tab:suma} reúnen los parámetros estimados y las sumas cuadráticas de los tres modelos.
+Las Tablas~\ref{tab:parametros} y \ref{tab:suma} reúnen los parámetros y las sumas cuadráticas de los modelos 1, 2 y 3, correspondientes a las ecuaciones \eqref{eq:modelo}, \eqref{eq:modelo2} y \eqref{eq:modelo3}.
 
-\noindent\begin{minipage}[t]{0.59\textwidth}
+\noindent\begin{minipage}[t]{0.57\textwidth}
 \vspace{0pt}\centering
-\captionof{table}{Parámetros ajustados e incertidumbres estándar. Los modelos 1, 2 y 3 corresponden a las ecuaciones \eqref{eq:modelo}, \eqref{eq:modelo2} y \eqref{eq:modelo3}, respectivamente.}
+\captionof{table}{Parámetros ajustados e incertidumbres estándar.}
 \label{tab:parametros}
 {\small\setlength{\tabcolsep}{3pt}\input{analisis/tabla_parametros.tex}}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.39\textwidth}
+\begin{minipage}[t]{0.38\textwidth}
 \vspace{0pt}\centering
-\captionof{table}{Suma cuadrática de residuos por modelo y serie.}
+\captionof{table}{Suma cuadrática de residuos.}
 \label{tab:suma}
 {\small\setlength{\tabcolsep}{3pt}\input{analisis/tabla_residuos.tex}}
 \end{minipage}
 \end{minipage}
-
+\par\vspace{0.8em}
+\Needspace{3cm}
 \begin{multicols}{2}
 \raggedcolumns
 \section{Discusión}
