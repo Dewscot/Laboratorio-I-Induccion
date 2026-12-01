@@ -1,6 +1,6 @@
 # Bitácora única — Experimento de inducción en plano inclinado
 
-**Creación:** 1 de noviembre de 2026. **Última actualización:** 30 de noviembre de 2026.
+**Creación:** 1 de noviembre de 2026. **Última actualización:** 1 de diciembre de 2026.
 
 **Documento de trabajo:** desde esta fecha concentra las decisiones, el modelo, la instrumentación, los resultados y los pendientes. Se actualizará conforme avance el experimento.
 
@@ -21,7 +21,7 @@ enlaces clicables ya están adaptados a esta ubicación.
 - [Simulador anterior: instrucciones y geometría](SIMULACION.md).
 - [Marco teórico inicial](marco_teorico_experimento_plano_inclinado_faraday.md).
 
-**Criterio vigente (30-11-2026; tiene prioridad sobre las entradas del 29-11):**
+**Criterio vigente (01-12-2026; tiene prioridad sobre las entradas anteriores):**
 el informe definitivo se desarrollará sobre `main.tex`, incorporando mejoras de
 `main_ampliado.tex`. Se conservan las 22 pasadas y se analizan **por separado**
 los máximos y mínimos de los pulsos principales de inducción (44 extremos,
@@ -31,7 +31,10 @@ se conserva en el CSV original, pero se sustituye en el TXT de análisis por
 cuadrados ordinarios, con incertidumbres experimentales representadas en las
 gráficas, residuos con signo y suma cuadrática $S=\sum_i r_i^2$ (mV²), sin RMSE ni MAE. Se retiran del informe principal los
 modelos cuantitativos de pérdidas mecánicas. El notebook será la fuente del
-nuevo análisis y el script compacto reproducirá sus resultados.
+nuevo análisis y el script reproducirá sus resultados. El apéndice prioriza
+la legibilidad, no una extensión fija. Las incertidumbres se presentan con
+una cifra significativa y el valor a la misma posición decimal, sin
+redondear los cálculos. Consultar el [glosario de variables](GLOSARIO_VARIABLES.md).
 
 **Para retomar el trabajo (incluido Codex):** leer primero el estado actual
 de la sección 2, la metodología de la sección 4.7, los pendientes de la
@@ -474,8 +477,9 @@ una ley física. El modelo 2 contiene al modelo 1 y añade flexibilidad.
   integrantes. El notebook será el documento de trabajo.
 - Trasladar el código definitivo a `analisis/analisis_induccion.py` para
   reproducir ajustes y las tres figuras principales e incluirlo en el apéndice de LaTeX
-  mediante `\lstinputlisting`. Comentarios breves a modo de títulos, objetivo
-  de una página legible; el detalle pedagógico, exportación de tablas y figura
+  mediante `\lstinputlisting`. Comentarios breves a modo de títulos; una página
+  es una preferencia, no un límite. Se conservan las operaciones estadísticas
+  explícitas, nombres descriptivos y ciclos sencillos; el detalle pedagógico, exportación de tablas y figura
   de la perturbación quedan en el notebook. No mantener dos métodos divergentes.
 - Referencias prioritarias: [Clases/Lab 1](https://github.com/Dewscot/Clases/tree/main/Lab%201),
   PDF del profesor (clase 3 y mínimos cuadrados), notebooks de clases 12 y 14
@@ -587,17 +591,19 @@ El **modelo circular del 03-11** pasó seis casos con una referencia independien
 - [x] Estudiar y ajustar el modelo con constante y el lineal para las dos series.
 - [x] Comparar los seis ajustes por patrones de residuos, suma cuadrática y significado físico.
 
-**Etapa 4 — Resultados definitivos (archivos preparados y verificados; falta incorporarlos al repositorio)**
+**Etapa 4 — Resultados definitivos (archivos iniciales incorporados en a1fde45; revisión final preparada)**
 - [x] Generar tablas de mediciones, promedios e incertidumbres.
 - [x] Generar tres figuras de ajustes/residuos y la figura explicativa de 10°.
 - [x] Añadir Markdown pedagógico al notebook.
-- [x] Trasladar el análisis verificado al script Python compacto; verificar coincidencia de resultados.
+- [x] Trasladar el análisis verificado al script Python; verificar coincidencia de resultados.
+- [x] Revisar legibilidad, cifras significativas y glosario de variables.
+- [ ] Incorporar los seis archivos de esta revisión y confirmar el push antes de la etapa 5.
 
 **Etapa 5 — Informe LaTeX**
 - [ ] Simplificar la teoría y conservar los diagramas eléctricos y fotografías acordados.
 - [ ] Actualizar el procedimiento de extracción, incertidumbres, tablas y figuras.
 - [ ] Explicar modelos, parámetros, residuos y limitaciones; actualizar resumen y conclusiones.
-- [ ] Incorporar el apéndice de Python, idealmente de una página, sin sacrificar legibilidad.
+- [ ] Incorporar el apéndice de Python con tamaño de letra legible; admitir más de una página si hace falta.
 
 **Etapa 6 — Cierre**
 - [ ] Archivar versiones antiguas de análisis, figuras y `main_ampliado.tex`, conservando dependencias y trabajo grupal.
@@ -1358,3 +1364,16 @@ anteriores de compañeros solo si quedan sin aplicar. Compilar y comprobar que
 el apéndice sea legible, idealmente una página. Después archivar versiones
 anteriores, actualizar README/bitácora, publicar PDF y preparar exposición.
 No sobrescribir cambios grupales ni borrar archivos antes de comprobar dependencias.
+
+
+### 01-12-2026 — Revisión final de etapa 4
+
+Se verificó el commit [`a1fde45`](https://github.com/Dewscot/Laboratorio-I-Induccion/commit/a1fde45cfd83720cc4e3e5f211097c184655aa27): los once archivos de la etapa 4 están en sus rutas correctas. A petición del grupo, se aplican tres ajustes antes de editar `main.tex`:
+
+- **Cifras significativas:** una cifra significativa en la incertidumbre (sin excepciones adoptadas), y redondeo de la magnitud a la misma posición decimal. Convención oral del profesor recordada por el grupo. Ejemplo: 5,7342575 ± 0,079162… mV → 5,73 ± 0,08 mV. Sustituye el criterio previo de dos cifras. Se conserva la precisión completa de los datos, cálculos, ajustes y barras de error. El notebook exporta así `tabla_promedios.tex` y `tabla_parametros.tex`; las tablas de mediciones individuales y sumas cuadráticas se mantienen.
+- **Código:** se prioriza la claridad sobre la extensión. El script pasa de 52 a 70 líneas: mantiene varianza, desviación estándar y error estándar como operaciones separadas, funciones de modelo en varias líneas y nombres descriptivos (`parametros`, `covarianza`, `dparametros`, `voltaje_modelo`, `residuos`). Se conservan los ciclos para evitar repetir ajustes y figuras. Una página de apéndice no es un requisito.
+- **Glosario:** [GLOSARIO_VARIABLES.md](GLOSARIO_VARIABLES.md) relaciona las variables Python con símbolos, significados y unidades; incluye la regla de redondeo y un enlace a la guía PDF de los tres modelos. Se enlaza también desde el notebook. El archivo `justificacion_formulas.tex` de la raíz corresponde al análisis ampliado histórico; no es la fuente de la guía PDF actual y no se modificó.
+
+**Verificación:** notebook ejecutado completo y script ejecutado por separado. Los seis ajustes, sus incertidumbres y sumas cuadráticas coinciden con la versión anterior; los cuatro PDF son idénticos al renderizarlos. Se mantienen los TXT, CSV, `tabla_mediciones.tex` y `tabla_residuos.tex`.
+
+**Archivos de reemplazo:** `analisis/analisis_induccion.ipynb`, `analisis/analisis_induccion.py`, `analisis/tabla_promedios.tex`, `analisis/tabla_parametros.tex`, `documentos/markdown/BITACORA_UNICA.md`; archivo nuevo `documentos/markdown/GLOSARIO_VARIABLES.md`. No se cambian las figuras ni `main.tex`. Próximo paso: incorporar esta revisión al repositorio y desarrollar la etapa 5 sobre `main.tex`, con `main_ampliado.tex` como referencia.
