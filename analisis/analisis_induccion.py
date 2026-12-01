@@ -77,28 +77,6 @@ S2_min = np.sum(res2_min**2)
 print("Modelo 2 - Máximos:", param2_max, "+/-", dparam2_max, "S:", S2_max)
 print("Modelo 2 - Mínimos:", param2_min, "+/-", dparam2_min, "S:", S2_min)
 
-# Modelo 3
-def modelo3(theta, m, c):
-    return m * theta + c
-
-param3_max, cov3_max = curve_fit(modelo3, theta, Vmax_prom)
-param3_min, cov3_min = curve_fit(modelo3, theta, np.abs(Vmin_prom))
-
-dparam3_max = np.sqrt(np.diag(cov3_max))
-dparam3_min = np.sqrt(np.diag(cov3_min))
-
-Vmax_modelo3 = modelo3(theta, *param3_max)
-Vmin_modelo3 = modelo3(theta, *param3_min)
-
-res3_max = Vmax_prom - Vmax_modelo3
-res3_min = np.abs(Vmin_prom) - Vmin_modelo3
-
-S3_max = np.sum(res3_max**2)
-S3_min = np.sum(res3_min**2)
-
-print("Modelo 3 - Máximos:", param3_max, "+/-", dparam3_max, "S:", S3_max)
-print("Modelo 3 - Mínimos:", param3_min, "+/-", dparam3_min, "S:", S3_min)
-
 # Visualización y exportación
 plt.style.use("bmh")
 figuras = carpeta.parent / "figuras"
@@ -106,14 +84,14 @@ figuras.mkdir(exist_ok=True)
 
 theta_curva = np.linspace(theta.min(), theta.max(), 200)
 
-modelos = [modelo1, modelo2, modelo3]
-titulos = ["Proporcional", "Con constante", "Lineal"]
-params_max = [param1_max, param2_max, param3_max]
-params_min = [param1_min, param2_min, param3_min]
-res_max = [res1_max, res2_max, res3_max]
-res_min = [res1_min, res2_min, res3_min]
+modelos = [modelo1, modelo2]
+titulos = ["Proporcional", "Con constante"]
+params_max = [param1_max, param2_max]
+params_min = [param1_min, param2_min]
+res_max = [res1_max, res2_max]
+res_min = [res1_min, res2_min]
 
-for i in range(3):
+for i in range(len(modelos)):
     modelo = modelos[i]
     fig, ax = plt.subplots(1, 2, figsize=(8.4, 3.4))
 

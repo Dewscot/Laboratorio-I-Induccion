@@ -25,7 +25,9 @@ enlaces clicables ya están adaptados a esta ubicación.
 el informe definitivo se desarrollará sobre `main.tex`, incorporando mejoras de
 `main_ampliado.tex`. Se conservan las 22 pasadas y se analizan **por separado**
 los máximos y mínimos de los pulsos principales de inducción (44 extremos,
-11 promedios por serie). El máximo global de 12,942190 mV de 10°, repetición 2,
+11 promedios por serie). La coordenada $x$ mide la distancia recorrida sobre el riel
+desde la liberación. Se comparan $A\sqrt{\sin\theta}$ y $A\sqrt{\sin\theta}+b$ en cada serie.
+El máximo global de 12,942190 mV de 10°, repetición 2,
 se conserva en el CSV original, pero se sustituye en el TXT de análisis por
 **6,465995 mV**, máximo del monte principal. Los ajustes serán por mínimos
 cuadrados ordinarios, con incertidumbres experimentales representadas en las
@@ -36,7 +38,7 @@ la legibilidad, no una extensión fija. Las incertidumbres se presentan con
 una cifra significativa y el valor a la misma posición decimal, sin
 redondear los cálculos. Consultar el [glosario de variables](GLOSARIO_VARIABLES.md).
 
-**Estado de entrega (01-12-2026):** etapas 1–5 desarrolladas. El commit `e4c9166` incorpora correctamente los cinco archivos de revisión y el PDF. Se prepara una corrección final de composición, texto y estilo gráfico `bmh`, con notebook y script verificados; el PDF revisado tiene ocho páginas (cinco de informe y tres de apéndice). El script vigente tiene 151 líneas. Las tablas y los resultados numéricos permanecen intactos. README actualizado. Pendiente incorporar este último paquete, completar los datos administrativos, revisión grupal, organización y presentación oral (etapa 6). Consultar la última entrada del historial.
+**Estado de entrega (01-12-2026).** Las etapas 1–5 están desarrolladas. La revisión local de dos modelos está compilada en [main.pdf](../../main.pdf), con cinco páginas de informe y tres de apéndice. El notebook y el script reproducen los cuatro ajustes. Los cambios de esta revisión están pendientes de commit y revisión grupal.
 
 **Para retomar el trabajo (incluido Codex):** leer primero el estado actual
 de la sección 2, la metodología de la sección 4.7, los pendientes de la
@@ -82,7 +84,7 @@ El marco teórico original planteaba estudiar corriente inducida. La propuesta d
 
 El 04-11 el usuario informó que, en el último laboratorio, el voltaje era demasiado pequeño para distinguirlo claramente del ruido y las interferencias. No se aportaron trazas, amplitudes, duración del pulso ni ajustes confirmados del osciloscopio. Los resultados del simulador son predicciones. Las verificaciones de software del 03-11 se detallan en el historial; no equivalen a una validación experimental.
 
-### Estado vigente al 30-11-2026
+### Estado vigente al 01-12-2026
 
 El trabajo experimental está realizado; la prioridad es terminar un informe
 sencillo y defendible para la presentación del miércoles 2 de diciembre.
@@ -111,11 +113,7 @@ de magnitudes ni sus predicciones mecánicas complejas.
 - No se aplicará suavizado adicional ni corrección de línea base a los valores
   utilizados. Se ajustarán por separado $\overline V_{\max}$ y
   $|\overline V_{\min}|$; no se promediarán los cuatro extremos juntos.
-- Las etapas 1–3 están completas en GitHub (commit `9edece9`). La etapa 4
-  se preparó y verificó en ChatGPT: notebook documentado, script compacto,
-  cuatro figuras PDF y cuatro fragmentos de tablas TeX. El paquete se debe
-  incorporar al repositorio; no se realizó push desde ChatGPT. Las cifras
-  anteriores de los informes quedan como antecedentes.
+- El notebook genera cuatro tablas y tres figuras PDF (los dos modelos y la perturbación de 10°). El script del apéndice reproduce los cuatro ajustes y guarda las dos figuras de comparación.
 
 ### Antecedente: estado del informe y análisis al 29-11-2026
 
@@ -203,13 +201,13 @@ propia de la captadora y la caracterización de las incertidumbres siguen pendie
 
 ### 4.1. Movimiento del carrito
 
-Con eje $s$ paralelo al riel, sentido positivo hacia abajo y sin pérdidas:
+Con eje $x$ paralelo al riel, sentido positivo hacia abajo y sin pérdidas:
 
 $$
 ma=mg\sin\theta,\qquad a=g\sin\theta,
 $$
 $$
-s(t)=s_0+v_0t+\tfrac12at^2,\qquad v(t)=v_0+at.
+x(t)=x_0+v_0t+\tfrac12at^2,\qquad v(t)=v_0+at.
 $$
 
 La masa se cancela en esta aproximación. Para una distancia fija $L$ desde la liberación hasta una posición de referencia:
@@ -227,7 +225,7 @@ Si hay una fuerza resistiva $F_r$, el balance pasa a $ma=mg\sin\theta-F_r$. Roza
 El flujo por una vuelta de la captadora es
 
 $$
-\Phi_B(s)=\iint_{S(s)}\vec B\cdot d\vec S.
+\Phi_B(x)=\iint_{S(x)}\vec B\cdot d\vec S.
 $$
 
 Para campo uniforme y superficie plana se reduce a $BA\cos\alpha$, donde $\alpha$ es el ángulo entre campo y normal, que no debe confundirse automáticamente con la inclinación $\theta$ del riel.
@@ -238,7 +236,7 @@ Para $N$ vueltas con el mismo flujo enlazado, Faraday–Lenz da
 
 $$
 \mathcal E=-N\frac{d\Phi_B}{dt}
-=-N\frac{d\Phi_B}{ds}v(t).
+=-N\frac{d\Phi_B}{dx}v(t).
 $$
 
 El signo representa la oposición al cambio de flujo. El número $N$ del simulador corresponde a la captadora móvil, no a las bobinas grandes.
@@ -348,7 +346,7 @@ círculos, cuadrados y triángulos, siguiendo la preferencia visual del usuario
 por el gráfico de `main.tex`. No interpretar la similitud de los ajustes
 empíricos como identificación de una ley física nueva.
 
-### 4.7. Metodología vigente del análisis (30-11-2026)
+### 4.7. Metodología vigente del análisis (01-12-2026)
 
 #### Extracción y control de calidad
 
@@ -425,8 +423,8 @@ Las barras no ponderan el ajuste.
 #### Modelos y ajustes
 
 Partiendo del reposo y despreciando pérdidas,
-$v(s,\theta)=\sqrt{2gs\sin\theta}$. Por Faraday–Lenz,
-$\mathcal E=-N_{\rm espira}(d\Phi_B/ds)v$. Si el perfil de flujo y la
+$v(x,\theta)=\sqrt{2gx\sin\theta}$. Por Faraday–Lenz,
+$\mathcal E=-N_{\rm espira}(d\Phi_B/dx)v$. Si el perfil de flujo y la
 respuesta de medición son comparables entre pasadas, la dependencia ideal
 de las magnitudes de los extremos es proporcional a $\sqrt{\sin\theta}$.
 Los dos extremos pueden tener coeficientes distintos.
@@ -435,15 +433,12 @@ Los dos extremos pueden tener coeficientes distintos.
 | --- | --- | --- |
 | 1 | $A\sqrt{\sin\theta}$ | Predicción física ideal. |
 | 2 | $A\sqrt{\sin\theta}+b$ | Extensión empírica con intercepto; no identificar b con fricción ni con una causa única. |
-| 3 | $m\theta+c$ | Comparación lineal, motivada como aproximación local de Taylor de primer orden dentro del intervalo medido. |
 
-Usar grados en datos y gráficas, y radianes al evaluar el seno
-(`np.deg2rad(theta)`). Si la recta usa grados, m tiene unidades de mV/grado;
-A, b y c se expresan en mV. No confundir el intercepto b con un coeficiente
-de resistencia mecánica de los análisis históricos.
+Los ángulos se expresan en grados y se convierten a radianes con
+`np.deg2rad(theta)` al evaluar el seno. Los parámetros $A$ y $b$ se expresan en mV.
 
-Se harán seis ajustes: tres para cada serie de once promedios. Utilizar
-mínimos cuadrados ordinarios mediante `curve_fit(modelo, x, y)`, sin
+Cada modelo se ajustó a los once promedios de cada serie, con cuatro ajustes en total. Se emplearon
+mínimos cuadrados ordinarios mediante `curve_fit(modelo, theta, y)`, sin
 `sigma` ni pesos manuales. Esto se eligió por simplicidad y por la escasa
 cantidad de repeticiones; no supone que todas las incertidumbres sean iguales.
 La matriz de covarianza C da errores estándar formales de parámetros,
@@ -470,7 +465,7 @@ una ley física. El modelo 2 contiene al modelo 1 y añade flexibilidad.
   de viscosidad en el análisis principal.
 - Añadir tablas de valores individuales (máximos y mínimos) y promedios con
   incertidumbres; actualizar cifras significativas, resumen y conclusiones.
-- Generar tres figuras de análisis (una por modelo), con subgráficos de ajuste
+- Generar dos figuras de análisis (una por modelo), con subgráficos de ajuste
   y residuos; distinguir máximos y magnitudes de mínimos, y usar escalas
   comparables. Generar además la figura de la anomalía de 10°.
 - Construir `analisis/analisis_induccion.ipynb` progresivamente, por celdas
@@ -478,7 +473,7 @@ una ley física. El modelo 2 contiene al modelo 1 y añade flexibilidad.
   Una vez verificado el código, añadir Markdown explicativo para los tres
   integrantes. El notebook será el documento de trabajo.
 - Trasladar el código definitivo a `analisis/analisis_induccion.py` para
-  reproducir ajustes y las tres figuras principales e incluirlo en el apéndice de LaTeX
+  reproducir los cuatro ajustes y las dos figuras de comparación e incluirlo en el apéndice de LaTeX
   mediante `\lstinputlisting`. Comentarios breves a modo de títulos; una página
   es una preferencia, no un límite. Se conservan las operaciones estadísticas
   explícitas, nombres descriptivos y ciclos sencillos; el detalle pedagógico, exportación de tablas y figura
@@ -590,17 +585,17 @@ El **modelo circular del 03-11** pasó seis casos con una referencia independien
 **Etapa 3 — Notebook: modelos físicos**
 - [x] Deducir el modelo ideal y realizar los dos ajustes con `curve_fit`.
 - [x] Calcular incertidumbres de parámetros y residuos con signo.
-- [x] Estudiar y ajustar el modelo con constante y el lineal para las dos series.
-- [x] Comparar los seis ajustes por patrones de residuos, suma cuadrática y significado físico.
+- [x] Ajustar el modelo con constante a las dos series.
+- [x] Comparar los cuatro ajustes por patrones de residuos, suma cuadrática y significado físico.
 
-**Etapa 4 — Resultados definitivos (incorporados y comprobados en e4c9166; estilo bmh preparado)**
+**Etapa 4 — Resultados del análisis**
 - [x] Generar tablas de mediciones, promedios e incertidumbres.
-- [x] Generar tres figuras de ajustes/residuos y la figura explicativa de 10°.
+- [x] Generar dos figuras de ajustes y residuos y la figura explicativa de 10°.
 - [x] Añadir Markdown pedagógico al notebook.
 - [x] Trasladar el análisis verificado al script Python; verificar coincidencia de resultados.
 - [x] Revisar legibilidad, cifras significativas y glosario de variables.
 - [x] Incorporar y confirmar en Git la revisión de código y glosario (e4c9166).
-- [ ] Incorporar el último paquete con estilo bmh y correcciones del informe.
+- [ ] Registrar en Git la revisión local de dos modelos.
 
 **Etapa 5 — Informe LaTeX**
 - [x] Simplificar la teoría y conservar los diagramas eléctricos y fotografías acordados.
@@ -610,7 +605,8 @@ El **modelo circular del 03-11** pasó seis casos con una referencia independien
 
 **Etapa 6 — Cierre**
 - [ ] Archivar versiones antiguas de análisis, figuras y `main_ampliado.tex`, conservando dependencias y trabajo grupal.
-- [x] Actualizar README y bitácora para el análisis e informe vigentes.
+- [x] Registrar en la bitácora la revisión de dos modelos.
+- [ ] Actualizar el README y el glosario, que todavía describen la comparación anterior.
 - [ ] Revisar enlaces después de organizar los archivos; revisar el archivo `df` antes de decidir qué hacer con él.
 - [ ] Corregir `.gitignore` para `.latex-build/`; publicar el PDF final en `entregables/` en lugar de registrar archivos auxiliares.
 - [ ] Ejecutar el análisis desde cero, compilar y revisar el PDF definitivo; preparar la exposición.
@@ -658,7 +654,7 @@ Copiar esta ficha por sesión; los campos vacíos no representan datos obtenidos
 
 **Nota de vigencia:** las entradas fechadas conservan las decisiones de cada
 sesión, incluso cuando emplean la palabra «vigente». En caso de conflicto,
-prevalecen las decisiones del 30-11 de la sección 4.7 y la última entrada.
+prevalecen las decisiones vigentes de la sección 4.7 y la última entrada.
 
 ### 28-10-2026 — Preparación del osciloscopio
 
@@ -1416,3 +1412,18 @@ Se verificó el commit [`e4c9166`](https://github.com/Dewscot/Laboratorio-I-Indu
 Verificación local: script y notebook ejecutados; las sumas cuadráticas siguen siendo 5,4988/0,5104; 1,2455/0,2209; 1,2086/0,2672 mV². Las cuatro tablas siguen idénticas byte a byte. Compilación de `main.tex` con `latexmk`, sin referencias indefinidas ni cajas desbordadas. Se revisa visualmente la distribución de las páginas, en particular las tablas y discusión. No se modifican CSV, TXT ni criterios matemáticos.
 
 **Siguiente paso para el grupo:** incorporar el paquete de cierre, completar los datos administrativos y recompilar/revisar la versión de entrega. Después, etapa 6: archivar análisis y figuras históricos, revisar el archivo `df`, actualizar enlaces y configuración de `.latex-build/`, conservar el PDF de la guía complementaria y publicar el informe definitivo en `entregables/`. Preparar la presentación oral. No se realizó ningún push desde ChatGPT.
+
+### 01-12-2026 — Movimiento en la coordenada $x$ y comparación de dos modelos
+
+Se retiró del informe la aproximación lineal $m\theta+c$. La comparación se centra en la dependencia que predice Faraday–Lenz y en el efecto de añadir una constante empírica. En el [informe](../../main.tex), $x$ mide la distancia recorrida sobre el riel desde el punto de liberación. Con esta convención, $v(x,\theta)=\sqrt{2gx\sin\theta}$ y $\mathcal E=-N(d\Phi_B/dx)v$.
+
+Se revisaron el resumen, el marco teórico, el tratamiento de datos, las figuras, la discusión y las conclusiones. Se quitaron las filas del ajuste lineal de las [tablas de parámetros](../../analisis/tabla_parametros.tex) y de [sumas cuadráticas](../../analisis/tabla_residuos.tex). El [notebook](../../analisis/analisis_induccion.ipynb) y el [script](../../analisis/analisis_induccion.py) se actualizaron y ejecutaron con las mismas 22 pasadas. El apéndice A incluye las 129 líneas del script, repartidas entre estadística, ajustes y visualización.
+
+| Modelo | $S$ de los máximos (mV²) | $S$ de las magnitudes de los mínimos (mV²) |
+| --- | ---: | ---: |
+| $A\sqrt{\sin\theta}$ | 5,4988 | 0,5104 |
+| $A\sqrt{\sin\theta}+b$ | 1,2455 | 0,2209 |
+
+El término constante reduce $S$ en ambas series dentro del intervalo de 5° a 15°. El ajuste tiene un parámetro adicional y el experimento deja abierta la causa física del desplazamiento.
+
+Se recompiló [main.pdf](../../main.pdf) con `latexmk` y se comprobaron las referencias, las tablas y los cortes del código del apéndice. La revisión quedó en el árbol de trabajo local sobre el commit `f5499b6`. Quedan pendientes su incorporación a Git, la revisión con el grupo y la preparación de la exposición.

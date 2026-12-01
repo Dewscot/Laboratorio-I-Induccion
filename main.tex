@@ -61,7 +61,7 @@
 \end{center}
 
 \begin{abstract}
-Se estudió la dependencia del voltaje inducido en una espira móvil al variar la inclinación del riel entre \ang{5} y \ang{15}. Se registraron dos pasadas por ángulo y se analizaron por separado los máximos y mínimos de la señal. Entre los extremos del intervalo, el voltaje máximo medio aumentó de $5{,}73\pm0{,}08$ a $7{,}47\pm0{,}01$ mV, y la magnitud del mínimo de $3{,}4\pm0{,}1$ a $4{,}96\pm0{,}01$ mV. Se compararon mediante mínimos cuadrados tres modelos: una dependencia proporcional a $\sqrt{\sin\theta}$, la misma con un término constante y una aproximación lineal. Los dos últimos redujeron la suma cuadrática de los residuos, sin que se pudiera establecer un único modelo superior para ambas series.
+Se estudió la dependencia del voltaje inducido en una espira móvil al variar la inclinación del riel entre \ang{5} y \ang{15}. Se registraron dos pasadas por ángulo y se analizaron por separado los máximos y mínimos de la señal. Entre los extremos del intervalo, el voltaje máximo medio aumentó de $5{,}73\pm0{,}08$ a $7{,}47\pm0{,}01$ mV, y la magnitud del mínimo de $3{,}4\pm0{,}1$ a $4{,}96\pm0{,}01$ mV. Se compararon mediante mínimos cuadrados dos modelos: una dependencia proporcional a $\sqrt{\sin\theta}$ y la misma con un término constante. El segundo redujo la suma cuadrática de los residuos en ambas series, sin identificar la causa física de las desviaciones respecto del modelo ideal.
 
 \textbf{Palabras clave}\enspace ley de Faraday--Lenz, bobinas de Helmholtz, plano inclinado, residuos.
 \end{abstract}
@@ -69,27 +69,27 @@ Se estudió la dependencia del voltaje inducido en una espira móvil al variar l
 \begin{multicols}{2}
 \raggedcolumns
 \section{Introducción}
-El objetivo del experimento es estudiar cómo varía el voltaje inducido en una espira al modificar el ángulo $\theta$ de un plano inclinado. La inclinación modifica la rapidez con que la espira atraviesa la región de campo magnético. Se midieron el máximo $V_{\max}$ y el mínimo $V_{\min}$ de los pulsos principales y se compararon sus magnitudes por separado con tres modelos.
+El objetivo del experimento es estudiar cómo varía el voltaje inducido en una espira al modificar el ángulo $\theta$ de un plano inclinado. La inclinación modifica la rapidez con que la espira atraviesa la región de campo magnético. Se midieron el máximo $V_{\max}$ y el mínimo $V_{\min}$ de los pulsos principales y se compararon sus magnitudes por separado con dos modelos.
 
 \section{Marco teórico}
 \subsection{Movimiento del carrito}
-Para un carrito liberado desde el reposo, despreciando las fuerzas resistivas, la segunda ley de Newton a lo largo del riel da $ma=mg\sin\theta$, de donde $a=g\sin\theta$. La relación cinemática $v^2=2as$ conduce a
+Para un carrito liberado desde el reposo, despreciando las fuerzas resistivas, la segunda ley de Newton a lo largo del riel da $ma=mg\sin\theta$, de donde $a=g\sin\theta$. La relación cinemática $v^2=2ax$ conduce a
 \begin{equation}
- v(s,\theta)=\sqrt{2gs\sin\theta}.
+ v(x,\theta)=\sqrt{2gx\sin\theta}.
  \label{eq:velocidad}
 \end{equation}
-Aquí $s$ es la distancia recorrida desde la liberación. Para $d=\qty{0.60}{\metre}$ hasta el centro de las bobinas, la rapidez ideal allí abarca de 1,01 a \qty{1.75}{\metre\per\second} entre los ángulos estudiados.
+Aquí $x$ es la distancia recorrida desde la liberación. Para $d=\qty{0.60}{\metre}$ hasta el centro de las bobinas, la rapidez ideal allí abarca de 1,01 a \qty{1.75}{\metre\per\second} entre los ángulos estudiados.
 
 \subsection{Ley de Faraday--Lenz}
-El flujo magnético por vuelta es $\Phi_B=\int_S\vec B\cdot d\vec S$. Para una espira que atraviesa un campo estacionario, el flujo cambia con la posición $s(t)$. Para $N$ vueltas con el mismo flujo, la ley de Faraday--Lenz y la regla de la cadena dan \cite{serway2009}
+El flujo magnético por vuelta es $\Phi_B=\int_S\vec B\cdot d\vec S$. Para una espira que atraviesa un campo estacionario, el flujo cambia con la posición $x(t)$. Para $N$ vueltas con el mismo flujo, la ley de Faraday--Lenz y la regla de la cadena dan \cite{serway2009}
 \begin{equation}
- \mathcal E=-N\frac{d\Phi_B}{dt}=-N\frac{d\Phi_B}{ds}v.
+ \mathcal E=-N\frac{d\Phi_B}{dt}=-N\frac{d\Phi_B}{dx}v.
  \label{eq:faraday}
 \end{equation}
 Al entrar y salir de la región de campo, el flujo aumenta y disminuye, produciendo pulsos de signo opuesto. Cerca del centro, donde el campo es aproximadamente uniforme, el flujo cambia poco.
 
 \subsection{Predicción y modelos de comparación}
-Si se conserva el perfil espacial de flujo entre pasadas, al sustituir \eqref{eq:velocidad} en \eqref{eq:faraday} se obtiene $\mathcal E(s,\theta)\propto\sqrt{\sin\theta}$. Suponiendo que el circuito y el filtrado afectan de manera comparable las señales, las magnitudes de los extremos obedecerían al modelo ideal
+Si se conserva el perfil espacial de flujo entre pasadas, al sustituir \eqref{eq:velocidad} en \eqref{eq:faraday} se obtiene $\mathcal E(x,\theta)\propto\sqrt{\sin\theta}$. Suponiendo que el circuito y el filtrado afectan de manera comparable las señales, las magnitudes de los extremos obedecerían al modelo ideal
 \begin{equation}
  f_1(\theta)=A\sqrt{\sin\theta}.
  \label{eq:modelo}
@@ -101,12 +101,7 @@ Para contrastar esta predicción se considera también
  f_2(\theta)=A\sqrt{\sin\theta}+b,
  \label{eq:modelo2}
 \end{equation}
-con un término constante empírico $b$, que permite un desplazamiento vertical sin atribuirlo a un mecanismo específico. Finalmente,
-\begin{equation}
- f_3(\theta)=m\theta+c
- \label{eq:modelo3}
-\end{equation}
-representa una aproximación lineal local, motivada por el desarrollo de Taylor de primer orden de una función suave alrededor de un ángulo interior al intervalo. No constituye una ley física independiente.
+con un término constante empírico $b$, que permite un desplazamiento vertical sin atribuirlo a un mecanismo específico.
 \section{Montaje experimental}
 Las bobinas de Helmholtz se colocaron a los lados del riel. La espira iba vertical sobre el carrito, con su normal aproximadamente en la dirección del campo magnético. La fuente indicó una corriente total de \qty{3.42}{\ampere}. Las bobinas estaban conectadas en paralelo, con resistencias próximas a \qty{1}{\ohm}; suponiendo resistencias iguales, se estima \qty{1.71}{\ampere} por rama.
 
@@ -218,7 +213,7 @@ La incertidumbre adoptada es el mayor valor entre el error estándar y un piso n
 Este criterio simplificado no constituye una evaluación completa de la incertidumbre instrumental. Con dos repeticiones, la estimación estadística es limitada. En las tablas se redondea la incertidumbre a una cifra significativa y el valor a la misma posición decimal; los cálculos conservan la precisión original.
 
 \subsection{Ajustes y residuos}
-Se ajustaron las magnitudes $\overline V_{\max}$ y $|\overline V_{\min}|$ por separado a los tres modelos, mediante \texttt{curve\_fit} de SciPy. Cada ajuste empleó once promedios con igual peso. En las funciones trigonométricas se convirtieron los grados a radianes; en el modelo lineal se usaron grados.
+Se ajustaron las magnitudes $\overline V_{\max}$ y $|\overline V_{\min}|$ por separado a los dos modelos, mediante \texttt{curve\_fit} de SciPy. Cada ajuste empleó once promedios con igual peso. En las funciones trigonométricas se convirtieron los grados a radianes.
 
 Para el modelo $f$ y el dato $y_i$ se define el residuo con signo y su suma cuadrática:
 \begin{equation}
@@ -250,7 +245,7 @@ Las Tablas~\ref{tab:mediciones} y \ref{tab:promedios} reúnen las mediciones y s
 \raggedcolumns
 En los ajustes se usa la magnitud de los mínimos; las tablas conservan su signo. Las magnitudes de los máximos y mínimos presentan un crecimiento general con la inclinación, aunque no estrictamente monótono. Los máximos son sistemáticamente mayores que las magnitudes de los mínimos. Esto es compatible con que los pulsos se produzcan en distintas posiciones del recorrido y con distintas rapideces, sin demostrar que esa sea su única causa.
 
-Las Figuras~\ref{fig:modelo1}--\ref{fig:modelo3} muestran los ajustes y sus residuos en las mismas escalas. Un residuo positivo indica que el modelo subestima el dato; uno negativo, que lo sobreestima.
+Las Figuras~\ref{fig:modelo1} y \ref{fig:modelo2} muestran los ajustes y sus residuos en las mismas escalas. Un residuo positivo indica que el modelo subestima el dato; uno negativo, que lo sobreestima.
 \end{multicols}
 \Needspace{8cm}
 \section{Comparación de los modelos}
@@ -266,7 +261,7 @@ En la Figura~\ref{fig:modelo1}, los residuos de los máximos son positivos entre
 
 \noindent\begin{minipage}{\textwidth}
 \subsection{Modelo con constante}
-El término constante reduce el patrón de los residuos respecto del modelo proporcional (Figura~\ref{fig:modelo2}). Se mantienen discrepancias, especialmente en los máximos a \ang{7}. Para las magnitudes de los mínimos se obtiene la menor suma cuadrática de los tres modelos.
+El término constante reduce el patrón de los residuos respecto del modelo proporcional (Figura~\ref{fig:modelo2}). Se mantienen discrepancias, especialmente en los máximos a \ang{7}. La suma cuadrática disminuye en ambas series respecto del modelo proporcional.
 \begin{center}
 \includegraphics[width=0.84\linewidth]{figuras/modelo_2.pdf}
 \captionof{figure}{Modelo con constante $A\sqrt{\sin\theta}+b$. Ajustes y residuos.}
@@ -275,17 +270,7 @@ El término constante reduce el patrón de los residuos respecto del modelo prop
 \end{minipage}
 
 \noindent\begin{minipage}{\textwidth}
-\subsection{Modelo lineal}
-La Figura~\ref{fig:modelo3} muestra un ajuste similar al del modelo con constante dentro del intervalo experimental. La recta obtiene la menor suma cuadrática para los máximos; para los mínimos, su suma es ligeramente mayor que la del modelo 2.
-\begin{center}
-\includegraphics[width=0.84\linewidth]{figuras/modelo_3.pdf}
-\captionof{figure}{Modelo lineal $m\theta+c$. Ajustes y residuos.}
-\label{fig:modelo3}
-\end{center}
-\end{minipage}
-
-\noindent\begin{minipage}{\textwidth}
-Las Tablas~\ref{tab:parametros} y \ref{tab:suma} reúnen los parámetros y las sumas cuadráticas de los modelos 1, 2 y 3, correspondientes a las ecuaciones \eqref{eq:modelo}, \eqref{eq:modelo2} y \eqref{eq:modelo3}.
+Las Tablas~\ref{tab:parametros} y \ref{tab:suma} reúnen los parámetros y las sumas cuadráticas de los modelos 1 y 2, correspondientes a las ecuaciones \eqref{eq:modelo} y \eqref{eq:modelo2}.
 
 \noindent\begin{minipage}[t]{0.57\textwidth}
 \vspace{0pt}\centering
@@ -305,7 +290,7 @@ Las Tablas~\ref{tab:parametros} y \ref{tab:suma} reúnen los parámetros y las s
 \begin{multicols}{2}
 \raggedcolumns
 \section{Discusión}
-El patrón sistemático de los residuos del modelo proporcional indica que las aproximaciones ideales no describen completamente las mediciones. Los modelos con constante y lineal reducen la suma cuadrática, pero tienen mayor flexibilidad al incorporar un segundo parámetro. No se establece un ganador único: un menor $S$ no demuestra que el modelo represente mejor el mecanismo físico.
+El patrón sistemático de los residuos del modelo proporcional indica que las aproximaciones ideales no describen completamente las mediciones. El modelo con constante reduce la suma cuadrática en ambas series, pero tiene mayor flexibilidad al incorporar un segundo parámetro. Un menor $S$ no demuestra que el modelo represente mejor el mecanismo físico ni permite identificar la causa del desplazamiento.
 
 \subsection{Limitaciones y mejoras}
 El cambio de signo de los residuos de los máximos coincide con la transición entre las pasadas recentradas y las restantes. Al modificar el ángulo pudo variar la trayectoria de la espira respecto de las bobinas, cambiando el gradiente efectivo de flujo. El rozamiento, la tensión de los cables y la respuesta del circuito y los filtros son otras posibles fuentes de desviación, que no se determinaron por separado.
@@ -313,7 +298,7 @@ El cambio de signo de los residuos de los máximos coincide con la transición e
 La extracción inicial de extremos globales podía incluir perturbaciones ajenas al pulso, como ocurrió a \ang{10}. La inspección temporal permitió corregir este problema. Para repetir el experimento sería conveniente verificar el centrado en todos los ángulos, medir la rapidez independientemente, aumentar el número de pasadas y caracterizar mejor la incertidumbre del voltaje. El ángulo nominal de \ang{12} tiene además una desviación conocida de \ang{0.5}.
 
 \section{Conclusiones}
-Se observaron pulsos de signos opuestos y un crecimiento general de ambas magnitudes de voltaje al aumentar el ángulo del riel. La dependencia proporcional a $\sqrt{\sin\theta}$ se deduce del movimiento ideal y la ley de Faraday--Lenz, pero presenta residuos sistemáticos. Los modelos con término constante y lineal mejoran la concordancia dentro del intervalo medido, sin identificar la causa física de las desviaciones. Los resultados apoyan la tendencia creciente prevista y muestran la necesidad de controlar mejor la trayectoria y medir la rapidez para contrastar cuantitativamente el modelo ideal.
+Se observaron pulsos de signos opuestos y un crecimiento general de ambas magnitudes de voltaje al aumentar el ángulo del riel. La dependencia proporcional a $\sqrt{\sin\theta}$ se deduce del movimiento ideal y la ley de Faraday--Lenz, pero presenta residuos sistemáticos. El modelo con término constante mejora la concordancia dentro del intervalo medido, sin identificar la causa física de las desviaciones. Los resultados apoyan la tendencia creciente prevista y muestran la necesidad de controlar mejor la trayectoria y medir la rapidez para contrastar cuantitativamente el modelo ideal.
 
 \begin{thebibliography}{9}
 \small
@@ -326,13 +311,13 @@ Se observaron pulsos de signos opuestos y un crecimiento general de ambas magnit
 \appendix
 \section{Código de análisis}
 \label{ap:codigo}
-El programa realiza la lectura de los datos, los cálculos estadísticos, los seis ajustes y la generación de las figuras de comparación.
-\subsection*{Lectura, estadística y modelo proporcional}
-\lstinputlisting[lastline=57]{analisis/analisis_induccion.py}
+El programa realiza la lectura de los datos, los cálculos estadísticos, los cuatro ajustes y la generación de las figuras de comparación.
+\subsection*{Lectura, estadística e incertidumbres}
+\lstinputlisting[lastline=35]{analisis/analisis_induccion.py}
 \clearpage
-\subsection*{Modelo con constante y modelo lineal}
-\lstinputlisting[firstline=58,lastline=101,firstnumber=58]{analisis/analisis_induccion.py}
+\subsection*{Modelos proporcional y con constante}
+\lstinputlisting[firstline=36,lastline=79,firstnumber=36]{analisis/analisis_induccion.py}
 \clearpage
 \subsection*{Visualización y exportación de figuras}
-\lstinputlisting[firstline=102,firstnumber=102]{analisis/analisis_induccion.py}
+\lstinputlisting[firstline=80,firstnumber=80]{analisis/analisis_induccion.py}
 \end{document}
