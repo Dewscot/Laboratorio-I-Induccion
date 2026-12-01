@@ -4,6 +4,15 @@
 \usepackage[spanish,es-nodecimaldot]{babel}
 \usepackage{lmodern,geometry,amsmath,graphicx,xcolor,microtype,multicol}
 \usepackage{caption,fancyhdr,booktabs,siunitx,titlesec,hyperref}
+\usepackage[europeanresistors]{circuitikz}
+\usepackage{listings}
+\lstset{language=Python,basicstyle=\ttfamily\small,
+  keywordstyle=\color{udecazul},commentstyle=\color{black!60},
+  showstringspaces=false,columns=fullflexible,keepspaces=true,breaklines=true,
+  numbers=left,numberstyle=\tiny\color{black!50},numbersep=8pt,
+  frame=single,rulecolor=\color{black!20},tabsize=4,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {°}{{\textdegree}}1 {²}{{\textsuperscript{2}}}1}
+
 \geometry{top=1.70cm,bottom=1.65cm,left=1.75cm,right=1.75cm,headheight=14pt}
 \setlength{\columnsep}{0.65cm}
 \setlength{\parindent}{0pt}
@@ -23,7 +32,7 @@
 \rhead{\small Laboratorio I}
 \cfoot{\small\thepage}
 
-% Completar los datos del grupo. Las tablas se editan en este archivo.
+% Completar los datos del grupo. Las tablas se generan desde el notebook.
 \newcommand{\autores}{Julio Bastías, \textit{[integrantes del grupo]}}
 \newcommand{\docente}{\textit{[docente]}}
 \newcommand{\seccion}{\textit{[sección]}}
@@ -51,7 +60,7 @@
 \end{center}
 
 \begin{abstract}
-Se registró la tensión de una espira montada en un carrito al pasar entre dos bobinas de Helmholtz. Se varió la inclinación del riel entre \ang{5} y \ang{15} y se midieron los picos positivo y negativo en dos pasadas por ángulo. Entre ambos extremos del intervalo, el pico positivo pasó de \qty{4.22}{\milli\volt} a \qty{6.17}{\milli\volt} y la magnitud del negativo de \qty{2.97}{\milli\volt} a \qty{4.45}{\milli\volt}. La proporcionalidad con $\sqrt{\sin\theta}$ describe el crecimiento general. Los residuos muestran una diferencia entre tramos que coincide con el cambio de serie de medición, lo que limita el contraste cuantitativo del modelo.
+Se estudió la dependencia del voltaje inducido en una espira móvil al variar la inclinación del riel entre \ang{5} y \ang{15}. Se registraron dos pasadas por ángulo y se analizaron por separado los máximos y mínimos de la señal. Entre los extremos del intervalo, el voltaje máximo medio aumentó de $5{,}73\pm0{,}08$ a $7{,}47\pm0{,}01$ mV, y la magnitud del mínimo de $3{,}4\pm0{,}1$ a $4{,}96\pm0{,}01$ mV. Se compararon mediante mínimos cuadrados tres modelos: una dependencia proporcional a $\sqrt{\sin\theta}$, la misma con un término constante y una aproximación lineal. Los dos últimos redujeron la suma cuadrática de los residuos, sin que se pudiera establecer un único modelo superior para ambas series.
 
 \textbf{Palabras clave}\enspace ley de Faraday--Lenz, bobinas de Helmholtz, plano inclinado, residuos.
 \end{abstract}
@@ -59,159 +68,282 @@ Se registró la tensión de una espira montada en un carrito al pasar entre dos 
 \begin{multicols}{2}
 \raggedcolumns
 \section{Introducción}
-Se estudió cómo cambia la tensión inducida en la espira móvil al variar el ángulo $\theta$ del riel. Se midieron el máximo positivo $V_+$ y el mínimo negativo $V_-$ respecto de la línea base del osciloscopio.
+El objetivo del experimento es estudiar cómo varía el voltaje inducido en una espira al modificar el ángulo $\theta$ de un plano inclinado. La inclinación modifica la rapidez con que la espira atraviesa la región de campo magnético. Se midieron el máximo $V_{\max}$ y el mínimo $V_{\min}$ de los pulsos principales y se compararon sus magnitudes por separado con tres modelos.
 
 \section{Marco teórico}
 \subsection{Movimiento del carrito}
-Para un carrito que parte del reposo, despreciando el rozamiento y el efecto de los cables, la aceleración a lo largo del riel es $g\sin\theta$. Luego de recorrer una distancia $s$, la rapidez ideal es
+Para un carrito liberado desde el reposo, despreciando las fuerzas resistivas, la segunda ley de Newton a lo largo del riel da $ma=mg\sin\theta$, de donde $a=g\sin\theta$. La relación cinemática $v^2=2as$ conduce a
 \begin{equation}
-  v(s,\theta)=\sqrt{2gs\sin\theta}.
-  \label{eq:velocidad}
+ v(s,\theta)=\sqrt{2gs\sin\theta}.
+ \label{eq:velocidad}
 \end{equation}
-La distancia hasta el centro de las bobinas fue $d=\qty{0.60}{\metre}$. Con $g=\qty{9.81}{\metre\per\second\squared}$, la rapidez ideal en ese punto abarca de \qty{1.01}{\metre\per\second} a \qty{1.75}{\metre\per\second} para los ángulos observados.
+Aquí $s$ es la distancia recorrida desde la liberación. Para $d=\qty{0.60}{\metre}$ hasta el centro de las bobinas, la rapidez ideal allí abarca de 1,01 a \qty{1.75}{\metre\per\second} entre los ángulos estudiados.
 
 \subsection{Ley de Faraday--Lenz}
-El flujo por vuelta es $\Phi_B=\int_S \vec B\cdot d\vec S$. En cada pasada, la espira conserva su área y orientación. Como el campo es estacionario, el flujo depende de la posición $s(t)$. Para $N$ vueltas que enlazan el mismo flujo, Faraday--Lenz y la regla de la cadena dan \cite{serway2009}
+El flujo magnético por vuelta es $\Phi_B=\int_S\vec B\cdot d\vec S$. Para una espira que atraviesa un campo estacionario, el flujo cambia con la posición $s(t)$. Para $N$ vueltas con el mismo flujo, la ley de Faraday--Lenz y la regla de la cadena dan \cite{serway2009}
 \begin{equation}
-  \mathcal E=-N\frac{d\Phi_B}{dt}=-N\frac{d\Phi_B}{ds}\frac{ds}{dt}.
-  \label{eq:faraday}
+ \mathcal E=-N\frac{d\Phi_B}{dt}=-N\frac{d\Phi_B}{ds}v.
+ \label{eq:faraday}
 \end{equation}
-El factor $ds/dt=v$ es la rapidez del carrito. Al entrar y salir de la región de campo, el flujo aumenta y disminuye, lo que produce pulsos de signo opuesto. El flujo cambia poco cerca del centro, donde el campo es aproximadamente uniforme.
+Al entrar y salir de la región de campo, el flujo aumenta y disminuye, produciendo pulsos de signo opuesto. Cerca del centro, donde el campo es aproximadamente uniforme, el flujo cambia poco.
 
-\columnbreak
-
-\subsection{Predicción para los picos}
-Si el perfil de flujo a lo largo del riel es comparable entre pasadas, las ecuaciones \eqref{eq:velocidad} y \eqref{eq:faraday} dan una dependencia $\mathcal E(s,\theta)\propto\sqrt{\sin\theta}$ a cada posición $s$. Si el circuito y el filtrado afectan de forma semejante a todas las pasadas, se espera
+\subsection{Predicción y modelos de comparación}
+Si se conserva el perfil espacial de flujo entre pasadas, al sustituir \eqref{eq:velocidad} en \eqref{eq:faraday} se obtiene $\mathcal E(s,\theta)\propto\sqrt{\sin\theta}$. Suponiendo que el circuito y el filtrado afectan de manera comparable las señales, las magnitudes de los extremos obedecerían al modelo ideal
 \begin{equation}
-  \lvert V_\pm(\theta)\rvert=A_\pm\sqrt{\sin\theta}.
-  \label{eq:modelo}
+ f_1(\theta)=A\sqrt{\sin\theta}.
+ \label{eq:modelo}
 \end{equation}
-Los coeficientes $A_+$ y $A_-$ pueden diferir porque los picos corresponden a zonas distintas del campo y a diferentes rapideces del carrito.
+El coeficiente $A$ puede diferir entre máximos y mínimos, pues los extremos ocurren en distintas posiciones y rapideces.
+
+Para contrastar esta predicción se considera también
+\begin{equation}
+ f_2(\theta)=A\sqrt{\sin\theta}+b,
+ \label{eq:modelo2}
+\end{equation}
+con un término constante empírico $b$, que permite un desplazamiento vertical sin atribuirlo a un mecanismo específico. Finalmente,
+\begin{equation}
+ f_3(\theta)=m\theta+c
+ \label{eq:modelo3}
+\end{equation}
+representa una aproximación lineal local, motivada por el desarrollo de Taylor de primer orden de una función suave alrededor de un ángulo interior al intervalo. No constituye una ley física independiente.
+\end{multicols}
+\clearpage
 
 \section{Montaje experimental}
-Las bobinas de Helmholtz se colocaron a los lados del riel. La espira iba vertical sobre el carrito, con su normal aproximadamente en la dirección del campo. Se registraron $I_H=\qty{3.42}{\ampere}$ y un campo central de \qtyrange[range-phrase={ a },range-units=single]{1000}{1050}{\micro\tesla}.
+\begin{multicols}{2}
+\raggedcolumns
+Las bobinas de Helmholtz se colocaron a los lados del riel. La espira iba vertical sobre el carrito, con su normal aproximadamente en la dirección del campo magnético. La fuente indicó una corriente total de \qty{3.42}{\ampere}. Las bobinas estaban conectadas en paralelo, con resistencias próximas a \qty{1}{\ohm}; suponiendo resistencias iguales, se estima \qty{1.71}{\ampere} por rama.
 
-El cableado fotografiado es compatible con un filtro pasa-bajos con salida sobre el capacitor. Se usaron $R=\qty{1}{\kilo\ohm}$ y $C=\qty{1}{\micro\farad}$. Para ese RC ideal, $RC=\qty{1}{\milli\second}$ y $f_c\approx\qty{159}{\hertz}$.
+\begin{minipage}{\linewidth}
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{circuitikz}[american inductors]
+ \draw (0,0) -- (0,1.45);
+ \draw (0,2.35) -- (0,3.8);
+ \draw (0,1.9) circle (.45);
+ \node at (0,2.08) {$+$};
+ \node at (0,1.72) {$-$};
+ \node[left] at (-.55,1.9) {Fuente};
+ \draw[red!75!black] (0,3.8)
+   to[short,i^={$I_{\rm total}=3{,}42\,\mathrm A$}] (3,3.8)
+   to[short,*-] (6.4,3.8);
+ \draw[brown!80!black] (0,0) -- (3,0) to[short,*-] (6.4,0);
+ \draw (3,3.8) to[short,i^={$I_1$}] (3,2.9)
+   to[L,l_={Bobina 1}] (3,.9) -- (3,0);
+ \draw (6.4,3.8) to[short,i^={$I_2$}] (6.4,2.9)
+   to[L,l_={Bobina 2}] (6.4,.9) -- (6.4,0);
+ \node[left,text=red!75!black] at (0,3.4) {$+$};
+ \node[left,text=brown!80!black] at (0,.4) {$-$};
+ \node[right] at (3.12,2.9) {$+_1$};
+ \node[right] at (3.12,.9) {$-_1$};
+ \node[right] at (6.52,2.9) {$-_2$};
+ \node[right] at (6.52,.9) {$+_2$};
+ \node[above] at (3,4.1) {Desde el positivo de la fuente};
+ \node[below] at (3,-.2) {Retorno al negativo de la fuente};
+ \node[below,align=center] at (3,-.85) {$R_1\simeq1\,\Omega$\\$N_1\simeq125$};
+ \node[below,align=center] at (6.4,-.85) {$R_2\simeq1\,\Omega$\\$N_2\simeq125$};
+\end{circuitikz}}
+\captionof{figure}{Conexión en paralelo de las bobinas. La orientación física y la conexión permiten que los campos se sumen. Esquema del grupo.}
+\label{fig:bobinas_paralelo}
+\end{minipage}
+
+Para un par ideal de Helmholtz, con separación igual al radio $R_H$ y $N_H$ vueltas por bobina, el campo central es \cite{basilea}
+\begin{equation}
+ B_{0,H}=\left(\frac45\right)^{3/2}\frac{\mu_0N_H I_H}{R_H}.
+ \label{eq:helmholtz}
+\end{equation}
+Con $N_H\simeq125$, $R_H\simeq\qty{0.20}{\metre}$ e $I_H\simeq\qty{1.71}{\ampere}$ resulta $B_{0,H}\simeq\qty{0.961}{\milli\tesla}$, próximo al campo experimental de 1,00 a 1,05 mT. Estos valores son aproximados.
+
+\columnbreak
+Se empleó un filtro RC pasabajos con salida sobre el capacitor, de $R=\qty{1}{\kilo\ohm}$ y $C=\qty{1}{\micro\farad}$. La constante de tiempo ideal es $\tau=RC=\qty{1}{\milli\second}$ y su frecuencia de corte $f_c=1/(2\pi RC)\simeq\qty{159}{\hertz}$. Su función es atenuar componentes rápidas de la señal.
+
+\begin{minipage}{\linewidth}
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{circuitikz}
+ \draw (0,0) to[sV,l_={$\mathcal E(t)$}] (0,2.7)
+       to[R,l={$R_{\mathrm{propia}}$}] (2.2,2.7)
+       to[R,l={$R=1\,\mathrm{k\Omega}$}] (5,2.7) -- (7.2,2.7);
+ \draw (5,2.7) to[C,l_={$C=1\,\mathrm{\mu F}$},*-*] (5,0);
+ \draw (0,0) -- (7.2,0);
+ \draw (7.2,2.7) node[ocirc]{} node[right]{CH1: punta};
+ \draw (7.2,0) node[ocirc]{} node[right]{CH1: masa};
+ \draw (5,0) node[ground]{};
+ \draw (6.4,2.1) to[open,v^={$V_{\mathrm{sal}}$}] (6.4,.4);
+ \node[align=center] at (1.1,-.65) {Captadora equivalente};
+\end{circuitikz}}
+\captionof{figure}{Filtro RC utilizado. CH1 mide en paralelo con el capacitor. $R_{\mathrm{propia}}$ representa la resistencia del alambre y las conexiones de la espira captadora.}
+\label{fig:filtro_rc}
+\end{minipage}
 
 \begin{minipage}{\linewidth}
   \centering
-  \includegraphics[width=0.80\linewidth]{figuras/montaje_real.jpg}
-  \captionof{figure}{Carrito con espira, bobinas de Helmholtz, circuito RC y osciloscopio. Fotografía del grupo.}
+  \includegraphics[width=0.95\linewidth]{figuras/montaje_real.jpg}
+  \captionof{figure}{Carrito con espira, bobinas de Helmholtz, filtro RC y osciloscopio. Fotografía del grupo.}
   \label{fig:montaje}
 \end{minipage}
-
 \end{multicols}
 
-\clearpage
-
+\section{Procedimiento experimental}
 \begin{multicols}{2}
 \raggedcolumns
-\section{Procedimiento y análisis}
-Se ajustó la inclinación elevando un extremo del riel. En cada pasada se soltó el carrito desde el reposo a \qty{60}{\centi\metre} del centro, medidos sobre el riel. El RIGOL DHO804 registró la señal en CH1. La columna \texttt{MATH1V} contiene la traza del filtro digital pasa-bajos de CH1. Una fotografía del menú muestra un corte de \qty{5}{\kilo\hertz} para ese filtro.
+Se ajustó la inclinación elevando un extremo del riel. En cada pasada se soltó el carrito desde el reposo a \qty{60}{\centi\metre} del centro, medidos sobre el riel. Se registró la señal en CH1 del RIGOL DHO804 y se utilizó su filtro digital pasabajos (corte configurado en \qty{5}{\kilo\hertz}). Se detuvo la adquisición y se exportaron los datos de pantalla mediante la opción \texttt{Screen}.
 
-De los 32 registros se seleccionaron dos pasadas por ángulo (22 en total). Entre \ang{5} y \ang{9} se usaron \texttt{Rep1.1} y \texttt{Rep2.1}, tomadas después de recentrar el riel para acercar la trayectoria al centro de las bobinas. Para los demás ángulos se usaron \texttt{Rep1} y \texttt{Rep2}.
+De los 32 registros se seleccionaron dos pasadas por ángulo (22 en total). Entre \ang{5} y \ang{9} se utilizaron \texttt{Rep1.1} y \texttt{Rep2.1}, tomadas después de recentrar el riel. Para los demás ángulos se usaron \texttt{Rep1} y \texttt{Rep2}. Se consideró una incertidumbre angular de \ang{0.5}; la posición nominal de \ang{12} se midió a \ang{12.5} por limitaciones del montaje y se mantuvo el ángulo nominal en el análisis.
+\end{multicols}
+\clearpage
 
-\subsection{Extracción de los picos}
-Se convirtió \texttt{MATH1V} a milivoltios y se aplicó una mediana móvil de 21 muestras para reducir picos aislados. Se ubicó el máximo de la traza suavizada y se buscó el mínimo en una ventana anterior. Se tomó como línea base la mediana de la señal en los tramos alejados de los pulsos y se restó de ambos extremos. Los detalles de las ventanas se registraron en \texttt{documentos/markdown/BITACORA\_UNICA.md}.
+\subsection{Extracción de los extremos de voltaje}
+\begin{multicols}{2}
+\raggedcolumns
+Los CSV contienen el tiempo, CH1 y \texttt{MATH1V}, que corresponde a la señal filtrada digitalmente. Se leyó esta última columna con NumPy y se convirtió de voltios a milivoltios. La captura original de la Figura~\ref{fig:traza} muestra cómo el filtrado permite distinguir los pulsos de inducción del ruido de CH1. No se aplicó otro suavizado ni corrección de línea base a los voltajes utilizados.
 
-\begin{minipage}{\linewidth}
-  \centering
-  \includegraphics[width=\linewidth]{figuras/traza_10_grados.pdf}
-  \captionof{figure}{Primera pasada a \ang{10}. Los puntos indican los extremos usados. La escala vertical se acota para mostrar los pulsos.}
-  \label{fig:traza}
+Inicialmente se extrajeron los extremos globales con \texttt{np.max} y \texttt{np.min}. Al revisar la segunda pasada de \ang{10}, se observó un máximo global de 12,942190 mV en una perturbación breve, fuera del pulso positivo principal (Figura~\ref{fig:perturbacion}). Se seleccionó el máximo de ese pulso, 6,465995 mV, sin modificar el CSV. El origen de la perturbación no se identificó. Se comprobó la ubicación de los extremos en las otras pasadas; se conservaron las 22 mediciones y se corrigió únicamente ese extremo.
+\end{multicols}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{datos/Rep1 10 grados0.png}
+\captionof{figure}{Primera pasada a \ang{10}. Izquierda: CH1; derecha: señal con filtro digital pasabajos (Math1).}
+\label{fig:traza}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{figuras/perturbacion_10_grados.pdf}
+\captionof{figure}{Segunda pasada a \ang{10}. El máximo global no corresponde al máximo del pulso principal.}
+\label{fig:perturbacion}
 \end{minipage}
 
-\columnbreak
+\section{Tratamiento de los datos}
+\begin{multicols}{2}
+\raggedcolumns
+\subsection{Promedios e incertidumbres}
+Los TXT contienen una fila por ángulo y dos columnas de voltajes, además de la inclinación. Para cada serie se calculó el promedio aritmético de $n=2$ repeticiones y el error estándar del promedio, siguiendo la convención de clase (varianza con denominador $n$):
+\begin{align}
+ \overline V &= \frac{1}{n}\sum_{j=1}^n V_j,\\
+ \sigma_V &= \sqrt{\frac{1}{n}\sum_{j=1}^n (V_j-\overline V)^2},\\
+ \delta V_{\mathrm{est}} &= \frac{\sigma_V}{\sqrt n}.
+\end{align}
+La incertidumbre adoptada es el mayor valor entre el error estándar y un piso nominal de resolución de 0,01 mV:
+\begin{equation}
+ \delta V=\max(\delta V_{\mathrm{est}},0{,}01\,\mathrm{mV}).
+\end{equation}
+Este criterio simplificado no constituye una evaluación completa de la incertidumbre instrumental. Con dos repeticiones, la estimación estadística es limitada. En las tablas se redondea la incertidumbre a una cifra significativa y el valor a la misma posición decimal; los cálculos conservan la precisión original.
+
+\subsection{Ajustes y residuos}
+Se ajustaron las magnitudes $\overline V_{\max}$ y $|\overline V_{\min}|$ por separado a los tres modelos, mediante \texttt{curve\_fit} de SciPy. Cada ajuste empleó once promedios con igual peso. En las funciones trigonométricas se convirtieron los grados a radianes; en el modelo lineal se usaron grados.
+
+Para el modelo $f$ y el dato $y_i$ se define el residuo con signo y su suma cuadrática:
+\begin{equation}
+ r_i=y_i-f(\theta_i),\qquad S=\sum_{i=1}^{11}r_i^2.
+ \label{eq:suma}
+\end{equation}
+Los mínimos cuadrados ordinarios minimizan $S$, expresada en mV$^2$. Las incertidumbres estándar de los parámetros se obtuvieron de la diagonal de la matriz de covarianza $C$ que devuelve el ajuste: $\delta p_j=\sqrt{C_{jj}}$. Las barras de error horizontales y verticales se representan en las figuras, pero no se incorporan como ponderaciones. El código reproducible se incluye en el Apéndice~\ref{ap:codigo}.
+\end{multicols}
+\clearpage
 
 \section{Resultados}
-Los dos archivos de texto contienen el ángulo en grados y el voltaje en milivoltios, con una fila por pasada. Para cada ángulo se calculó el promedio del pico positivo y el promedio del pico negativo. La Figura~\ref{fig:ajustes} muestra también las dos pasadas individuales, de modo que se pueda apreciar su dispersión. La incertidumbre instrumental de la tensión quedó pendiente de determinar.
-
-\begin{minipage}{\linewidth}
-  \centering
-  \captionof{table}{Picos medios. El asterisco indica las pasadas con el riel recentrado.}
-  \label{tab:picos}
-  \footnotesize
-  \begin{tabular}{@{}lrr@{}}
-    \toprule
-    $\theta$ (°) & $\overline V_+$ (mV) & $\overline V_-$ (mV) \\
-    \midrule
-    5$^{\ast}$ & 4,22 & $-2,97$ \\
-    6$^{\ast}$ & 4,53 & $-3,20$ \\
-    7$^{\ast}$ & 4,71 & $-3,47$ \\
-    8$^{\ast}$ & 5,18 & $-3,58$ \\
-    9$^{\ast}$ & 5,28 & $-3,87$ \\
-    10 & 5,08 & $-3,76$ \\
-    11 & 5,32 & $-3,97$ \\
-    12,5 & 5,56 & $-3,99$ \\
-    13 & 6,16 & $-4,47$ \\
-    14 & 6,34 & $-4,85$ \\
-    15 & 6,17 & $-4,45$ \\
-    \bottomrule
-  \end{tabular}
-\end{minipage}
-
-\subsection{Modelos comparados}
-Con \texttt{curve\_fit} se ajustaron por separado $\overline V_+$ y $\lvert\overline V_-\rvert$ a los modelos
-$A\sqrt{\sin\theta}$, $A\sqrt{\sin\theta}+b$ y $m\theta+c$. Cada ajuste usó los mismos once promedios, con igual peso para cada ángulo.
-\end{multicols}
+Las Tablas~\ref{tab:mediciones} y \ref{tab:promedios} reúnen las repeticiones individuales y los promedios con sus incertidumbres adoptadas. Se mantiene el signo de los mínimos en las tablas; en las gráficas y los ajustes se representa su magnitud para comparar ambas series sin mezclarlas.
 
 \begin{center}
-  \begin{minipage}{\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figuras/ajustes.pdf}
-    \captionof{figure}{Ajustes de ambos lóbulos. Los círculos grises son las pasadas individuales y los puntos negros, sus promedios.}
-    \label{fig:ajustes}
-  \end{minipage}
+\begin{minipage}{0.89\textwidth}
+\centering
+\captionof{table}{Extremos de voltaje de las dos repeticiones, en mV. Se conservan los decimales de los TXT para trazabilidad, no como indicación de exactitud instrumental.}
+\label{tab:mediciones}
+{\large\renewcommand{\arraystretch}{1.15}\input{analisis/tabla_mediciones.tex}}
+\end{minipage}
 \end{center}
+\begin{center}
+\begin{minipage}{0.76\textwidth}
+\centering
+\captionof{table}{Voltajes medios e incertidumbres adoptadas. Los ángulos nominales tienen una incertidumbre de \ang{0.5}.}
+\label{tab:promedios}
+{\large\renewcommand{\arraystretch}{1.15}\input{analisis/tabla_promedios.tex}}
+\end{minipage}
+\end{center}
+\begin{multicols}{2}
+\raggedcolumns
+Las magnitudes de los máximos y mínimos presentan un crecimiento general con la inclinación, aunque no estrictamente monótono. Los máximos son sistemáticamente mayores que las magnitudes de los mínimos. Esto es compatible con que los pulsos se produzcan en distintas posiciones del recorrido y con distintas rapideces, sin demostrar que esa sea su única causa.
 
+Las Figuras~\ref{fig:modelo1}--\ref{fig:modelo3} muestran los ajustes y sus residuos. Las escalas son iguales en los tres gráficos para facilitar la comparación. Un residuo positivo indica que el modelo subestima el dato; uno negativo, que lo sobreestima.
+\end{multicols}
 \clearpage
 
-\section{Residuos y discusión}
-Para cada pico se calculó el residuo $r_i=\lvert\overline V_{\pm,i}\rvert-f_\pm(\theta_i)$, donde $f_\pm(\theta_i)$ es la magnitud predicha por el modelo. La raíz del error cuadrático medio, $\mathrm{RMSE}=\sqrt{\sum_i r_i^2/n}$, resume la magnitud de los residuos en milivoltios.
+\section{Comparación de los modelos}
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/modelo_1.pdf}
+\captionof{figure}{Modelo proporcional $A\sqrt{\sin\theta}$. Ajustes a las dos series y residuos con signo.}
+\label{fig:modelo1}
+\end{minipage}
+\par\medskip
+\begin{minipage}{0.94\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/modelo_2.pdf}
+\captionof{figure}{Modelo con constante $A\sqrt{\sin\theta}+b$. Ajustes y residuos.}
+\label{fig:modelo2}
+\end{minipage}
+\par\medskip
+\begin{minipage}{0.94\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/modelo_3.pdf}
+\captionof{figure}{Modelo lineal $m\theta+c$. Ajustes y residuos.}
+\label{fig:modelo3}
+\end{minipage}
+\end{center}
+\clearpage
 
 \begin{center}
-  \begin{minipage}{\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figuras/residuos.pdf}
-    \captionof{figure}{Residuos de los ajustes a los promedios. Círculos para $A\sqrt{\sin\theta}$, cuadrados para $A\sqrt{\sin\theta}+b$ y triángulos para $m\theta+c$.}
-    \label{fig:residuos}
-  \end{minipage}
+\begin{minipage}{0.85\textwidth}
+\centering
+\captionof{table}{Parámetros ajustados e incertidumbres estándar. Los modelos 1, 2 y 3 corresponden a las ecuaciones \eqref{eq:modelo}, \eqref{eq:modelo2} y \eqref{eq:modelo3}, respectivamente.}
+\label{tab:parametros}
+\input{analisis/tabla_parametros.tex}
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{minipage}{0.68\textwidth}
+\centering
+\captionof{table}{Suma cuadrática de residuos por modelo y serie.}
+\label{tab:suma}
+\input{analisis/tabla_residuos.tex}
+\end{minipage}
 \end{center}
 
 \begin{multicols}{2}
 \raggedcolumns
-\begin{minipage}{\linewidth}
-  \centering
-  \captionof{table}{RMSE de los ajustes a las magnitudes de los picos.}
-  \label{tab:ajustes}
-  \footnotesize
-  \begin{tabular}{@{}lrr@{}}
-    \toprule
-    Modelo & $V_+$ (mV) & $\lvert V_-\rvert$ (mV) \\
-    \midrule
-    Proporcional & 0,307 & 0,209 \\
-    Con término constante & 0,193 & 0,170 \\
-    Lineal en el ángulo & 0,190 & 0,171 \\
-    \bottomrule
-  \end{tabular}
-\end{minipage}
+\section{Discusión}
+El modelo proporcional presenta residuos de los máximos positivos entre \ang{5} y \ang{9} y negativos entre \ang{10} y \ang{15}. Por tanto, subestima los voltajes de los ángulos menores y sobreestima los de los mayores. Esta tendencia indica que la proporcionalidad ideal no describe completamente las mediciones.
 
-Para el modelo proporcional se obtuvo $A_+=\qty{12.83}{\milli\volt}$ y $A_-=\qty{9.35}{\milli\volt}$. Entre \ang{5} y \ang{9} los residuos son positivos en ambos lóbulos, y entre \ang{10} y \ang{12.5} son negativos. Los dos modelos con término constante reducen el RMSE y dan valores similares en el intervalo medido.
+Los modelos con constante y lineal reducen la suma cuadrática y ese patrón. Para los máximos, la recta obtiene el menor $S$ (1,2086 mV$^2$), muy próximo al modelo con constante (1,2455 mV$^2$). Para los mínimos, el modelo con constante obtiene el menor $S$ (0,2209 mV$^2$), frente a 0,2672 mV$^2$ de la recta. Persisten desviaciones, como la del máximo a \ang{7}. No se establece un ganador único; los modelos 2 y 3 tienen mayor flexibilidad que el proporcional y un menor $S$ no demuestra que representen mejor el mecanismo físico.
 
-El cambio de signo de los residuos coincide con el paso del tramo recentrado a los ángulos restantes. Puesto que las series cubren distintos tramos del intervalo del ajuste, tanto la inclinación como el centrado pueden influir en ese patrón.
+\subsection{Limitaciones y mejoras}
+El cambio de signo de los residuos de los máximos coincide con la transición entre las pasadas recentradas y las restantes. Al modificar el ángulo pudo variar la trayectoria de la espira respecto de las bobinas, cambiando el gradiente efectivo de flujo. El rozamiento, la tensión de los cables y la respuesta del circuito y los filtros son otras posibles fuentes de desviación, que no se determinaron por separado.
 
-\columnbreak
-
-\subsection*{Limitaciones experimentales}
-Al elevar el riel pudo cambiar el punto por el que la espira cruzó el campo. Esto modifica el gradiente de flujo efectivo y puede desplazar los picos. También pudieron influir el rozamiento, la tensión de los cables y la respuesta de los filtros. La rapidez del carrito se estimó mediante el modelo cinemático ideal.
-
-Al repetir el análisis con medianas móviles de 11 y 31 muestras, el coeficiente proporcional varió entre \qty{12.03}{\milli\volt} y \qty{13.35}{\milli\volt} para $V_+$ y entre \qty{9.07}{\milli\volt} y \qty{9.77}{\milli\volt} para $\lvert V_-\rvert$. La tendencia general con el ángulo se mantuvo al variar el suavizado.
+La extracción inicial de extremos globales podía incluir perturbaciones ajenas al pulso, como ocurrió a \ang{10}. La inspección temporal permitió corregir este problema. Para repetir el experimento sería conveniente verificar el centrado en todos los ángulos, medir la rapidez independientemente, aumentar el número de pasadas y caracterizar mejor la incertidumbre del voltaje. El ángulo nominal de \ang{12} tiene además una desviación conocida de \ang{0.5}.
 
 \section{Conclusiones}
-Se observaron dos pulsos de signos opuestos y un aumento general de ambas magnitudes al elevar el riel. La dependencia $\sqrt{\sin\theta}$ ofrece una descripción física de esa tendencia. El patrón de los residuos muestra que la proporcionalidad ideal deja diferencias entre tramos. Medir la rapidez de forma independiente y verificar el centrado para cada ángulo ayudaría a distinguir el efecto de la rapidez del cambio de trayectoria.
+Se observaron pulsos de signos opuestos y un crecimiento general de ambas magnitudes de voltaje al aumentar el ángulo del riel. La dependencia proporcional a $\sqrt{\sin\theta}$ se deduce del movimiento ideal y la ley de Faraday--Lenz, pero presenta residuos sistemáticos. Los modelos con término constante y lineal mejoran la concordancia dentro del intervalo medido, sin identificar la causa física de las desviaciones. Los resultados apoyan la tendencia creciente prevista y muestran la necesidad de controlar mejor la trayectoria y medir la rapidez para contrastar cuantitativamente el modelo ideal.
 
 \begin{thebibliography}{9}
+\small
 \bibitem{serway2009} R. A. Serway y J. W. Jewett, Jr., \emph{Física para ciencias e ingeniería con física moderna}, vol.~2, 7.\textsuperscript{a} ed., Cengage Learning, 2009.
+\bibitem{basilea} Universidad de Basilea, \emph{IE4: Specific Charge of the Electron}, 2021, apéndice A.1, pp.~7--8. \href{https://ap.physik.unibas.ch/PDF/Manuals/English/IE4en.pdf}{Deducción del campo de Helmholtz}.
 \end{thebibliography}
 \end{multicols}
+\clearpage
+
+\appendix
+\section{Código de análisis}
+\label{ap:codigo}
+El programa realiza la lectura de los datos, los cálculos estadísticos, los seis ajustes y la generación de las tres figuras de comparación. El notebook \nolinkurl{analisis/analisis_induccion.ipynb} contiene el desarrollo por celdas y la exportación de las tablas y de la figura de la perturbación. Para ejecutar el programa desde la raíz del repositorio, con NumPy, SciPy y Matplotlib instalados:
+\begin{center}
+\texttt{python analisis/analisis\_induccion.py}
+\end{center}
+\subsection*{Lectura, estadística y definición de modelos}
+\lstinputlisting[lastline=39]{analisis/analisis_induccion.py}
+\clearpage
+\subsection*{Ajustes, residuos y exportación de figuras (continuación)}
+\lstinputlisting[firstline=40,firstnumber=40]{analisis/analisis_induccion.py}
 \end{document}

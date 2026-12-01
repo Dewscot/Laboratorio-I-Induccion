@@ -36,6 +36,8 @@ la legibilidad, no una extensión fija. Las incertidumbres se presentan con
 una cifra significativa y el valor a la misma posición decimal, sin
 redondear los cálculos. Consultar el [glosario de variables](GLOSARIO_VARIABLES.md).
 
+**Estado de entrega (01-12-2026):** la etapa 5 está preparada y compilada en `main.tex`. Se conservan las cuatro tablas y las cuatro figuras de la etapa 4; el apéndice incluye el script vigente de 70 líneas, distribuido en dos páginas. Completar los datos administrativos y revisar el PDF con el grupo antes de entregar. La etapa 6 (organización, README y revisión final) sigue pendiente. La última entrada del historial documenta esta integración.
+
 **Para retomar el trabajo (incluido Codex):** leer primero el estado actual
 de la sección 2, la metodología de la sección 4.7, los pendientes de la
 sección 8 y la última entrada del historial. Los programas y PDF del 29-11
@@ -1377,3 +1379,19 @@ Se verificó el commit [`a1fde45`](https://github.com/Dewscot/Laboratorio-I-Indu
 **Verificación:** notebook ejecutado completo y script ejecutado por separado. Los seis ajustes, sus incertidumbres y sumas cuadráticas coinciden con la versión anterior; los cuatro PDF son idénticos al renderizarlos. Se mantienen los TXT, CSV, `tabla_mediciones.tex` y `tabla_residuos.tex`.
 
 **Archivos de reemplazo:** `analisis/analisis_induccion.ipynb`, `analisis/analisis_induccion.py`, `analisis/tabla_promedios.tex`, `analisis/tabla_parametros.tex`, `documentos/markdown/BITACORA_UNICA.md`; archivo nuevo `documentos/markdown/GLOSARIO_VARIABLES.md`. No se cambian las figuras ni `main.tex`. Próximo paso: incorporar esta revisión al repositorio y desarrollar la etapa 5 sobre `main.tex`, con `main_ampliado.tex` como referencia.
+
+
+### 01-12-2026 — Etapa 5: integración del informe principal
+
+Se comprobó el commit [`bd44429`](https://github.com/Dewscot/Laboratorio-I-Induccion/commit/bd44429b34b311a3fddc514e8800bdf5ddfa9c92): los seis archivos de la revisión de etapa 4 coinciden byte por byte con los preparados. Se ejecutó de nuevo `analisis/analisis_induccion.py` y se confirmaron los seis ajustes y sumas cuadráticas, sin modificar los datos. La preparación del informe se realiza sobre la estructura y portada de `main.tex`, usando `main_ampliado.tex` como referencia; no se modifica este último.
+
+- Marco teórico: segunda ley de Newton, cinemática, Faraday–Lenz, tres modelos y su motivación; se retira el desarrollo cuantitativo de pérdidas mecánicas. Se mantiene la distinción entre el modelo ideal, el intercepto empírico y la aproximación lineal local.
+- Montaje: incorpora los dos esquemas eléctricos del informe ampliado (bobinas en paralelo y RC), corriente total de 3,42 A y estimación de 1,71 A por rama; comparación aproximada del campo central teórico y experimental. Conserva la foto del montaje y la captura original del osciloscopio de la primera pasada a 10°.
+- Método: exportación Screen tras STOP, señal MATH1V, extremos directos de los pulsos principales, corrección del máximo de la segunda pasada de 10° documentada con su figura. Se mantienen los CSV y las 22 pasadas. Ángulo nominal de 12° medido a 12,5°; incertidumbre angular adoptada de ±0,5°.
+- Estadística: promedio, desviación estándar con denominador n, error estándar, piso nominal de 0,01 mV explícitamente provisional y no equivalente a la exactitud instrumental completa. Incertidumbres de una cifra significativa en tablas de promedios y parámetros, sin redondear cálculos.
+- Resultados: incorpora mediante `\input` las cuatro tablas de `analisis/` y mediante `\includegraphics` las figuras de los tres modelos y la perturbación de 10°. Conserva ambas series por separado. Mínimos cuadrados ordinarios, residuos con signo, S en mV², incertidumbres de parámetros de la covarianza. Discusión y conclusiones actualizadas; no se declara un modelo físico ganador ni se atribuye el intercepto a una causa específica.
+- Apéndice: incluye directamente `analisis/analisis_induccion.py` mediante `\lstinputlisting`, separado en dos páginas de código legible, sin reducir el tamaño de letra para forzar una sola página. Notebook y glosario siguen siendo material de consulta.
+
+**Verificación:** `main.tex` compilado con `latexmk -pdf`, ocho páginas (seis de informe y dos de apéndice). Se revisaron visualmente las páginas renderizadas; la última compilación no presentó advertencias de referencias ni cajas desbordadas. No se realizaron cambios en GitHub. Se prepararon `main.tex`, un PDF de revisión y esta bitácora para incorporación manual. No se revisó nuevamente el PDF histórico de comentarios, ya que el grupo indicó que sus cambios estaban incorporados.
+
+**Pendiente para etapa 6:** completar autores, docente, sección y fecha (marcadores conservados del original), revisar el contenido con el grupo, recompilar tras completar esos datos, ordenar archivos históricos sin romper rutas, actualizar README y decidir ubicación del PDF de entrega. Preparar la exposición. No borrar ni sustituir el análisis vigente ni regenerar figuras antiguas. No afirmar que el piso de resolución constituye una incertidumbre instrumental completa.
