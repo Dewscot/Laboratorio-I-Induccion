@@ -5,7 +5,7 @@
 \usepackage{lmodern,geometry,amsmath,graphicx,xcolor,microtype,multicol}
 \usepackage{caption,fancyhdr,booktabs,siunitx,titlesec,hyperref}
 \usepackage[europeanresistors]{circuitikz}
-\usepackage{listings}
+\usepackage{listings,needspace}
 \lstset{language=Python,basicstyle=\ttfamily\small,
   keywordstyle=\color{udecazul},commentstyle=\color{black!60},
   showstringspaces=false,columns=fullflexible,keepspaces=true,breaklines=true,
@@ -15,6 +15,7 @@
 
 \geometry{top=1.70cm,bottom=1.65cm,left=1.75cm,right=1.75cm,headheight=14pt}
 \setlength{\columnsep}{0.65cm}
+\setlength{\multicolsep}{6pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.38em}
 \titlespacing*{\section}{0pt}{1.45ex}{0.58ex}
@@ -39,6 +40,7 @@
 \newcommand{\fechaentrega}{\textit{[fecha de entrega]}}
 
 \begin{document}
+\raggedbottom
 \thispagestyle{empty}
 \begin{center}
   \begin{minipage}{0.46\textwidth}
@@ -106,12 +108,7 @@ con un término constante empírico $b$, que permite un desplazamiento vertical 
  \label{eq:modelo3}
 \end{equation}
 representa una aproximación lineal local, motivada por el desarrollo de Taylor de primer orden de una función suave alrededor de un ángulo interior al intervalo. No constituye una ley física independiente.
-\end{multicols}
-\clearpage
-
 \section{Montaje experimental}
-\begin{multicols}{2}
-\raggedcolumns
 Las bobinas de Helmholtz se colocaron a los lados del riel. La espira iba vertical sobre el carrito, con su normal aproximadamente en la dirección del campo magnético. La fuente indicó una corriente total de \qty{3.42}{\ampere}. Las bobinas estaban conectadas en paralelo, con resistencias próximas a \qty{1}{\ohm}; suponiendo resistencias iguales, se estima \qty{1.71}{\ampere} por rama.
 
 \begin{minipage}{\linewidth}
@@ -154,7 +151,6 @@ Para un par ideal de Helmholtz, con separación igual al radio $R_H$ y $N_H$ vue
 \end{equation}
 Con $N_H\simeq125$, $R_H\simeq\qty{0.20}{\metre}$ e $I_H\simeq\qty{1.71}{\ampere}$ resulta $B_{0,H}\simeq\qty{0.961}{\milli\tesla}$, próximo al campo experimental de 1,00 a 1,05 mT. Estos valores son aproximados.
 
-\columnbreak
 Se empleó un filtro RC pasabajos con salida sobre el capacitor, de $R=\qty{1}{\kilo\ohm}$ y $C=\qty{1}{\micro\farad}$. La constante de tiempo ideal es $\tau=RC=\qty{1}{\milli\second}$ y su frecuencia de corte $f_c=1/(2\pi RC)\simeq\qty{159}{\hertz}$. Su función es atenuar componentes rápidas de la señal.
 
 \begin{minipage}{\linewidth}
@@ -182,20 +178,11 @@ Se empleó un filtro RC pasabajos con salida sobre el capacitor, de $R=\qty{1}{\
   \captionof{figure}{Carrito con espira, bobinas de Helmholtz, filtro RC y osciloscopio. Fotografía del grupo.}
   \label{fig:montaje}
 \end{minipage}
-\end{multicols}
-
 \section{Procedimiento experimental}
-\begin{multicols}{2}
-\raggedcolumns
 Se ajustó la inclinación elevando un extremo del riel. En cada pasada se soltó el carrito desde el reposo a \qty{60}{\centi\metre} del centro, medidos sobre el riel. Se registró la señal en CH1 del RIGOL DHO804 y se utilizó su filtro digital pasabajos (corte configurado en \qty{5}{\kilo\hertz}). Se detuvo la adquisición y se exportaron los datos de pantalla mediante la opción \texttt{Screen}.
 
 De los 32 registros se seleccionaron dos pasadas por ángulo (22 en total). Entre \ang{5} y \ang{9} se utilizaron \texttt{Rep1.1} y \texttt{Rep2.1}, tomadas después de recentrar el riel. Para los demás ángulos se usaron \texttt{Rep1} y \texttt{Rep2}. Se consideró una incertidumbre angular de \ang{0.5}; la posición nominal de \ang{12} se midió a \ang{12.5} por limitaciones del montaje y se mantuvo el ángulo nominal en el análisis.
-\end{multicols}
-\clearpage
-
 \subsection{Extracción de los extremos de voltaje}
-\begin{multicols}{2}
-\raggedcolumns
 Los CSV contienen el tiempo, CH1 y \texttt{MATH1V}, que corresponde a la señal filtrada digitalmente. Se leyó esta última columna con NumPy y se convirtió de voltios a milivoltios. La captura original de la Figura~\ref{fig:traza} muestra cómo el filtrado permite distinguir los pulsos de inducción del ruido de CH1. No se aplicó otro suavizado ni corrección de línea base a los voltajes utilizados.
 
 Inicialmente se extrajeron los extremos globales con \texttt{np.max} y \texttt{np.min}. Al revisar la segunda pasada de \ang{10}, se observó un máximo global de 12,942190 mV en una perturbación breve, fuera del pulso positivo principal (Figura~\ref{fig:perturbacion}). Se seleccionó el máximo de ese pulso, 6,465995 mV, sin modificar el CSV. El origen de la perturbación no se identificó. Se comprobó la ubicación de los extremos en las otras pasadas; se conservaron las 22 mediciones y se corrigió únicamente ese extremo.
@@ -203,18 +190,19 @@ Inicialmente se extrajeron los extremos globales con \texttt{np.max} y \texttt{n
 
 \noindent\begin{minipage}[t]{0.49\textwidth}
 \vspace{0pt}\centering
-\includegraphics[width=\linewidth]{datos/Rep1 10 grados0.png}
+\includegraphics[width=0.83\linewidth]{datos/Rep1 10 grados0.png}
 \captionof{figure}{Primera pasada a \ang{10}. Izquierda: CH1; derecha: señal con filtro digital pasabajos (Math1).}
 \label{fig:traza}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
 \vspace{0pt}\centering
-\includegraphics[width=\linewidth]{figuras/perturbacion_10_grados.pdf}
+\includegraphics[width=0.95\linewidth]{figuras/perturbacion_10_grados.pdf}
 \captionof{figure}{Segunda pasada a \ang{10}. El máximo global no corresponde al máximo del pulso principal.}
 \label{fig:perturbacion}
 \end{minipage}
 
 \section{Tratamiento de los datos}
+\begingroup\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}\setlength{\jot}{2pt}
 \begin{multicols}{2}
 \raggedcolumns
 \subsection{Promedios e incertidumbres}
@@ -240,83 +228,84 @@ Para el modelo $f$ y el dato $y_i$ se define el residuo con signo y su suma cuad
 \end{equation}
 Los mínimos cuadrados ordinarios minimizan $S$, expresada en mV$^2$. Las incertidumbres estándar de los parámetros se obtuvieron de la diagonal de la matriz de covarianza $C$ que devuelve el ajuste: $\delta p_j=\sqrt{C_{jj}}$. Las barras de error horizontales y verticales se representan en las figuras, pero no se incorporan como ponderaciones. El código reproducible se incluye en el Apéndice~\ref{ap:codigo}.
 \end{multicols}
-\clearpage
-
+\endgroup
+\Needspace{8.4cm}
 \section{Resultados}
-Las Tablas~\ref{tab:mediciones} y \ref{tab:promedios} reúnen las repeticiones individuales y los promedios con sus incertidumbres adoptadas. Se mantiene el signo de los mínimos en las tablas; en las gráficas y los ajustes se representa su magnitud para comparar ambas series sin mezclarlas.
+Las Tablas~\ref{tab:mediciones} y \ref{tab:promedios} reúnen las mediciones y sus promedios con incertidumbre.
 
-\begin{center}
-\begin{minipage}{0.89\textwidth}
-\centering
-\captionof{table}{Extremos de voltaje de las dos repeticiones, en mV. Se conservan los decimales de los TXT para trazabilidad, no como indicación de exactitud instrumental.}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}\centering
+\captionof{table}{Extremos de las dos repeticiones (mV). Se conservan los decimales registrados, sin atribuirles exactitud instrumental.}
 \label{tab:mediciones}
-{\large\renewcommand{\arraystretch}{1.15}\input{analisis/tabla_mediciones.tex}}
-\end{minipage}
-\end{center}
-\begin{center}
-\begin{minipage}{0.76\textwidth}
-\centering
-\captionof{table}{Voltajes medios e incertidumbres adoptadas. Los ángulos nominales tienen una incertidumbre de \ang{0.5}.}
+{\small\setlength{\tabcolsep}{2.8pt}\input{analisis/tabla_mediciones.tex}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}\centering
+\captionof{table}{Voltajes medios e incertidumbres adoptadas. Incertidumbre angular: \ang{0.5}.}
 \label{tab:promedios}
-{\large\renewcommand{\arraystretch}{1.15}\input{analisis/tabla_promedios.tex}}
+{\small\setlength{\tabcolsep}{3.5pt}\input{analisis/tabla_promedios.tex}}
 \end{minipage}
-\end{center}
+\par\smallskip
 \begin{multicols}{2}
 \raggedcolumns
-Las magnitudes de los máximos y mínimos presentan un crecimiento general con la inclinación, aunque no estrictamente monótono. Los máximos son sistemáticamente mayores que las magnitudes de los mínimos. Esto es compatible con que los pulsos se produzcan en distintas posiciones del recorrido y con distintas rapideces, sin demostrar que esa sea su única causa.
+En los ajustes se usa la magnitud de los mínimos; las tablas conservan su signo. Las magnitudes de los máximos y mínimos presentan un crecimiento general con la inclinación, aunque no estrictamente monótono. Los máximos son sistemáticamente mayores que las magnitudes de los mínimos. Esto es compatible con que los pulsos se produzcan en distintas posiciones del recorrido y con distintas rapideces, sin demostrar que esa sea su única causa.
 
-Las Figuras~\ref{fig:modelo1}--\ref{fig:modelo3} muestran los ajustes y sus residuos. Las escalas son iguales en los tres gráficos para facilitar la comparación. Un residuo positivo indica que el modelo subestima el dato; uno negativo, que lo sobreestima.
+Las Figuras~\ref{fig:modelo1}--\ref{fig:modelo3} muestran los ajustes y sus residuos en las mismas escalas. Un residuo positivo indica que el modelo subestima el dato; uno negativo, que lo sobreestima.
 \end{multicols}
-\clearpage
-
+\Needspace{8cm}
 \section{Comparación de los modelos}
+\noindent\begin{minipage}{\textwidth}
+\subsection{Modelo proporcional}
+En la Figura~\ref{fig:modelo1}, los residuos de los máximos son positivos entre \ang{5} y \ang{9}, y negativos entre \ang{10} y \ang{15}. La curva ideal subestima los valores para ángulos menores y los sobreestima para los mayores.
 \begin{center}
-\begin{minipage}{0.94\textwidth}
-\centering
-\includegraphics[width=\linewidth]{figuras/modelo_1.pdf}
+\includegraphics[width=0.84\linewidth]{figuras/modelo_1.pdf}
 \captionof{figure}{Modelo proporcional $A\sqrt{\sin\theta}$. Ajustes a las dos series y residuos con signo.}
 \label{fig:modelo1}
+\end{center}
 \end{minipage}
-\par\medskip
-\begin{minipage}{0.94\textwidth}
-\centering
-\includegraphics[width=\linewidth]{figuras/modelo_2.pdf}
+
+\noindent\begin{minipage}{\textwidth}
+\subsection{Modelo con constante}
+El término constante reduce el patrón de los residuos respecto del modelo proporcional (Figura~\ref{fig:modelo2}). Se mantienen discrepancias, especialmente en los máximos a \ang{7}. Para las magnitudes de los mínimos se obtiene la menor suma cuadrática de los tres modelos.
+\begin{center}
+\includegraphics[width=0.84\linewidth]{figuras/modelo_2.pdf}
 \captionof{figure}{Modelo con constante $A\sqrt{\sin\theta}+b$. Ajustes y residuos.}
 \label{fig:modelo2}
+\end{center}
 \end{minipage}
-\par\medskip
-\begin{minipage}{0.94\textwidth}
-\centering
-\includegraphics[width=\linewidth]{figuras/modelo_3.pdf}
+
+\noindent\begin{minipage}{\textwidth}
+\subsection{Modelo lineal}
+La Figura~\ref{fig:modelo3} muestra un ajuste similar al del modelo con constante dentro del intervalo experimental. La recta obtiene la menor suma cuadrática para los máximos; para los mínimos, su suma es ligeramente mayor que la del modelo 2.
+\begin{center}
+\includegraphics[width=0.84\linewidth]{figuras/modelo_3.pdf}
 \captionof{figure}{Modelo lineal $m\theta+c$. Ajustes y residuos.}
 \label{fig:modelo3}
-\end{minipage}
 \end{center}
-\clearpage
+\end{minipage}
 
-\begin{center}
-\begin{minipage}{0.85\textwidth}
-\centering
+\noindent\begin{minipage}{\textwidth}
+Las Tablas~\ref{tab:parametros} y \ref{tab:suma} reúnen los parámetros estimados y las sumas cuadráticas de los tres modelos.
+
+\noindent\begin{minipage}[t]{0.59\textwidth}
+\vspace{0pt}\centering
 \captionof{table}{Parámetros ajustados e incertidumbres estándar. Los modelos 1, 2 y 3 corresponden a las ecuaciones \eqref{eq:modelo}, \eqref{eq:modelo2} y \eqref{eq:modelo3}, respectivamente.}
 \label{tab:parametros}
-\input{analisis/tabla_parametros.tex}
-\end{minipage}
-\end{center}
-\begin{center}
-\begin{minipage}{0.68\textwidth}
-\centering
+{\small\setlength{\tabcolsep}{3pt}\input{analisis/tabla_parametros.tex}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}
+\vspace{0pt}\centering
 \captionof{table}{Suma cuadrática de residuos por modelo y serie.}
 \label{tab:suma}
-\input{analisis/tabla_residuos.tex}
+{\small\setlength{\tabcolsep}{3pt}\input{analisis/tabla_residuos.tex}}
 \end{minipage}
-\end{center}
+\end{minipage}
 
 \begin{multicols}{2}
 \raggedcolumns
 \section{Discusión}
-El modelo proporcional presenta residuos de los máximos positivos entre \ang{5} y \ang{9} y negativos entre \ang{10} y \ang{15}. Por tanto, subestima los voltajes de los ángulos menores y sobreestima los de los mayores. Esta tendencia indica que la proporcionalidad ideal no describe completamente las mediciones.
-
-Los modelos con constante y lineal reducen la suma cuadrática y ese patrón. Para los máximos, la recta obtiene el menor $S$ (1,2086 mV$^2$), muy próximo al modelo con constante (1,2455 mV$^2$). Para los mínimos, el modelo con constante obtiene el menor $S$ (0,2209 mV$^2$), frente a 0,2672 mV$^2$ de la recta. Persisten desviaciones, como la del máximo a \ang{7}. No se establece un ganador único; los modelos 2 y 3 tienen mayor flexibilidad que el proporcional y un menor $S$ no demuestra que representen mejor el mecanismo físico.
+El patrón sistemático de los residuos del modelo proporcional indica que las aproximaciones ideales no describen completamente las mediciones. Los modelos con constante y lineal reducen la suma cuadrática, pero tienen mayor flexibilidad al incorporar un segundo parámetro. No se establece un ganador único: un menor $S$ no demuestra que el modelo represente mejor el mecanismo físico.
 
 \subsection{Limitaciones y mejoras}
 El cambio de signo de los residuos de los máximos coincide con la transición entre las pasadas recentradas y las restantes. Al modificar el ángulo pudo variar la trayectoria de la espira respecto de las bobinas, cambiando el gradiente efectivo de flujo. El rozamiento, la tensión de los cables y la respuesta del circuito y los filtros son otras posibles fuentes de desviación, que no se determinaron por separado.
@@ -337,13 +326,13 @@ Se observaron pulsos de signos opuestos y un crecimiento general de ambas magnit
 \appendix
 \section{Código de análisis}
 \label{ap:codigo}
-El programa realiza la lectura de los datos, los cálculos estadísticos, los seis ajustes y la generación de las tres figuras de comparación. El notebook \nolinkurl{analisis/analisis_induccion.ipynb} contiene el desarrollo por celdas y la exportación de las tablas y de la figura de la perturbación. Para ejecutar el programa desde la raíz del repositorio, con NumPy, SciPy y Matplotlib instalados:
-\begin{center}
-\texttt{python analisis/analisis\_induccion.py}
-\end{center}
-\subsection*{Lectura, estadística y definición de modelos}
-\lstinputlisting[lastline=39]{analisis/analisis_induccion.py}
+El programa realiza la lectura de los datos, los cálculos estadísticos, los seis ajustes y la generación de las figuras de comparación.
+\subsection*{Lectura, estadística y modelo proporcional}
+\lstinputlisting[lastline=57]{analisis/analisis_induccion.py}
 \clearpage
-\subsection*{Ajustes, residuos y exportación de figuras (continuación)}
-\lstinputlisting[firstline=40,firstnumber=40]{analisis/analisis_induccion.py}
+\subsection*{Modelo con constante y modelo lineal}
+\lstinputlisting[firstline=58,lastline=101,firstnumber=58]{analisis/analisis_induccion.py}
+\clearpage
+\subsection*{Visualización y exportación de figuras}
+\lstinputlisting[firstline=102,firstnumber=102]{analisis/analisis_induccion.py}
 \end{document}

@@ -27,20 +27,19 @@ Complemento de la [justificación de los tres modelos](../../.latex-build/justif
 | `b` | $b$ | Intercepto del modelo 2; corrección empírica | mV |
 | `m` | $m$ | Pendiente del modelo lineal, no masa del carrito | mV/° |
 | `c` | $c$ | Intercepto del modelo lineal | mV |
-| `voltaje`, `dvoltaje` | $y_i,\delta V_i$ | Serie de promedios que se ajusta (máximos o magnitudes de mínimos) y sus incertidumbres | mV |
-| `parametros` | $p_j$ | Arreglo devuelto por `curve_fit`: A; A y b; o m y c | según parámetro |
-| `covarianza` | $C_{jk}$ | Matriz de covarianza formal de los parámetros | producto de unidades de $p_j,p_k$ |
-| `dparametros` | $\delta p_j=\sqrt{C_{jj}}$ | Incertidumbres estándar formales de los parámetros | misma unidad que cada parámetro |
-| `voltaje_modelo` | $f(\theta_i)$ | Predicción evaluada en los 11 ángulos medidos | mV |
-| `residuos` | $r_i=y_i-f(\theta_i)$ | Diferencias con signo entre datos y modelo | mV |
-| `S` | $\sum_i r_i^2$ | Suma cuadrática de residuos, cantidad minimizada en el ajuste | mV² |
-| `theta_curva` | — | 200 ángulos para dibujar suavemente el modelo, no nuevas mediciones | ° |
+| `param1_max`, `param2_min`, etc. | $p_j$ | Parámetros de cada modelo y serie | según parámetro |
+| `cov1_max`, `cov2_min`, etc. | $C_{jk}$ | Matriz de covarianza del ajuste | producto de unidades |
+| `dparam1_max`, `dparam2_min`, etc. | $\delta p_j$ | Raíz de la diagonal de la covarianza | según parámetro |
+| `Vmax_modelo1`, `Vmin_modelo1`, etc. | $f(\theta_i)$ | Predicciones en los ángulos medidos | mV |
+| `res1_max`, `res1_min`, etc. | $r_i$ | Dato menos predicción | mV |
+| `S1_max`, `S1_min`, etc. | $\sum_i r_i^2$ | Suma cuadrática de residuos | mV² |
+| `theta_curva` | — | 200 ángulos para dibujar las curvas | ° |
 
-En el notebook, `ajustes1`, `ajustes2` y `ajustes3` contienen los resultados de ambas series: parámetros, incertidumbres, suma cuadrática y residuos. Los sufijos `_max` y `_min` identifican las series, y el número identifica el modelo. `resultados` reúne los promedios y sus incertidumbres; `comparacion` reúne las seis sumas cuadráticas.
+El número identifica el modelo; `_max` y `_min` distinguen máximos y magnitudes de mínimos. `resultados` reúne promedios e incertidumbres; `comparacion` reúne las sumas cuadráticas. Los arreglos `ajustes1`, `ajustes2` y `ajustes3` se construyen solo al exportar tablas.
 
 ## Cómo leer el ciclo de las figuras
 
-`modelos` y `titulos` contienen las tres funciones y sus nombres. `series` reúne, para cada serie, voltaje medio, incertidumbre, marcador, color y etiqueta. `i` identifica el modelo; `fig` es la figura y `ax[0]`, `ax[1]` son sus paneles (ajuste y residuos). `eje` recorre los paneles para aplicar el mismo formato. `carpeta` y `figuras` son rutas, no magnitudes físicas.
+`modelos`, `titulos`, `params_max`, `params_min`, `res_max` y `res_min` reúnen los resultados de los tres modelos en el mismo orden. `i` recorre las posiciones 0, 1 y 2. `modelo` es la función seleccionada; `curva_max` y `curva_min` son sus valores para `theta_curva`. `fig` es la figura completa; `ax[0]` es el panel de datos y ajustes y `ax[1]` el de residuos. `eje` recorre ambos paneles para aplicar el mismo formato. `carpeta` y `figuras` son rutas, no magnitudes físicas.
 
 ## Símbolos físicos de la deducción
 

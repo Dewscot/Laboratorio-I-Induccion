@@ -956,19 +956,7 @@ solo se actualizó la referencia a las instrucciones; su análisis se conserva.
 
 ### Instrucciones del análisis
 
-**Vigentes desde el 30-11:** seguir la sección 4.7 y la planificación de la
-sección 8. En VS Code abrir la raíz del repositorio y usar el entorno Conda
-`general` si dispone de NumPy, SciPy, Matplotlib y Jupyter. Comprobar el
-directorio de trabajo antes de fijar rutas relativas: si el notebook se
-ejecuta desde `analisis/`, los TXT se leen por nombre; desde la raíz,
-`analisis/picos_positivos_directos.txt` y su equivalente negativo.
-
-El notebook nuevo aún no existe en el commit consultado. El script
-`analisis_induccion.py` anterior lee TXT retirados del repositorio y no debe
-ejecutarse sin adaptar. Cuando el nuevo código esté verificado, ejecutar desde
-la raíz `python analisis/analisis_induccion.py` y compilar `main.tex` con
-LaTeX Workshop o `latexmk -pdf main.tex`. Estos son pasos previstos, no una
-confirmación de que los archivos actuales ya reproduzcan el informe nuevo.
+**Vigentes desde el 01-12:** seguir la sección 4.7 y las decisiones más recientes del historial. Se requiere Python con NumPy, SciPy, Matplotlib y Jupyter para el notebook; cualquier entorno que disponga de estos paquetes es válido. Ejecutar las celdas del notebook desde `analisis/`, donde se encuentran los TXT. El script utiliza la ruta de su propio archivo para leer los datos y puede ejecutarse desde la raíz con `python analisis/analisis_induccion.py`. Las figuras se guardan en `figuras/`; la exportación de las tablas y la figura de la perturbación está en el notebook. Compilar el informe principal con LaTeX Workshop o `latexmk -pdf main.tex` desde la raíz.
 
 #### Instrucciones históricas del informe ampliado (29-11; no vigentes)
 
@@ -1395,3 +1383,20 @@ Se comprobó el commit [`bd44429`](https://github.com/Dewscot/Laboratorio-I-Indu
 **Verificación:** `main.tex` compilado con `latexmk -pdf`, ocho páginas (seis de informe y dos de apéndice). Se revisaron visualmente las páginas renderizadas; la última compilación no presentó advertencias de referencias ni cajas desbordadas. No se realizaron cambios en GitHub. Se prepararon `main.tex`, un PDF de revisión y esta bitácora para incorporación manual. No se revisó nuevamente el PDF histórico de comentarios, ya que el grupo indicó que sus cambios estaban incorporados.
 
 **Pendiente para etapa 6:** completar autores, docente, sección y fecha (marcadores conservados del original), revisar el contenido con el grupo, recompilar tras completar esos datos, ordenar archivos históricos sin romper rutas, actualizar README y decidir ubicación del PDF de entrega. Preparar la exposición. No borrar ni sustituir el análisis vigente ni regenerar figuras antiguas. No afirmar que el piso de resolución constituye una incertidumbre instrumental completa.
+
+### 01-12-2026 — Revisión de la etapa 4: código y documentación
+
+Base: commit `569ab6be2b600774c9a344dc5c1e915a69dc8da9`. Se prioriza la legibilidad sobre la longitud del apéndice. No cambiar datos, modelos, incertidumbres, cifras significativas ni el criterio de ajuste.
+
+- Notebook: introducción neutral, sin entorno Conda personal ni referencia a un commit; lectura directa desde `analisis/` con `genfromtxt`; comprobaciones separadas; espacios y celdas por operación. Se recuperan los ajustes explícitos de cada modelo y serie, con covarianzas, predicciones, residuos y suma cuadrática identificables por nombre. No se ajusta dentro del ciclo gráfico.
+- Visualización: código auxiliar después del análisis científico; listas de resultados ya calculados y ciclo sencillo que genera una figura por modelo, con comentarios sobre ambos paneles, curvas, residuos y formato. Se conservan escalas y apariencia. Exportación LaTeX al final del notebook; no interviene en los cálculos.
+- Python del apéndice: 150 líneas, mismos cálculos explícitos y ciclo de visualización, sin validaciones ni exportación de tablas; mantiene `Path(__file__)` exclusivamente para una lectura robusta de los TXT. El glosario corresponde a las nuevas variables.
+- Verificación: notebook ejecutado sin errores y script ejecutado por separado. Coinciden las seis sumas cuadráticas (5,4988/0,5104; 1,2455/0,2209; 1,2086/0,2672 mV²), parámetros e incertidumbres. Las cuatro tablas TeX son idénticas byte a byte y las cuatro figuras coinciden píxel a píxel al renderizar con los archivos anteriores. No hace falta reemplazarlas. El CSV usado para la figura de 10° coincide con el contenido de GitHub tras normalizar finales de línea.
+
+Los CSV y TXT permanecen intactos. La revisión de presentación del informe se aplica después de incorporar este código; no reorganizar ni eliminar archivos históricos todavía.
+
+### 01-12-2026 — Revisión de la etapa 5: composición del informe
+
+Se mantiene `main.tex` como documento principal y `main_ampliado.tex` como referencia histórica. Se eliminan saltos forzados y cortes de columna innecesarios; el montaje y procedimiento fluyen en dos columnas. Se usa composición de ancho completo para las tablas por parejas (1–2 y 3–4) y los modelos, con descripciones breves junto a cada figura y discusión física posterior. No se cambian datos, ajustes ni los diagramas eléctricos. La introducción del apéndice se limita a una frase, sin referencias a archivos auxiliares ni instrucciones internas. El código de 150 líneas se incluye en tres páginas de tamaño legible.
+
+Verificación: `latexmk -pdf` con los archivos revisados y las tablas/figuras reproducidas; nueve páginas (seis de informe y tres de apéndice), sin advertencias finales de referencias ni cajas desbordadas. Revisión visual de la composición: se mantienen algunos espacios al final de páginas para no partir tablas, figuras con su descripción o el apéndice; se evita el gran espacio dentro de las columnas de la versión anterior. Pendientes: completar datos administrativos, revisión por el grupo y organización/README de etapa 6. No se han modificado archivos directamente en GitHub.
