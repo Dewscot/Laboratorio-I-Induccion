@@ -29,7 +29,7 @@ los máximos y mínimos de los pulsos principales de inducción (44 extremos,
 se conserva en el CSV original, pero se sustituye en el TXT de análisis por
 **6,465995 mV**, máximo del monte principal. Los ajustes serán por mínimos
 cuadrados ordinarios, con incertidumbres experimentales representadas en las
-gráficas, residuos con signo y RMSE. Se retiran del informe principal los
+gráficas, residuos con signo y suma cuadrática $S=\sum_i r_i^2$ (mV²), sin RMSE ni MAE. Se retiran del informe principal los
 modelos cuantitativos de pérdidas mecánicas. El notebook será la fuente del
 nuevo análisis y el script compacto reproducirá sus resultados.
 
@@ -106,9 +106,11 @@ de magnitudes ni sus predicciones mecánicas complejas.
 - No se aplicará suavizado adicional ni corrección de línea base a los valores
   utilizados. Se ajustarán por separado $\overline V_{\max}$ y
   $|\overline V_{\min}|$; no se promediarán los cuatro extremos juntos.
-- Los resultados nuevos (parámetros, incertidumbres, residuos, tablas y figuras)
-  todavía no se han generado. No reutilizar las cifras de los informes previos
-  como resultados definitivos.
+- Las etapas 1–3 están completas en GitHub (commit `9edece9`). La etapa 4
+  se preparó y verificó en ChatGPT: notebook documentado, script compacto,
+  cuatro figuras PDF y cuatro fragmentos de tablas TeX. El paquete se debe
+  incorporar al repositorio; no se realizó push desde ChatGPT. Las cifras
+  anteriores de los informes quedan como antecedentes.
 
 ### Antecedente: estado del informe y análisis al 29-11-2026
 
@@ -323,7 +325,7 @@ petición del usuario.
 El gráfico físico final muestra solo **sin rozamiento** y **con rozamiento**;
 esta última etiqueta incluye el término efectivo y el viscoso. Se retiraron
 la tercera variante intermedia y la banda de campo para simplificar la figura.
-La comparación vigente de las magnitudes medias da RMSE **0,753 mV sin
+La comparación histórica (29-11, no vigente) de las magnitudes medias da RMSE **0,753 mV sin
 rozamiento** y **0,405 mV con pérdidas**, una reducción aproximada del 46 %.
 Son discrepancias del modelo, no una medición independiente de fricción o aire.
 
@@ -445,10 +447,11 @@ equivalen a propagar las incertidumbres instrumentales ni la angular.
 
 Residuos con signo: $r_i=y_i-f(\theta_i)$; representarlos como puntos sin unir
 con referencia horizontal en cero. Usar
-$\mathrm{RMSE}=\sqrt{\frac1{11}\sum_i r_i^2}$ en mV como métrica complementaria.
-No añadir MAE, validación cruzada, máximo absoluto u otros indicadores salvo
-acuerdo posterior. Comparar patrones, magnitud de residuos, número de
-parámetros y motivación física; un RMSE menor no demuestra una ley física.
+$S=\sum_i r_i^2$ en mV², siguiendo `Analisis_de_residuous.ipynb` de clases.
+No usar RMSE, MAE ni validación cruzada en el análisis definitivo. Se comparan
+los mismos once datos dentro de cada serie. Comparar patrones, magnitud de
+residuos, número de parámetros y motivación física; una suma menor no demuestra
+una ley física. El modelo 2 contiene al modelo 1 y añade flexibilidad.
 
 #### Alcance del informe y código
 
@@ -470,14 +473,14 @@ parámetros y motivación física; un RMSE menor no demuestra una ley física.
   Una vez verificado el código, añadir Markdown explicativo para los tres
   integrantes. El notebook será el documento de trabajo.
 - Trasladar el código definitivo a `analisis/analisis_induccion.py` para
-  reproducir figuras, tablas y ajustes e incluirlo en el apéndice de LaTeX
+  reproducir ajustes y las tres figuras principales e incluirlo en el apéndice de LaTeX
   mediante `\lstinputlisting`. Comentarios breves a modo de títulos, objetivo
-  de una página legible; el detalle pedagógico queda en el notebook.
-  No mantener dos métodos de análisis divergentes.
+  de una página legible; el detalle pedagógico, exportación de tablas y figura
+  de la perturbación quedan en el notebook. No mantener dos métodos divergentes.
 - Referencias prioritarias: [Clases/Lab 1](https://github.com/Dewscot/Clases/tree/main/Lab%201),
   PDF del profesor (clase 3 y mínimos cuadrados), notebooks de clases 12 y 14
   y `tareas y codigos/` (informes previos). `ajuste_apendice.py` y
-  `analisis_induccion.py` anteriores son referencias de implementación,
+  las versiones previas de `analisis_induccion.py` son referencias históricas,
   no se reutilizan sin adaptar datos, incertidumbres y residuos.
 
 ## 5. Simulador web
@@ -569,26 +572,26 @@ El **modelo circular del 03-11** pasó seis casos con una referencia independien
 - [x] Comprobar montes y valles de las 22 pasadas.
 - [x] Definir el criterio de corrección y actualizar el máximo de 10° en el TXT (push verificado).
 - [x] Registrar la corrección y las decisiones en esta bitácora.
-- [ ] Corregir formato decimal y signo de las dos filas de 6°; comprobar lectura finita de ambos TXT.
+- [x] Corregir formato decimal y signo de las dos filas de 6°; comprobar lectura finita de ambos TXT.
 
 **Etapa 2 — Notebook: estadística**
-- [ ] Crear `analisis/analisis_induccion.ipynb` e importar NumPy, Matplotlib y SciPy.
-- [ ] Leer ambos TXT con `np.genfromtxt`; comprobar forma (11, 3), ángulos coincidentes, signos y valores finitos.
-- [ ] Separar series y repeticiones; calcular promedios, varianzas, desviaciones estándar y errores estándar.
-- [ ] Aplicar el criterio provisional de resolución y preparar barras de error verticales y horizontales.
-- [ ] Graficar los datos antes de ajustar; comprobar valores y unidades.
+- [x] Crear `analisis/analisis_induccion.ipynb` e importar NumPy, Matplotlib y SciPy.
+- [x] Leer ambos TXT con `np.genfromtxt`; comprobar forma (11, 3), ángulos coincidentes, signos y valores finitos.
+- [x] Separar series y repeticiones; calcular promedios, varianzas, desviaciones estándar y errores estándar.
+- [x] Aplicar el criterio provisional de resolución y preparar barras de error verticales y horizontales.
+- [x] Graficar los datos antes de ajustar; comprobar valores y unidades.
 
 **Etapa 3 — Notebook: modelos físicos**
-- [ ] Deducir el modelo ideal y realizar los dos ajustes con `curve_fit`.
-- [ ] Calcular incertidumbres de parámetros y residuos con signo.
-- [ ] Estudiar y ajustar el modelo con constante y el lineal para las dos series.
-- [ ] Comparar los seis ajustes por patrones de residuos, RMSE y significado físico.
+- [x] Deducir el modelo ideal y realizar los dos ajustes con `curve_fit`.
+- [x] Calcular incertidumbres de parámetros y residuos con signo.
+- [x] Estudiar y ajustar el modelo con constante y el lineal para las dos series.
+- [x] Comparar los seis ajustes por patrones de residuos, suma cuadrática y significado físico.
 
-**Etapa 4 — Resultados definitivos**
-- [ ] Generar tablas de mediciones, promedios e incertidumbres.
-- [ ] Generar tres figuras de ajustes/residuos y la figura explicativa de 10°.
-- [ ] Añadir Markdown pedagógico al notebook.
-- [ ] Trasladar el análisis verificado al script Python compacto; verificar coincidencia de resultados.
+**Etapa 4 — Resultados definitivos (archivos preparados y verificados; falta incorporarlos al repositorio)**
+- [x] Generar tablas de mediciones, promedios e incertidumbres.
+- [x] Generar tres figuras de ajustes/residuos y la figura explicativa de 10°.
+- [x] Añadir Markdown pedagógico al notebook.
+- [x] Trasladar el análisis verificado al script Python compacto; verificar coincidencia de resultados.
 
 **Etapa 5 — Informe LaTeX**
 - [ ] Simplificar la teoría y conservar los diagramas eléctricos y fotografías acordados.
@@ -1262,10 +1265,96 @@ y los resultados anteriores quedan como antecedentes, no como resultados
 del informe definitivo. La sección 4.7 contiene el formulario y las razones
 de estas decisiones; la sección 8 contiene la lista de trabajo vigente.
 
-**Estado para continuar:** extracción científicamente revisada; falta
+**Estado al cierre de aquella actualización (histórico):** extracción científicamente revisada; falta
 normalizar el formato de 6° y comenzar el notebook de estadística. Aún no se
 han ejecutado los nuevos ajustes, generado nuevas figuras, modificado LaTeX
 ni hecho la limpieza del repositorio. No hubo nuevas mediciones de laboratorio.
 Esta actualización modifica solo la bitácora entregada al usuario; no realiza
 commits en GitHub. Al cerrar la próxima sesión, añadir una entrada fechada
 con los archivos efectivamente modificados, pruebas, resultados y pendientes.
+
+
+### 30-11-2026 — Cierre de estadística, modelos y preparación de resultados definitivos
+
+**Prioridad:** esta entrada y las secciones vigentes 2, 4.7 y 8 prevalecen
+sobre instrucciones antiguas, incluidas las del 29-11 y cualquier referencia
+histórica a RMSE o al promedio conjunto de las cuatro magnitudes.
+
+**Base verificada:** [commit 9edece9](https://github.com/Dewscot/Laboratorio-I-Induccion/commit/9edece9f5d63209a11d2940803ea7e733a39e82f).
+Ambos TXT tienen 11 filas y tres columnas, valores finitos y ángulos
+coincidentes. Se corrigió el formato de 6° y el máximo de 10° (repetición 2).
+No se modifican CSV ni se realizan nuevas mediciones. Se conservan los mínimos
+negativos en tablas y se ajustan sus magnitudes por separado de los máximos.
+
+- Estadística según clase 3: promedio por fila (`axis=1`), varianza con N,
+  desviación estándar `ddof=0`, error estándar $\sigma/\sqrt{2}$ y piso
+  nominal de 0,01 mV mediante `np.maximum`. Las barras horizontales son ±0,5°.
+  El piso no equivale a una caracterización completa de incertidumbre instrumental.
+- Tres modelos: $A\sqrt{\sin\theta}$, $A\sqrt{\sin\theta}+b$ y $m\theta+c$.
+  Usar grados en los datos, `deg2rad` en el seno; A, b, c en mV y m en mV/°.
+  Ajustes ordinarios con `curve_fit` sin sigma; errores estándar de parámetros
+  mediante la raíz de la diagonal de covarianza. Las barras no ponderan.
+- **Cambio de métrica:** se sustituye RMSE por $S=\sum r_i^2$ (mV²), de
+  acuerdo con `Analisis_de_residuous.ipynb` de clases. No usar MAE. Residuos
+  con signo, referencia en cero; comparar modelos dentro de cada serie.
+- El PDF independiente [Justificación de los tres modelos](../../.latex-build/justificacion_formulas/Justificacion_tres_modelos_induccion.pdf)
+  contiene las deducciones. Los Markdown del notebook explican el código,
+  funciones nuevas, decisiones y resultados, no reproducen la guía completa.
+
+| Modelo | S máximos (mV²) | S magnitudes de mínimos (mV²) |
+| --- | ---: | ---: |
+| Proporcional | 5,4988 | 0,5104 |
+| Con constante | 1,2455 | 0,2209 |
+| Lineal | 1,2086 | 0,2672 |
+
+| Modelo | Parámetro | Máximos | Magnitudes de mínimos |
+| --- | --- | ---: | ---: |
+| 1 | A (mV) | 15,9900 ± 0,5370 | 10,4066 ± 0,1636 |
+| 2 | A (mV) | 6,8343 ± 1,6733 | 8,0181 ± 0,7047 |
+| 2 | b (mV) | 3,8628 ± 0,6968 | 1,0077 ± 0,2934 |
+| 3 | m (mV/°) | 0,1460 ± 0,0349 | 0,1687 ± 0,0164 |
+| 3 | c (mV) | 5,2112 ± 0,3664 | 2,6157 ± 0,1723 |
+
+El modelo proporcional presenta residuos de máximos positivos en 5°–9° y
+negativos en 10°–15°. Los modelos 2 y 3 reducen la suma y ese patrón, aunque
+quedan discrepancias (por ejemplo, a 7°). La recta obtiene la menor suma para
+los máximos y el modelo con constante para las magnitudes de los mínimos.
+No afirmar un ganador físico único, ni que Faraday-Lenz sea inválida. No
+atribuir el intercepto a una causa específica; el centrado, ruido, fuerzas
+resistivas y respuesta del circuito son posibles limitaciones no aisladas.
+
+**Archivos preparados en etapa 4 (paquete para copiar a la raíz):**
+
+- `analisis/analisis_induccion.ipynb`: reemplazar, con Markdown breve y salidas
+  ejecutadas. Usa funciones comunes para no repetir dibujos; elimina la celda
+  accidental `Error`. Genera tablas y cuatro figuras.
+- `analisis/analisis_induccion.py`: reemplazar, 52 líneas, reproduce cálculos y
+  tres figuras principales. Ejecutar `python analisis/analisis_induccion.py`
+  desde la raíz; el objetivo de una página se comprobará en el informe.
+- `figuras/modelo_1.pdf`, `modelo_2.pdf`, `modelo_3.pdf`: un panel de ajuste y
+  otro de residuos, mismas escalas en los tres. Mostrar ambas series por colores
+  y marcadores. `figuras/perturbacion_10_grados.pdf`: CSV original de la segunda
+  pasada a 10°, marca 12,942 mV global y 6,466 mV en el monte a −0,339 s.
+- `analisis/tabla_mediciones.tex`, `tabla_promedios.tex`, `tabla_parametros.tex`,
+  `tabla_residuos.tex`: fragmentos `tabular` con `booktabs`, sin títulos ni
+  etiquetas de tabla; usar `\input{analisis/...}` en el informe. Voltajes de
+  mediciones en mV; seis decimales para trazabilidad, no exactitud. Redondeo de
+  promedios y parámetros a la posición de la incertidumbre (dos cifras significativas).
+- `documentos/markdown/BITACORA_UNICA.md`: esta actualización.
+
+**Verificación:** se comprobaron las huellas Git de ambos TXT y del CSV de 10°,
+se ejecutaron el notebook completo y el script con los mismos datos, y se
+confirmaron las seis sumas y parámetros de la versión publicada. Se revisaron
+visualmente los cuatro PDF. No se ha integrado ni compilado el informe final.
+
+**Siguiente paso (etapa 5):** incorporar los archivos preparados y comprobar
+los cambios con Git; trabajar sobre `main.tex`, no sobre `main_ampliado.tex`.
+Integrar del ampliado los diagramas eléctricos, aclaraciones de Helmholtz y
+corriente total/ramas, captura original `datos/Rep1 10 grados0.png` y apéndice.
+Conservar foto del montaje; simplificar teoría retirando ajustes de rozamiento
+/viscosidad, presentar tablas y nuevas figuras, explicar extracción de 10°,
+incertidumbres, residuos, discusión, resumen y conclusiones. Revisar comentarios
+anteriores de compañeros solo si quedan sin aplicar. Compilar y comprobar que
+el apéndice sea legible, idealmente una página. Después archivar versiones
+anteriores, actualizar README/bitácora, publicar PDF y preparar exposición.
+No sobrescribir cambios grupales ni borrar archivos antes de comprobar dependencias.

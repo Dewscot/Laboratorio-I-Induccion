@@ -1,78 +1,52 @@
 from pathlib import Path
-
-import matplotlib.pyplot as plt
 import numpy as np
+import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
-
+# Datos e incertidumbres
 carpeta = Path(__file__).resolve().parent
 figuras = carpeta.parent / "figuras"
-plt.switch_backend("Agg")  # El script guarda las figuras como PDF.
+figuras.mkdir(exist_ok=True)
+positivos = np.genfromtxt(carpeta / "picos_positivos_directos.txt")
+negativos = np.genfromtxt(carpeta / "picos_negativos_directos.txt")
+theta = positivos[:, 0]
+Vmax, Vmin = positivos[:, 1:3], negativos[:, 1:3]
+Vmax_prom, Vmin_prom = np.mean(Vmax, axis=1), np.mean(Vmin, axis=1)
+dVmax = np.maximum(np.std(Vmax, axis=1)/np.sqrt(2), 0.01)
+dVmin = np.maximum(np.std(Vmin, axis=1)/np.sqrt(2), 0.01)
+dtheta = 0.5
 
+# Modelos
+def modelo1(theta, A): return A*np.sqrt(np.sin(np.deg2rad(theta)))
+def modelo2(theta, A, b): return modelo1(theta, A) + b
+def modelo3(theta, m, c): return m*theta + c
 
-def proporcional(x, a):
-    return a * x
+series = [(Vmax_prom, dVmax, "o", "tab:blue", "Máximos"),
+          (np.abs(Vmin_prom), dVmin, "s", "tab:orange", "Magnitudes de mínimos")]
+modelos = [modelo1, modelo2, modelo3]
+titulos = ["Proporcional", "Con constante", "Lineal"]
+theta_curva = np.linspace(theta.min(), theta.max(), 200)
 
-
-def recta(x, a, b):
-    return a * x + b
-
-
-fig_ajustes, ejes_ajustes = plt.subplots(1, 2, figsize=(7.1, 2.5))
-fig_residuos, ejes_residuos = plt.subplots(1, 2, figsize=(7.1, 2.5))
-
-for i, (archivo, titulo) in enumerate([
-    ("picos_positivos.txt", r"Pico positivo $V_+$"),
-    ("picos_negativos.txt", r"Magnitud del pico negativo $|V_-|$"),
-]):
-    angulo, voltaje = np.genfromtxt(carpeta / archivo, unpack=True)
-    magnitud = np.abs(voltaje)
-
-    # Promedio las dos pasadas de cada ángulo antes de ajustar.
-    theta = np.unique(angulo)
-    promedio = np.array([magnitud[angulo == valor].mean() for valor in theta])
-    x = np.sqrt(np.sin(np.deg2rad(theta)))
-    theta_curva = np.linspace(theta.min(), theta.max(), 200)
-    x_curva = np.sqrt(np.sin(np.deg2rad(theta_curva)))
-
-    ax = ejes_ajustes[i]
-    ar = ejes_residuos[i]
-    ax.scatter(angulo, magnitud, facecolors="none", edgecolors="0.55", s=12,
-               label="Pasadas")
-    ax.scatter(theta, promedio, color="0.15", s=13, zorder=5, label="Promedio")
-    ar.axhline(0, color="0.55", linewidth=0.7)
-
-    modelos = [
-        ("Proporcional", r"$A\sqrt{\sin\theta}$",
-         proporcional, x, x_curva, "-", "o", "#164673"),
-        ("Con término constante", r"$A\sqrt{\sin\theta}+b$",
-         recta, x, x_curva, "--", "s", "#9b3c24"),
-        ("Lineal en el ángulo", r"$m\theta+c$",
-         recta, theta, theta_curva, ":", "^", "#34694e"),
-    ]
-    print(f"\n{archivo}")
-    for nombre, formula, modelo, predictor, curva, linea, marcador, color in modelos:
-        parametros, _ = curve_fit(modelo, predictor, promedio)
-        residuos = promedio - modelo(predictor, *parametros)
-        rmse = np.sqrt(np.mean(residuos**2))
-        valores = ", ".join(f"{p:.4f}" for p in parametros)
-        print(f"{nombre:23s} | parámetros: {valores:18s} | RMSE: {rmse:.4f} mV")
-
-        ax.plot(theta_curva, modelo(curva, *parametros), linea, color=color,
-                linewidth=1.4, label=formula)
-        ar.plot(theta, residuos, linestyle="none", marker=marcador, color=color,
-                markerfacecolor="none", markersize=3.5)
-
-    for eje in (ax, ar):
-        eje.set(title=titulo, xlabel="Ángulo (°)")
-        eje.grid(alpha=0.23)
-        eje.set_axisbelow(True)
-
-ejes_ajustes[0].set_ylabel("Magnitud (mV)")
-ejes_residuos[0].set_ylabel("Residuo (mV)")
-fig_ajustes.legend(*ejes_ajustes[0].get_legend_handles_labels(), loc="upper center",
-                   ncol=5, fontsize=7, frameon=False)
-fig_ajustes.tight_layout(rect=(0, 0, 1, 0.88))
-fig_residuos.tight_layout()
-fig_ajustes.savefig(figuras / "ajustes.pdf", bbox_inches="tight")
-fig_residuos.savefig(figuras / "residuos.pdf", bbox_inches="tight")
+# Ajustes, residuos y figuras
+for i, (modelo, titulo) in enumerate(zip(modelos, titulos), 1):
+    fig, ax = plt.subplots(1, 2, figsize=(8.4, 3.4))
+    for y, dy, marca, color, etiqueta in series:
+        p, cov = curve_fit(modelo, theta, y)
+        dp = np.sqrt(np.diag(cov))
+        r = y - modelo(theta, *p)
+        S = np.sum(r**2)
+        print(i, etiqueta, "parámetros:", p, "errores:", dp, "S:", S)
+        ax[0].errorbar(theta, y, xerr=dtheta, yerr=dy, fmt=marca,
+                       color=color, capsize=2, label=etiqueta, markersize=4)
+        ax[0].plot(theta_curva, modelo(theta_curva, *p), color=color)
+        ax[1].scatter(theta, r, marker=marca, color=color, s=18)
+    ax[0].set(title=titulo, ylabel="Magnitud del voltaje (mV)", ylim=(2.5, 8.6))
+    ax[1].set(title="Residuos", ylabel="Residuo (mV)", ylim=(-1.05, 1.65))
+    ax[0].legend(fontsize=8, loc="upper left")
+    ax[1].axhline(0, color="black", linestyle="--", linewidth=0.8)
+    for eje in ax:
+        eje.set(xlabel="Ángulo (°)", xlim=(4.3, 15.7), xticks=[5, 7, 9, 11, 13, 15])
+        eje.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(figuras / f"modelo_{i}.pdf", bbox_inches="tight")
+    plt.close(fig)
