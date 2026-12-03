@@ -33,10 +33,10 @@
 \rhead{\small Laboratorio I}
 \cfoot{\small\thepage}
 
-% Completar los datos del grupo. Las tablas se generan desde el notebook.
+% Revisión posterior a la evaluación: ajustes ponderados y extrapolación.
 \newcommand{\autores}{Julio Bastías, Nicolaz Ruiz y Diego Zúñiga}
 \newcommand{\docente}{Pablo Solano y Guillermo Rubilar}
-\newcommand{\fechaentrega}{\textit{[\today]}}
+\newcommand{\fechaentrega}{\textit{\today}}
 
 \begin{document}
 \raggedbottom
@@ -57,11 +57,11 @@
   \vspace{0.10cm}
   {\normalsize \autores\par}
   {\small\itshape Departamento de Física, Universidad de Concepción, Chile\par}
-  {\small Docente \docente\quad \quad \fechaentrega\par}
+  {\small Docentes \docente\quad \quad \fechaentrega\par}
 \end{center}
 
 \begin{abstract}
-Se estudió la dependencia del voltaje inducido en una espira móvil al variar la inclinación del riel entre \ang{5} y \ang{15}. Se registraron dos pasadas por ángulo y se analizaron por separado los máximos y mínimos de la señal. Entre los extremos del intervalo, el voltaje máximo medio aumentó de $5{,}73\pm0{,}08$ a $7{,}47\pm0{,}01$ mV, y la magnitud del mínimo de $3{,}4\pm0{,}1$ a $4{,}96\pm0{,}01$ mV. Se compararon mediante mínimos cuadrados dos modelos: una dependencia proporcional a $\sqrt{\sin\theta}$ y la misma con un término constante. El segundo redujo la suma cuadrática de los residuos en ambas series, sin identificar la causa física de las desviaciones respecto del modelo ideal.
+Se estudió la dependencia del voltaje inducido en una espira móvil al variar la inclinación del riel entre \ang{5} y \ang{15}. Se registraron dos pasadas por ángulo y se analizaron por separado los máximos y mínimos de la señal. Entre los extremos del intervalo, el voltaje máximo medio aumentó de $5{,}73\pm0{,}08$ a $7{,}47\pm0{,}01$ mV, y la magnitud del mínimo de $3{,}4\pm0{,}1$ a $4{,}96\pm0{,}01$ mV. Se compararon mediante mínimos cuadrados ponderados dos modelos: una dependencia proporcional a $\sqrt{\sin\theta}$ y la misma con un término constante. El segundo redujo la suma cuadrática ponderada en ambas series, aunque persistieron discrepancias respecto de las incertidumbres adoptadas. La extrapolación hasta \ang{60} mostró una separación creciente entre las predicciones de ambos modelos.
 
 \textbf{Palabras clave}\enspace ley de Faraday--Lenz, bobinas de Helmholtz, plano inclinado, residuos.
 \end{abstract}
@@ -184,7 +184,7 @@ Inicialmente se buscaron los extremos de cada registro completo. Al revisar la s
 
 \noindent\begin{minipage}[t]{0.49\textwidth}
 \vspace{0pt}\centering
-\includegraphics[width=0.83\linewidth]{datos/Rep1 10 grados0.png}
+\includegraphics[width=0.75\linewidth]{datos/Rep1 10 grados0.png}
 \captionof{figure}{Primera pasada a \ang{10}. Izquierda: señal medida; derecha: señal filtrada digitalmente.}
 \label{fig:traza}
 \end{minipage}\hfill
@@ -200,7 +200,7 @@ Inicialmente se buscaron los extremos de cada registro completo. Al revisar la s
 \begin{multicols}{2}
 \raggedcolumns
 \subsection{Promedios e incertidumbres}
-Para cada ángulo y cada serie se calculó el promedio aritmético de $n=2$ repeticiones y el error estándar del promedio, siguiendo la convención de clase (varianza con denominador $n$):
+Para cada ángulo y serie se calculó el promedio de $n=2$ repeticiones y su error estándar (varianza con denominador $n$, según la convención de clase):
 \begin{align}
  \overline V &= \frac{1}{n}\sum_{j=1}^n V_j,\\
  \sigma_V &= \sqrt{\frac{1}{n}\sum_{j=1}^n (V_j-\overline V)^2},\\
@@ -210,17 +210,17 @@ La incertidumbre adoptada es el mayor valor entre el error estándar y un piso n
 \begin{equation}
  \delta V=\max(\delta V_{\mathrm{est}},0{,}01\,\mathrm{mV}).
 \end{equation}
-Este criterio simplificado no constituye una evaluación completa de la incertidumbre instrumental. Con dos repeticiones, la estimación estadística es limitada. En las tablas se redondea la incertidumbre a una cifra significativa y el valor a la misma posición decimal; los cálculos conservan la precisión original.
+Con dos repeticiones, la estimación estadística es limitada y el piso no caracteriza toda la incertidumbre instrumental. Las tablas redondean la incertidumbre a una cifra significativa y el valor al mismo decimal; los cálculos conservan la precisión original.
 
 \subsection{Ajustes y residuos}
-Se ajustaron las magnitudes $\overline V_{\max}$ y $|\overline V_{\min}|$ por separado a los dos modelos, mediante \texttt{curve\_fit} de SciPy. Cada ajuste empleó once promedios con igual peso. En las funciones trigonométricas se convirtieron los grados a radianes.
+Se ajustaron las magnitudes $\overline V_{\max}$ y $|\overline V_{\min}|$ por separado a los dos modelos, mediante \texttt{curve\_fit} de SciPy. Cada ajuste empleó once promedios con pesos $w_i=1/(\delta V_i)^2$, calculados a partir de las incertidumbres sin redondear. En las funciones trigonométricas se convirtieron los grados a radianes.
 
-Para el modelo $f$ y el dato $y_i$ se define el residuo con signo y su suma cuadrática:
+Para el modelo $f$ y el dato $y_i$, el residuo con signo y la suma cuadrática ponderada son
 \begin{equation}
- r_i=y_i-f(\theta_i),\qquad S=\sum_{i=1}^{11}r_i^2.
+ r_i=y_i-f(\theta_i),\qquad \chi^2=\sum_{i=1}^{11}\left(\frac{r_i}{\delta V_i}\right)^2.
  \label{eq:suma}
 \end{equation}
-Los mínimos cuadrados ordinarios minimizan $S$, expresada en mV$^2$. Las incertidumbres estándar de los parámetros se obtuvieron de la diagonal de la matriz de covarianza $C$ que devuelve el ajuste: $\delta p_j=\sqrt{C_{jj}}$. Las barras de error horizontales y verticales se representan en las figuras, pero no se incorporan como ponderaciones. El código reproducible se incluye en el Apéndice~\ref{ap:codigo}.
+Se minimiza $\chi^2$ (adimensional). Las incertidumbres estándar de los parámetros se calcularon como $\delta p_j=\sqrt{C_{jj}}$, donde $C$ es la matriz de covarianza obtenida con las incertidumbres adoptadas. Para comparar los ajustes se calculó el chi cuadrado reducido $\chi^2_\nu=\chi^2/(11-k)$, con $k$ parámetros. La incertidumbre angular solo se representa mediante barras horizontales. El código se incluye en el Apéndice~\ref{ap:codigo}.
 \end{multicols}
 \endgroup
 \Needspace{6.6cm}
@@ -251,7 +251,7 @@ Las Figuras~\ref{fig:modelo1} y \ref{fig:modelo2} muestran los ajustes y sus res
 \section{Comparación de los modelos}
 \noindent\begin{minipage}{\textwidth}
 \subsection{Modelo proporcional}
-En la Figura~\ref{fig:modelo1}, los residuos de los máximos son positivos entre \ang{5} y \ang{9}, y negativos entre \ang{10} y \ang{15}. La curva ideal subestima los valores para ángulos menores y los sobreestima para los mayores.
+En la Figura~\ref{fig:modelo1}, los residuos de los máximos son positivos entre \ang{5} y \ang{10}, y predominantemente negativos entre \ang{11} y \ang{15}. La curva ideal subestima los valores a menores inclinaciones y presenta un patrón sistemático.
 \begin{center}
 \includegraphics[width=0.84\linewidth]{figuras/modelo_1.pdf}
 \captionof{figure}{Modelo proporcional $A\sqrt{\sin\theta}$. Ajustes a las dos series y residuos con signo.}
@@ -261,7 +261,7 @@ En la Figura~\ref{fig:modelo1}, los residuos de los máximos son positivos entre
 
 \noindent\begin{minipage}{\textwidth}
 \subsection{Modelo con constante}
-El término constante reduce el patrón de los residuos respecto del modelo proporcional (Figura~\ref{fig:modelo2}). Se mantienen discrepancias, especialmente en los máximos a \ang{7}. La suma cuadrática disminuye en ambas series respecto del modelo proporcional.
+El término constante reduce la suma cuadrática ponderada en ambas series (Figura~\ref{fig:modelo2}). Persisten discrepancias, especialmente en los máximos a \ang{7}. Los residuos se muestran en mV para facilitar la interpretación física.
 \begin{center}
 \includegraphics[width=0.84\linewidth]{figuras/modelo_2.pdf}
 \captionof{figure}{Modelo con constante $A\sqrt{\sin\theta}+b$. Ajustes y residuos.}
@@ -270,35 +270,46 @@ El término constante reduce el patrón de los residuos respecto del modelo prop
 \end{minipage}
 
 \noindent\begin{minipage}{\textwidth}
-Las Tablas~\ref{tab:parametros} y \ref{tab:suma} reúnen los parámetros y las sumas cuadráticas de los modelos 1 y 2, correspondientes a las ecuaciones \eqref{eq:modelo} y \eqref{eq:modelo2}.
+Las Tablas~\ref{tab:parametros} y \ref{tab:suma} reúnen los parámetros y los valores de chi cuadrado reducido de los modelos 1 y 2, correspondientes a las ecuaciones \eqref{eq:modelo} y \eqref{eq:modelo2}.
 
 \noindent\begin{minipage}[t]{0.57\textwidth}
 \vspace{0pt}\centering
-\captionof{table}{Parámetros ajustados e incertidumbres estándar.}
+\captionof{table}{Parámetros e incertidumbres estándar formales.}
 \label{tab:parametros}
 {\small\setlength{\tabcolsep}{3pt}\input{analisis/tabla_parametros.tex}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.38\textwidth}
 \vspace{0pt}\centering
-\captionof{table}{Suma cuadrática de residuos.}
+\captionof{table}{Chi cuadrado reducido.}
 \label{tab:suma}
 {\small\setlength{\tabcolsep}{3pt}\input{analisis/tabla_residuos.tex}}
 \end{minipage}
 \end{minipage}
+\par\smallskip
+\Needspace{8cm}
+\section{Predicciones del modelo}
+Se extrapolaron ambos modelos hasta una inclinación de \ang{60}, como muestra la Figura~\ref{fig:extrapolacion}. Fuera del intervalo experimental se observa una separación creciente entre sus predicciones.
+\begin{center}
+\includegraphics[width=0.84\linewidth]{figuras/extrapolacion.pdf}
+\captionof{figure}{Extrapolación de los dos modelos. Las líneas discontinuas y la región sombreada indican el intervalo sin mediciones.}
+\label{fig:extrapolacion}
+\end{center}
+A \ang{60}, por ejemplo, los modelos proporcional y con constante predicen voltajes máximos de aproximadamente 14,0 mV y 11,6 mV, respectivamente. Esta diferencia permitiría contrastarlos mediante nuevas mediciones a mayores inclinaciones, si el montaje lo permite. Las predicciones suponen condiciones comparables de flujo y movimiento y no se han verificado experimentalmente.
 \par\vspace{0.8em}
 \Needspace{3cm}
 \begin{multicols}{2}
 \raggedcolumns
 \section{Discusión}
-El patrón sistemático de los residuos del modelo proporcional indica que las aproximaciones ideales no describen completamente las mediciones. El modelo con constante reduce la suma cuadrática en ambas series, pero tiene mayor flexibilidad al incorporar un segundo parámetro. Un menor $S$ no demuestra que el modelo represente mejor el mecanismo físico ni permite identificar la causa del desplazamiento.
+Como muestra la Tabla~\ref{tab:suma}, el modelo con constante presenta menores valores de $\chi^2_\nu$ en ambas series, aunque añade un parámetro. Los valores muy superiores a la unidad indican discrepancias grandes respecto de las incertidumbres adoptadas. Con dos repeticiones y un piso nominal de 0,01 mV, algunos pesos son muy grandes; los errores formales pueden subestimar la incertidumbre real. La mejora del ajuste no identifica la causa física del desplazamiento.
 
 \subsection{Limitaciones y mejoras}
-El cambio de signo de los residuos de los máximos coincide con la transición entre las pasadas recentradas y las restantes. Al modificar el ángulo pudo variar la trayectoria de la espira respecto de las bobinas, cambiando el gradiente efectivo de flujo. El rozamiento, la tensión de los cables y la respuesta del circuito y los filtros son otras posibles fuentes de desviación, que no se determinaron por separado.
+Los residuos positivos de los máximos a menores ángulos podrían relacionarse con el recentrado del riel. La trayectoria de la espira puede modificar el gradiente de flujo. El rozamiento, la tensión de los cables y la respuesta de los filtros son otras posibles fuentes de desviación no determinadas por separado.
 
-La extracción inicial de extremos globales podía incluir perturbaciones ajenas al pulso, como ocurrió a \ang{10}. La inspección temporal permitió corregir este problema. Para repetir el experimento sería conveniente verificar el centrado en todos los ángulos, medir la rapidez independientemente, aumentar el número de pasadas y caracterizar mejor la incertidumbre del voltaje. El ángulo nominal de \ang{12} tiene además una desviación conocida de \ang{0.5}.
+Conviene verificar el centrado en cada ángulo, medir la rapidez, aumentar las pasadas y caracterizar la incertidumbre de voltaje.
 
+\columnbreak
 \section{Conclusiones}
-Se observaron pulsos de signos opuestos y un crecimiento general de ambas magnitudes de voltaje al aumentar el ángulo del riel. La dependencia proporcional a $\sqrt{\sin\theta}$ se deduce del movimiento ideal y la ley de Faraday--Lenz, pero presenta residuos sistemáticos. El modelo con término constante mejora la concordancia dentro del intervalo medido, sin identificar la causa física de las desviaciones. Los resultados apoyan la tendencia creciente prevista y muestran la necesidad de controlar mejor la trayectoria y medir la rapidez para contrastar cuantitativamente el modelo ideal.
+Se observaron pulsos de signos opuestos y un crecimiento general de sus magnitudes al aumentar la inclinación. La dependencia ideal $\sqrt{\sin\theta}$ presenta residuos sistemáticos. El modelo con constante mejora la concordancia, sin explicar el origen físico de las desviaciones. La separación entre las predicciones a mayores inclinaciones ofrece una vía para contrastar los modelos en futuras mediciones.
 
 \begin{thebibliography}{9}
 \small
@@ -311,13 +322,16 @@ Se observaron pulsos de signos opuestos y un crecimiento general de ambas magnit
 \appendix
 \section{Código de análisis}
 \label{ap:codigo}
-El programa realiza la lectura de los datos, los cálculos estadísticos, los cuatro ajustes y la generación de las figuras de comparación.
+El programa realiza la lectura de los datos, los cálculos estadísticos, los cuatro ajustes ponderados, las predicciones y la generación de figuras.
 \subsection*{Lectura, estadística e incertidumbres}
 \lstinputlisting[lastline=35]{analisis/analisis_induccion.py}
 \clearpage
 \subsection*{Modelos proporcional y con constante}
-\lstinputlisting[firstline=36,lastline=79,firstnumber=36]{analisis/analisis_induccion.py}
+\lstinputlisting[firstline=36,lastline=91,firstnumber=36]{analisis/analisis_induccion.py}
 \clearpage
 \subsection*{Visualización y exportación de figuras}
-\lstinputlisting[firstline=80,firstnumber=80]{analisis/analisis_induccion.py}
+\lstinputlisting[firstline=92,lastline=142,firstnumber=92]{analisis/analisis_induccion.py}
+\clearpage
+\subsection*{Extrapolación y predicciones}
+\lstinputlisting[firstline=143,firstnumber=143]{analisis/analisis_induccion.py}
 \end{document}

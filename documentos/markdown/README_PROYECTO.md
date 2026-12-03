@@ -1,38 +1,36 @@
 # Laboratorio I — Inducción electromagnética
 
-Experimento de inducción mediante una espira móvil sobre un plano inclinado y bobinas de Helmholtz. Informe principal: [`main.tex`](../../main.tex). La presentación se realizará el miércoles 2 de diciembre de 2026.
+Experimento de inducción mediante una espira móvil sobre un plano inclinado y bobinas de Helmholtz. Informe principal: [`main.tex`](../../main.tex). La presentación se realizó el miércoles 2 de diciembre de 2026.
 
-## Estado actual
+## Estado actual — 03-12-2026
 
-Las etapas 1 a 5 están desarrolladas: extracción y comprobación de datos, estadística experimental, ajustes, figuras y tablas, y redacción del informe. La revisión de cierre conserva los resultados y mejora la composición del PDF y la legibilidad del código. Quedan por completar los datos del grupo, revisar la versión de entrega y organizar los archivos históricos (etapa 6).
+Exposición realizada el 2 de diciembre. La etapa 7 incorpora los dos puntos solicitados después de la evaluación: mínimos cuadrados ponderados y predicciones fuera del intervalo medido. Pendiente revisión grupal, push y reentrega.
 
-- [Bitácora única de trabajo](BITACORA_UNICA.md): decisiones vigentes, historia, verificaciones y pendientes. Consultar primero el estado vigente y la última entrada antes de hacer cambios.
-- [Notebook de análisis](../../analisis/analisis_induccion.ipynb): desarrollo por celdas, explicaciones, resultados y exportación.
-- [Glosario de variables](GLOSARIO_VARIABLES.md): relación entre variables de Python, símbolos y unidades.
-- [Guía complementaria de los tres modelos](../../.latex-build/justificacion_formulas/Justificacion_tres_modelos_induccion.pdf): deducciones matemáticas. No confundir con el archivo `justificacion_formulas.tex` de la raíz, que pertenece al análisis ampliado histórico.
+- [Informe definitivo corregido](../../entregables/Informe_Induccion_etapa7.pdf) y [fuente LaTeX](../../main.tex).
+- [Bitácora única de trabajo](BITACORA_UNICA.md): consultar criterio vigente y entrada del 03-12.
+- [Python de análisis vigente](../../analisis/analisis_induccion.py).
+- [Glosario de variables](GLOSARIO_VARIABLES.md): referencia de estudio, no actualizado en esta revisión.
+- [Notebook anterior](../../analisis/analisis_induccion.ipynb): referencia del análisis ordinario de dos modelos; **no ejecutarlo para regenerar la entrega**, porque puede sobrescribir figuras y tablas vigentes.
+- [Guía complementaria de los tres modelos](../../.latex-build/justificacion_formulas/Justificacion_tres_modelos_induccion.pdf): antecedente; el informe utiliza solo los modelos 1 y 2.
 
 ## Datos y análisis vigente
 
-- [Máximos](../../analisis/picos_positivos_directos.txt) y [mínimos](../../analisis/picos_negativos_directos.txt): 11 ángulos nominales de 5° a 15°, dos repeticiones por ángulo, voltajes en mV. Se conservan los CSV originales. Los extremos corresponden a los pulsos principales; la corrección de 10° está documentada en la bitácora.
-- Promedio por ángulo, varianza con denominador N, error estándar y límite nominal provisional de 0,01 mV. Se conservan ambas series por separado. Incertidumbre angular adoptada ±0,5°.
-- Tres modelos mediante mínimos cuadrados ordinarios: A√sen θ, A√sen θ + b y mθ + c. Incertidumbres de parámetros a partir de la covarianza; comparación mediante residuos con signo y suma cuadrática, sin RMSE.
-- Las tablas de promedios y parámetros emplean una cifra significativa en la incertidumbre; los cálculos conservan la precisión completa.
+- [Máximos](../../analisis/picos_positivos_directos.txt) y [mínimos](../../analisis/picos_negativos_directos.txt): 11 ángulos de 5° a 15°, dos repeticiones por ángulo. No se modifican TXT ni CSV. La corrección de 10° está documentada en la bitácora.
+- Promedio, varianza con denominador N, error estándar, piso nominal de 0,01 mV y 0,5° de incertidumbre angular. Se ajustan por separado máximos y magnitudes de mínimos.
+- Dos modelos, A√sen θ y A√sen θ + b, cuatro ajustes ponderados con `sigma=dV`, `absolute_sigma=True`. Residuos con signo en mV, χ² adimensional (la Tabla 4 muestra únicamente χ² reducido) y errores formales obtenidos de la covarianza. La incertidumbre angular no interviene directamente en los pesos. χ² reducido es muy superior a uno; los errores formales no representan incertidumbre total.
+- Extrapolación hasta 60°, con un ejemplo numérico en el texto; no se presentan incertidumbres de predicción. No son mediciones ni resultados validados fuera del intervalo experimental.
 
-## Ejecutar el análisis y compilar el informe
+## Ejecutar y compilar
 
-Se requiere Python con NumPy, SciPy y Matplotlib; Jupyter para el notebook. No se exige un entorno Conda específico.
-
-**Para ver el informe actualizado, basta compilar `main.tex` si las figuras y tablas ya están generadas.** LaTeX incorpora los PDF, fragmentos de tablas y el listado Python que estén guardados en el repositorio; no ejecuta automáticamente el análisis.
-
-Si cambian los datos o el análisis, ejecutar todas las celdas de [`analisis_induccion.ipynb`](../../analisis/analisis_induccion.ipynb) desde la carpeta `analisis/`. El notebook genera las cuatro tablas `analisis/tabla_*.tex` vigentes y las cuatro figuras: [modelo 1](../../figuras/modelo_1.pdf), [modelo 2](../../figuras/modelo_2.pdf), [modelo 3](../../figuras/modelo_3.pdf) y [perturbación de 10°](../../figuras/perturbacion_10_grados.pdf). Las gráficas usan el estilo `bmh` de Matplotlib, con escalas comparables.
-
-El [script del apéndice](../../analisis/analisis_induccion.py) reproduce los seis ajustes y las tres figuras de comparación. Desde la raíz:
+Se requiere Python con NumPy, SciPy y Matplotlib. Desde la raíz:
 
 ```bash
 python analisis/analisis_induccion.py
 ```
 
-El script no genera las tablas ni la figura de la perturbación: para ello se usa el notebook. Si cambian las mediciones, revisar también los valores y conclusiones escritos en `main.tex`.
+El script imprime los parámetros, incertidumbres, χ² reducido y predicciones a 60°; regenera `figuras/modelo_1.pdf`, `figuras/modelo_2.pdf` y `figuras/extrapolacion.pdf`. Las tablas TeX de la entrega se prepararon a partir de estos resultados, no las genera automáticamente el script. Si cambian los datos, revisar también las tablas y el texto del informe. Las tablas de mediciones y promedios y la figura de perturbación de 10° permanecen sin cambios.
+
+**Para revisar la entrega corregida basta abrir el PDF incluido o compilar `main.tex`**, puesto que todas las figuras y tablas requeridas están guardadas. No ejecutar el notebook anterior para compilar.
 
 ### VS Code y LaTeX Workshop
 
@@ -59,4 +57,4 @@ La carpeta `.latex-build/` contiene compilaciones y auxiliares; actualmente hay 
 
 ## Pendientes de cierre
 
-Completar integrantes, docente, sección y fecha; revisión del PDF por el grupo; confirmar los cambios del último paquete; archivar versiones anteriores y corregir enlaces y configuración de compilaciones; preparar la exposición. El análisis científico no debe modificarse sin una justificación documentada.
+Revisión del PDF por el grupo, incorporar el paquete de etapa 7 a Git y reentregar. Archivar versiones anteriores y revisar enlaces/configuración de compilaciones después de la reentrega; no eliminar antecedentes ni datos originales.

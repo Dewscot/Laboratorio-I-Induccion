@@ -21,24 +21,10 @@ enlaces clicables ya están adaptados a esta ubicación.
 - [Simulador anterior: instrucciones y geometría](SIMULACION.md).
 - [Marco teórico inicial](marco_teorico_experimento_plano_inclinado_faraday.md).
 
-**Criterio vigente (01-12-2026; tiene prioridad sobre las entradas anteriores):**
-el informe definitivo se desarrollará sobre `main.tex`, incorporando mejoras de
-`main_ampliado.tex`. Se conservan las 22 pasadas y se analizan **por separado**
-los máximos y mínimos de los pulsos principales de inducción (44 extremos,
-11 promedios por serie). La coordenada $x$ mide la distancia recorrida sobre el riel
-desde la liberación. Se comparan $A\sqrt{\sin\theta}$ y $A\sqrt{\sin\theta}+b$ en cada serie.
-El máximo global de 12,942190 mV de 10°, repetición 2,
-se conserva en el CSV original, pero se sustituye en el TXT de análisis por
-**6,465995 mV**, máximo del monte principal. Los ajustes serán por mínimos
-cuadrados ordinarios, con incertidumbres experimentales representadas en las
-gráficas, residuos con signo y suma cuadrática $S=\sum_i r_i^2$ (mV²), sin RMSE ni MAE. Se retiran del informe principal los
-modelos cuantitativos de pérdidas mecánicas. El notebook será la fuente del
-nuevo análisis y el script reproducirá sus resultados. El apéndice prioriza
-la legibilidad, no una extensión fija. Las incertidumbres se presentan con
-una cifra significativa y el valor a la misma posición decimal, sin
-redondear los cálculos. Consultar el [glosario de variables](GLOSARIO_VARIABLES.md).
+**Criterio vigente (03-12-2026; prevalece sobre las entradas anteriores):**
+tras la exposición del 02-12, se incorporan los dos puntos solicitados por los docentes: ajustes ponderados y predicciones del modelo. Se conservan las 22 pasadas, los TXT y CSV, el criterio de incertidumbres y los dos modelos $A\sqrt{\sin\theta}$ y $A\sqrt{\sin\theta}+b$. El análisis vigente se ejecuta con `analisis/analisis_induccion.py`, usando `sigma=dV` y `absolute_sigma=True`, como en `MMCP.ipynb` de clases. Los residuos se conservan en mV; la comparación usa $\chi^2=\sum(r_i/\delta V_i)^2$. Se extrapola hasta 60° y se muestra un ejemplo numérico en el texto, sin incertidumbres de predicción. La Tabla 4 presenta solo χ² reducido. El notebook no se modifica por decisión del usuario: es referencia del ajuste ordinario anterior y no debe ejecutarse para generar el informe corregido. Consultar [README](README_PROYECTO.md) y la última entrada del historial. El [glosario](GLOSARIO_VARIABLES.md) se conserva como referencia de estudio.
 
-**Estado de entrega (01-12-2026).** Las etapas 1–5 están desarrolladas. La revisión local de dos modelos está compilada en [main.pdf](../../main.pdf), con cinco páginas de informe y tres de apéndice. El notebook y el script reproducen los cuatro ajustes. Los cambios de esta revisión están pendientes de commit y revisión grupal.
+**Estado de entrega (03-12-2026):** exposición realizada satisfactoriamente según el grupo. Etapa 7 preparada localmente sobre `dde7d18`: script ejecutado, tablas y figuras regeneradas, informe de nueve páginas compilado y revisado. Pendiente revisión grupal, incorporación a Git y reentrega a los docentes. No se modificaron las mediciones ni se archivaron archivos históricos.
 
 **Para retomar el trabajo (incluido Codex):** leer primero el estado actual
 de la sección 2, la metodología de la sección 4.7, los pendientes de la
@@ -84,7 +70,7 @@ El marco teórico original planteaba estudiar corriente inducida. La propuesta d
 
 El 04-11 el usuario informó que, en el último laboratorio, el voltaje era demasiado pequeño para distinguirlo claramente del ruido y las interferencias. No se aportaron trazas, amplitudes, duración del pulso ni ajustes confirmados del osciloscopio. Los resultados del simulador son predicciones. Las verificaciones de software del 03-11 se detallan en el historial; no equivalen a una validación experimental.
 
-### Estado vigente al 01-12-2026
+### Antecedente: estado al 01-12-2026 (previo a la etapa 7)
 
 El trabajo experimental está realizado; la prioridad es terminar un informe
 sencillo y defendible para la presentación del miércoles 2 de diciembre.
@@ -346,7 +332,7 @@ círculos, cuadrados y triángulos, siguiendo la preferencia visual del usuario
 por el gráfico de `main.tex`. No interpretar la similitud de los ajustes
 empíricos como identificación de una ley física nueva.
 
-### 4.7. Metodología vigente del análisis (01-12-2026)
+### 4.7. Metodología del análisis al 01-12-2026 (ajuste ordinario; antecedente de la etapa 7)
 
 #### Extracción y control de calidad
 
@@ -611,6 +597,15 @@ El **modelo circular del 03-11** pasó seis casos con una referencia independien
 - [ ] Corregir `.gitignore` para `.latex-build/`; publicar el PDF final en `entregables/` en lugar de registrar archivos auxiliares.
 - [ ] Ejecutar el análisis desde cero, compilar y revisar el PDF definitivo; preparar la exposición.
 - [x] Registrar el avance de esta sesión y el siguiente paso concreto para el compañero.
+
+**Etapa 7 — Correcciones posteriores a la evaluación (03-12-2026)**
+- [x] Revisar los criterios de la pauta: modelo y datos, ajuste, residuos, errores de parámetros y predicciones.
+- [x] Aplicar los cuatro ajustes ponderados con las incertidumbres sin redondear.
+- [x] Recalcular parámetros, errores formales, residuos y suma ponderada; contrastar con el ajuste ordinario.
+- [x] Extrapolar hasta 60° y explicitar sus límites.
+- [x] Actualizar Python, tablas, figuras, informe, README y glosario; conservar notebook anterior.
+- [x] Compilar y revisar PDF corregido.
+- [ ] Incorporar el paquete a Git, revisión del grupo y reentrega.
 
 Las tareas de nueva instrumentación, simulación web y calibración mecánica
 no bloquean la entrega del miércoles. Quedan como antecedentes o posibles
@@ -1427,3 +1422,33 @@ Se revisaron el resumen, el marco teórico, el tratamiento de datos, las figuras
 El término constante reduce $S$ en ambas series dentro del intervalo de 5° a 15°. El ajuste tiene un parámetro adicional y el experimento deja abierta la causa física del desplazamiento.
 
 Se recompiló [main.pdf](../../main.pdf) con `latexmk` y se comprobaron las referencias, las tablas y los cortes del código del apéndice. La revisión quedó en el árbol de trabajo local sobre el commit `f5499b6`. Quedan pendientes su incorporación a Git, la revisión con el grupo y la preparación de la exposición.
+
+### 03-12-2026 — Etapa 7: ponderación y predicciones tras la evaluación
+
+El usuario informó que la exposición del 02-12 fue satisfactoria. Los docentes permitieron corregir el informe para incluir predicciones (interpolación o extrapolación, según la pauta) y mínimos cuadrados ponderados. Se eligió extrapolar a 20° y 25° (sin nuevas mediciones), y conservar el modelo proporcional y el modelo con constante. La revisión parte del commit `dde7d18` verificado; no se realizó push desde ChatGPT.
+
+Se conservó la estadística de clase con denominador N y el piso nominal de 0,01 mV; no se redondearon las incertidumbres para ponderar. Siguiendo `MMCP.ipynb` se usó `curve_fit(modelo, theta, y, sigma=dV, absolute_sigma=True)`. Los pesos son $1/(\delta V)^2$; sus razones máximo/mínimo son 438,4 en máximos y 508,8 en mínimos. La incertidumbre angular de 0,5° se representa, pero no se pondera directamente. Las incertidumbres de parámetros son formales, condicionadas a la validez de los pesos.
+
+| Modelo | Serie | S ordinario anterior (mV²) | S tras ponderar (mV²) | χ² ponderado | χ² reducido |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | Máximos | 5,4988 | 7,0605 | 1895,97 | 189,60 |
+| 1 | Mínimos (mag.) | 0,5104 | 0,5108 | 3168,87 | 316,89 |
+| 2 | Máximos | 1,2455 | 2,2940 | 466,88 | 51,88 |
+| 2 | Mínimos (mag.) | 0,2209 | 0,4205 | 806,50 | 89,61 |
+
+El objetivo minimizado cambia de S a χ², por lo que S sin ponderar puede aumentar. Los valores reducidos muy superiores a 1 indican discrepancias respecto de las incertidumbres adoptadas: no justifican afirmar que los errores formales pequeños equivalgan a exactitud real. El modelo 2 reduce χ², sin demostrar una causa física. Se verificaron los parámetros mediante una solución independiente de mínimos cuadrados lineales en $u=\sqrt{\sin\theta}$.
+
+Se añadieron la figura de extrapolación y la tabla de predicciones. La propagación a ángulo fijo usa $\sqrt{JCJ^T}$ con $J=(u)$ o $(u,1)$, conservando la covarianza entre A y b. No es un intervalo de predicción de una nueva medición y no incluye la incertidumbre angular ni la discrepancia del modelo. El informe incorpora estas advertencias y la nueva interpretación de residuos.
+
+El script vigente imprime parámetros, errores, S, χ² y predicciones, y regenera las tres figuras analíticas. Los fragmentos TeX de parámetros, χ² y predicciones se prepararon a partir de estos resultados; las tablas de mediciones y promedios se verificaron idénticas byte por byte al repositorio. Los TXT reconstruidos para ejecutar la comprobación también coinciden en hash. El notebook se conserva como referencia ordinaria (no ejecutar para regenerar los archivos vigentes). La organización de archivos históricos queda pendiente, no bloquea la reentrega.
+
+Se compiló `main.tex` con latexmk: nueve páginas (cinco de informe, cuatro de apéndice). Se revisaron gráficos, tablas, predicciones y discusión; sin referencias indefinidas ni cajas desbordadas. El paquete incluye el PDF corregido en `entregables/`. Pendiente revisión y publicación por el grupo.
+
+
+### 03-12-2026 — Revisión de presentación de la etapa 7
+
+Por acuerdo con el usuario, se mantiene el método ponderado y los cuatro ajustes sin cambios. La Tabla 4 presenta solo el chi cuadrado reducido (189,6/316,9 para el modelo 1; 51,9/89,6 para el modelo 2). La metodología describe los pesos y la covarianza matemáticamente; los argumentos específicos de SciPy quedan en el apéndice. Se explicita una sola vez en el tratamiento de datos que la incertidumbre angular se representa gráficamente y no se pondera.
+
+La figura de extrapolación se extiende hasta 60°, con puntos y barras de error más discretos, sombreado y líneas discontinuas. Se elimina la tabla de predicciones y la propagación matricial de sus incertidumbres del informe y código. A 60° los máximos predichos son 14,04 y 11,59 mV, y las magnitudes de mínimos 9,67 y 7,44 mV (modelos 1 y 2 respectivamente). No se consideran mediciones ni se afirma que el montaje permita alcanzar dicho ángulo. La discusión se simplifica y evita repetir los valores tabulados.
+
+Se ejecutó el script y se comprobaron los mismos parámetros y errores que en la primera revisión ponderada. Los TXT y las tablas de mediciones y promedios coinciden con los hashes del repositorio. Se compiló el informe (9 páginas) y revisó visualmente. No se modifica el notebook ni el glosario; no son parte de la entrega. La tabla de predicciones anterior deja de utilizarse. Pendiente revisión grupal, push y reentrega.
